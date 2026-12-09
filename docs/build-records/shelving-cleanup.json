@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-08",
+  "retained_archive": "https://github.com/sivanalluri1/omarchy-mobile",
+  "ssd_project_directory_removed": true,
+  "ssd_project_allocated_size_before": "78 GiB approximately (du -sh)",
+  "docker": {
+    "project_images_removed": 9,
+    "downloaded_build_base_images_removed": 2,
+    "project_volumes_removed": 2,
+    "containers_present_before": 0,
+    "images_after": 0,
+    "containers_after": 0,
+    "volumes_after": 0,
+    "build_cache_after_bytes": 0,
+    "build_history_after": 0
+  },
+  "removed_files": [
+    "SM-P613 ROM archives and extracted trees in Downloads",
+    "SM-P613 recovery archive/extraction in Downloads",
+    "duplicate matching SM-P613 ROM under Documents/platform-tools",
+    "Omarchy x86 ISO",
+    "original Codex task outputs and private audit directory",
+    "empty project visualization directory",
+    "SSD project sparsebundle, artifacts, keys, private backups and logs"
+  ],
+  "local_checkout": "Removed as the final cleanup action after this receipt is pushed and verified",
+  "preserved": [
+    "GitHub source, documentation, sanitized build records",
+    "unrelated SSD contents",
+    "Docker Desktop application and shared tools",
+    "other-device flame ROM and unrelated Android tools/files"
+  ],
+  "tablet": "Not contacted or flashed during this shelving cleanup; last native shutdown was November 19",
+  "restart_handoff": "docs/SHELVED.md"
+}

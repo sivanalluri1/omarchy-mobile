@@ -595,3 +595,7 @@ USB keyboard/mouse did enumerate in the kernel, but owner interaction failed. A 
 ### Shelved and cleanup authorized (2026-12-08)
 
 Owner requested documentation and removal of all project-related local data, including builds, caches and containers. Final handoff: docs/SHELVED.md. No further tablet tests or flashes are requested. Preserve only tracked source/documentation on GitHub; delete local private backups/keys and binaries rather than publish them. Cleanup verification will be recorded before deleting the local checkout.
+
+### Shelving cleanup verified (2026-12-08)
+
+Removed the SSD project folder (about 78 GiB), matching Downloads archives/extractions and Omarchy ISO, old Codex audit/output files and the empty project visualization folder. Removed nine project Docker images, two downloaded build base images, both project volumes, all identified project build cache and build history. Docker now reports zero images, containers, volumes and build cache; no containers existed before cleanup. Removed the duplicate matching SM-P613 ROM under Documents/platform-tools; retained shared Android tools and another device’s flame ROM. No tablet writes or connection were performed. Final local checkout deletion follows the push/verification of this receipt, then SSD eject. Source, patches, sanitized results and the complete restart handoff remain on GitHub.
