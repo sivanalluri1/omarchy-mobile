@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-19",
+  "device": "SM-P613",
+  "root_revision": 13,
+  "wifi": {
+    "owner_entered_credentials_on_tablet": true,
+    "connected_with_ipv4": true,
+    "https_status": 200
+  },
+  "usb_input": {
+    "kernel_enumeration": true,
+    "owner_reported_desktop_interaction": false,
+    "capability_classification_prototype_hardware_validated": false
+  },
+  "bluetooth": "blocked: no HCI controller/transport; BlueZ/audio routing absent",
+  "sensors": "names readable; functionality not established",
+  "shutdown": "services stopped, audio restored, RAM root unmounted; shutdown acknowledged then SSH offline",
+  "raw_logs_retained": false,
+  "raw_logs_removed_by_owner_request": "2026-12-08"
+}

@@ -591,3 +591,7 @@ USB SSH stalled again despite the correct host address/route; a physical cable r
 Stopped the OTG watcher, network/desktop/audio/Power services, and temporary LAN SSH listener. Audio routes reported restored; Power binding/PID markers were absent. Stopped the radio supervisor and its sleep child, unmounted the Arch RAM root, synced and received SHUTDOWN_REQUESTED before SSH went offline. No partition writes were performed.
 
 USB keyboard/mouse did enumerate in the kernel, but owner interaction failed. A capability-based USB input classification change is saved as an **unvalidated prototype**: syntax and execution against built-in inputs passed; execution with USB input attached and desktop restart are still pending. It is not included in revision 13. The 30-minute WLAN SSH helper expired normally; a later 60-minute instance was verified and stopped during shutdown. USB re-enumeration required a ten-second cable disconnect. Resume only after the owner reconnects devices and asks to continue. Build image and SSD are being safely ejected.
+
+### Shelved and cleanup authorized (2026-12-08)
+
+Owner requested documentation and removal of all project-related local data, including builds, caches and containers. Final handoff: docs/SHELVED.md. No further tablet tests or flashes are requested. Preserve only tracked source/documentation on GitHub; delete local private backups/keys and binaries rather than publish them. Cleanup verification will be recorded before deleting the local checkout.
