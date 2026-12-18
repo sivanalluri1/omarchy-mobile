@@ -1,0 +1,435 @@
+{
+  "audited_at_utc": "2026-12-18T23:54:17Z",
+  "source_url": "https://github.com/pliskin-industrie/gta4xlve-pmos",
+  "source_commit": "ac40ad2236515ed363f589ae9ffce851e01a2290",
+  "kernel_base_tags": {
+    "v7.3.3": "d50d994bffa3c7c6db2d8bc4c5f0c55e3f46b0cd",
+    "v6.18.62": "c3f63d70f236bb7685e6d11d1d9b5b351552e600"
+  },
+  "original_mainline_branch_head_observed": "260d20b8d29a7aadf335e96e84b87b56436832da",
+  "baseline_our_repo": "e0a154ad6b4a4219ed618279b6c2f1cb9dc5c572",
+  "builds_started": false,
+  "device_access_performed": false,
+  "images_generated": false,
+  "patches": [
+    {
+      "number": 1,
+      "file": "0001-drm-msm-adreno-Add-A618-speedbin-0x9f.patch",
+      "sha256_7_3_3": "79394e7615e9d587645992a6e33319f17addc002d4a38756f8dcf8f44a07ef09",
+      "sha256_6_18_62": "5f400b928bbfa3edb00686fac1ac00f6e0d7892f3e89eff80e31fe7e8f9ba9c9",
+      "byte_identical": false,
+      "subject": "[PATCH 01/25] drm/msm/adreno: Add A618 speedbin 0x9f",
+      "files": [
+        "drivers/gpu/drm/msm/adreno/a6xx_catalog.c"
+      ],
+      "signed_off": true,
+      "patch_id_7_3_3": "c005ef7b6714f12deda8a6fcd633dbe1bbc3022c",
+      "patch_id_6_18_62": "c005ef7b6714f12deda8a6fcd633dbe1bbc3022c",
+      "same_stable_patch_id": true
+    },
+    {
+      "number": 2,
+      "file": "0002-arm64-dts-qcom-sc7180-Add-0x9f-Adreno-speed-bin.patch",
+      "sha256_7_3_3": "40e134e0a4d58b9087b48a90808d22c2a15a0f512568329e730719c94d76406f",
+      "sha256_6_18_62": "573a71d228809667cf9481e14200ee9a2aebe215999a1eeac0d678099b1043c0",
+      "byte_identical": false,
+      "subject": "[PATCH 02/25] arm64: dts: qcom: sc7180: Add 0x9f Adreno speed bin",
+      "files": [
+        "arch/arm64/boot/dts/qcom/sc7180.dtsi"
+      ],
+      "signed_off": true,
+      "patch_id_7_3_3": "e718d4ab9b137d78467d1abeddddcdf8c4c572f9",
+      "patch_id_6_18_62": "e718d4ab9b137d78467d1abeddddcdf8c4c572f9",
+      "same_stable_patch_id": true
+    },
+    {
+      "number": 3,
+      "file": "0003-drm-msm-adreno-Add-ZAP-firmware-name-to-A618.patch",
+      "sha256_7_3_3": "0c20e8e8aa2bc971365e2b4db4697f274a41032b904a4ec225a9ff5483d83eb6",
+      "sha256_6_18_62": "5a6a36c1a1643aa6b96d291e55178746c4a696086e6de53c7f087cd348a0bfd1",
+      "byte_identical": false,
+      "subject": "[PATCH 03/25] drm/msm/adreno: Add ZAP firmware name to A618",
+      "files": [
+        "drivers/gpu/drm/msm/adreno/a6xx_catalog.c"
+      ],
+      "signed_off": true,
+      "patch_id_7_3_3": "a566c677bda655118206d6f98d3f7b8aa54a9535",
+      "patch_id_6_18_62": "da7dd2b08f8ee4d54be57d61cb3c070d8704738a",
+      "same_stable_patch_id": false
+    },
+    {
+      "number": 4,
+      "file": "0004-drm-msm-adreno-Add-A618-hwcg.patch",
+      "sha256_7_3_3": "50604ff9da23b3d30c287bc714ef240853a144e0510defaa19065326446577e6",
+      "sha256_6_18_62": "65375fe180525e341c15f1b698e4c3bec3c99ae30b795faae7a2de180bd4763f",
+      "byte_identical": false,
+      "subject": "[PATCH 04/25] drm/msm/adreno: Add A618 hwcg",
+      "files": [
+        "drivers/gpu/drm/msm/adreno/a6xx_catalog.c"
+      ],
+      "signed_off": true,
+      "patch_id_7_3_3": "2070384154069afb3d02f4a4261344cc8ad848df",
+      "patch_id_6_18_62": "9161e3b8f2506ca492dd8172808a567978515354",
+      "same_stable_patch_id": false
+    },
+    {
+      "number": 5,
+      "file": "0005-arm64-dts-qcom-sc7180-Add-CDSP-remoteproc.patch",
+      "sha256_7_3_3": "96945f4fefa52f5d48a9092fd0dc4500624a7dbf8d0cbeffb1dbf8e10967add0",
+      "sha256_6_18_62": "0158307c60ca7e56ccbe31ab7709e8c73d751e1bf5afcd8a57f3e62394bc21ce",
+      "byte_identical": false,
+      "subject": "[PATCH 05/25] arm64: dts: qcom: sc7180: Add CDSP remoteproc",
+      "files": [
+        "arch/arm64/boot/dts/qcom/sc7180.dtsi"
+      ],
+      "signed_off": true,
+      "patch_id_7_3_3": "7a5f9f60688633faeef5f9aa69fabfec27066f5b",
+      "patch_id_6_18_62": "7a5f9f60688633faeef5f9aa69fabfec27066f5b",
+      "same_stable_patch_id": true
+    },
+    {
+      "number": 6,
+      "file": "0006-arm64-dts-qcom-sc7180-Add-GPI-DMA.patch",
+      "sha256_7_3_3": "dd2c9ea681cf1240dd79b5c838def02599015f8d65872c3a69ce9f9a7bf8043a",
+      "sha256_6_18_62": "d1114ae40d511e5bb9c09f38aa85d5b8539cb6533803f1531a48db3a98fb2aa3",
+      "byte_identical": false,
+      "subject": "[PATCH 06/25] arm64: dts: qcom: sc7180: Add GPI DMA",
+      "files": [
+        "arch/arm64/boot/dts/qcom/sc7180.dtsi"
+      ],
+      "signed_off": true,
+      "patch_id_7_3_3": "e95452c27406caff6dead8c43664d52c41730b25",
+      "patch_id_6_18_62": "e95452c27406caff6dead8c43664d52c41730b25",
+      "same_stable_patch_id": true
+    },
+    {
+      "number": 7,
+      "file": "0007-arm64-dts-qcom-sc7180-Mark-ADSP-as-non-secure.patch",
+      "sha256_7_3_3": "fa6fe328d823bbbb5c61bf280ae4f9079cc7fd114567346a1cfd6ce0943c6e1e",
+      "sha256_6_18_62": "4ddb4a3c9927b65285629a87b97209090d4952c3ba6e7c0f3aa683ad696415da",
+      "byte_identical": false,
+      "subject": "[PATCH 07/25] arm64: dts: qcom: sc7180: Mark ADSP as non-secure",
+      "files": [
+        "arch/arm64/boot/dts/qcom/sc7180.dtsi"
+      ],
+      "signed_off": true,
+      "patch_id_7_3_3": "fc4f73b0fccabacabcf49400896a9bd93d1c9a01",
+      "patch_id_6_18_62": "fc4f73b0fccabacabcf49400896a9bd93d1c9a01",
+      "same_stable_patch_id": true
+    },
+    {
+      "number": 8,
+      "file": "0008-arm64-dts-qcom-sc7180-Add-sound-nodes.patch",
+      "sha256_7_3_3": "67f082ddced83f1b06a6883124837a72316cdad5e6744501d4089c25d343af5d",
+      "sha256_6_18_62": "c1faea61fd99906863a00822493f4835493970c27fd5ff50770c84e45a9155e3",
+      "byte_identical": false,
+      "subject": "[PATCH 08/25] arm64: dts: qcom: sc7180: Add sound nodes",
+      "files": [
+        "arch/arm64/boot/dts/qcom/sc7180.dtsi"
+      ],
+      "signed_off": true,
+      "patch_id_7_3_3": "a371fe7e855521e140fa20e41c8499fc9fa9faf2",
+      "patch_id_6_18_62": "a371fe7e855521e140fa20e41c8499fc9fa9faf2",
+      "same_stable_patch_id": true
+    },
+    {
+      "number": 9,
+      "file": "0009-backlight-qcom-wled-fix-unbalanced-enable-irq.patch",
+      "sha256_7_3_3": "1213ef49be840f2cd5169e6b11157a4ded32744d234b20797a23aab38091a2ad",
+      "sha256_6_18_62": "a43ebfaec55935e60ca2889d8002acd8eabc1c56cfc288934f5785e3ebb91ef4",
+      "byte_identical": false,
+      "subject": "[PATCH 09/25] backlight: qcom-wled: fix unbalanced enable irq",
+      "files": [
+        "drivers/video/backlight/qcom-wled.c"
+      ],
+      "signed_off": false,
+      "patch_id_7_3_3": "5b51513e8d4926cb17638060a612a894eaecd488",
+      "patch_id_6_18_62": "5b51513e8d4926cb17638060a612a894eaecd488",
+      "same_stable_patch_id": true
+    },
+    {
+      "number": 10,
+      "file": "0010-soc-qcom-pd-mapper-Add-CDSP-domain-to-SC7180.patch",
+      "sha256_7_3_3": "d0cec592737bc81d4e535d565f5ec5e8e5c91afef478eaa1c50a515612a16a11",
+      "sha256_6_18_62": "d921ef5fb6cbb3511f98fb870b54396b93fd225a05ed86c27fa0c3444535096d",
+      "byte_identical": false,
+      "subject": "[PATCH 10/25] soc: qcom: pd-mapper: Add CDSP domain to SC7180",
+      "files": [
+        "drivers/soc/qcom/qcom_pd_mapper.c"
+      ],
+      "signed_off": true,
+      "patch_id_7_3_3": "dba60dc0b5085897dfeadd03a9cfd3da9b420005",
+      "patch_id_6_18_62": "dba60dc0b5085897dfeadd03a9cfd3da9b420005",
+      "same_stable_patch_id": true
+    },
+    {
+      "number": 11,
+      "file": "0011-soc-qcom-pd-mapper-Add-SM7125-support.patch",
+      "sha256_7_3_3": "f08e0c55eca80d328dfbaff19bfe0dd84e81cbcef421182432512a19e3354665",
+      "sha256_6_18_62": "840090112d0184b706bf71e9950fd039128872c0576044569eba77bdfc9230a4",
+      "byte_identical": false,
+      "subject": "[PATCH 11/25] soc: qcom: pd-mapper: Add SM7125 support",
+      "files": [
+        "drivers/soc/qcom/qcom_pd_mapper.c"
+      ],
+      "signed_off": true,
+      "patch_id_7_3_3": "addc4ac47b0d4771c6338c71ff82d7af6b837cf3",
+      "patch_id_6_18_62": "f41050b18d351779b512c1bc41ac8d367293e34d",
+      "same_stable_patch_id": false
+    },
+    {
+      "number": 12,
+      "file": "0012-firmware-qcom-tzmem-disable-sm7125-platform.patch",
+      "sha256_7_3_3": "96bf64c870498fef3e3adfa3d2ac69118e0240e9c5945d7a98a83c7a481eaadc",
+      "sha256_6_18_62": "0b94fe341d9d28ea9cb9283dfa7939c4aa6914ec3233374b967b1f0648e31d5e",
+      "byte_identical": false,
+      "subject": "[PATCH 12/25] firmware: qcom: tzmem: disable sm7125 platform",
+      "files": [
+        "drivers/firmware/qcom/qcom_tzmem.c"
+      ],
+      "signed_off": true,
+      "patch_id_7_3_3": "2505345d17b2a12e2c3fd26ee030e5f005e6ba4b",
+      "patch_id_6_18_62": "2505345d17b2a12e2c3fd26ee030e5f005e6ba4b",
+      "same_stable_patch_id": true
+    },
+    {
+      "number": 13,
+      "file": "0013-arm64-dts-qcom-Add-Samsung-SM7125-a52q-and-a72q-dts.patch",
+      "sha256_7_3_3": "f0a665695d0af95d2fdcc67902f95633e18b6b8e2db1f7099d2e691903e5a47b",
+      "sha256_6_18_62": "02a972ce565c13d8bc954e582d3ca8dc283d361e2f325b11cee913bebd54721e",
+      "byte_identical": false,
+      "subject": "[PATCH 13/25] arm64: dts: qcom: Add Samsung SM7125, a52q and a72q dts",
+      "files": [
+        "arch/arm64/boot/dts/qcom/Makefile",
+        "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts",
+        "arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts",
+        "arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi"
+      ],
+      "signed_off": false,
+      "patch_id_7_3_3": "fcc5d1c0d06268dd44346d915122d4b744494004",
+      "patch_id_6_18_62": "270760b0b447abf874bbdc79d29b67fe4dc2f2de",
+      "same_stable_patch_id": false
+    },
+    {
+      "number": 14,
+      "file": "0014-power-supply-sm5714-Add-Silicon-Mitus-SM5714-fuelgau.patch",
+      "sha256_7_3_3": "693c46de4a1ede9cb139b57fedd2164c12cf54039ea35ae1c2bdbbe6d24c8270",
+      "sha256_6_18_62": "ddbe2f6ca67c5efb9f71e2fbab1d5b2ea5e9b4ab3f0b2a608433c2bef4603ddc",
+      "byte_identical": false,
+      "subject": "[PATCH 14/25] power: supply: sm5714: Add Silicon Mitus SM5714 fuelgauge and charger driver",
+      "files": [
+        "drivers/power/supply/Kconfig",
+        "drivers/power/supply/Makefile",
+        "drivers/power/supply/sm5714-charger.c",
+        "drivers/power/supply/sm5714-fg.c"
+      ],
+      "signed_off": false,
+      "patch_id_7_3_3": "6c041fb47541ff302915eef6fb11f62faf538107",
+      "patch_id_6_18_62": "9a883dfebae176e0e2dda5727892d500e4ed7056",
+      "same_stable_patch_id": false
+    },
+    {
+      "number": 15,
+      "file": "0015-arm64-dts-qcom-add-Samsung-Galaxy-Tab-S6-Lite-gta4xl.patch",
+      "sha256_7_3_3": "038eb3c46f0072c5a140e174ca4cb4252163806fbe76d08fd44c8cc159db8f54",
+      "sha256_6_18_62": "3f97e720afe21196ee73067a75c2f60f174cf6a46a01f912efe3f2de9fe724e9",
+      "byte_identical": false,
+      "subject": "[PATCH 15/25] arm64: dts: qcom: add Samsung Galaxy Tab S6 Lite (gta4xlve) DTS",
+      "files": [
+        "arch/arm64/boot/dts/qcom/Makefile",
+        "arch/arm64/boot/dts/qcom/sm7125-samsung-gta4xlve.dts"
+      ],
+      "signed_off": false,
+      "patch_id_7_3_3": "af0f6884437a6d07c6a0749b787444e6e5918d5a",
+      "patch_id_6_18_62": "5c06691507220e43b1042423a77e4c0d0e023a13",
+      "same_stable_patch_id": false
+    },
+    {
+      "number": 16,
+      "file": "0016-ASoC-qcom-sm8250-clock-the-quaternary-and-quinary-MI.patch",
+      "sha256_7_3_3": "a20b7dd4fb225cfd5a67bae22be912b646054c8821216f9d19e5ea02e6636655",
+      "sha256_6_18_62": "d9eb3020efbe9fec021c23e87545fc192a383526fbfa7cb3dcd6f42458f32334",
+      "byte_identical": false,
+      "subject": "[PATCH 16/25] ASoC: qcom: sm8250: clock the quaternary and quinary MI2S links",
+      "files": [
+        "sound/soc/qcom/sm8250.c"
+      ],
+      "signed_off": false,
+      "patch_id_7_3_3": "84de6672448e368dcc98e35396aa027653011b94",
+      "patch_id_6_18_62": "b865203dcf34080f8164caa2b49601cae21681bf",
+      "same_stable_patch_id": false
+    },
+    {
+      "number": 17,
+      "file": "0017-ASoC-qcom-sm8250-tell-MI2S-codecs-the-frame-layout-a.patch",
+      "sha256_7_3_3": "c70b0c60e770a320548520864d2ac295561aedab757b22b17c0467a144000368",
+      "sha256_6_18_62": "0730f3fd440926973ce9c155ce52d729d1d305798960cc4091ef8033b6609975",
+      "byte_identical": false,
+      "subject": "[PATCH 17/25] ASoC: qcom: sm8250: tell MI2S codecs the frame layout, and tell all of them",
+      "files": [
+        "sound/soc/qcom/sm8250.c"
+      ],
+      "signed_off": false,
+      "patch_id_7_3_3": "6a48d2bf9c90aea2a6ce9b55dcd9b90536f0d754",
+      "patch_id_6_18_62": "50a182fdcb9d5807e337ee9c2ae1f245eae47be4",
+      "same_stable_patch_id": false
+    },
+    {
+      "number": 18,
+      "file": "0018-regulator-add-Renesas-ISL98608-display-bias-regulato.patch",
+      "sha256_7_3_3": "2f0adec68e1cc4212a5db52e07d527d238e952bff09fe52caede31d52fa0c184",
+      "sha256_6_18_62": "cd40112940c985bd575731c4096aa7d56aa7a4294bd4fcff51dcb146d40ac0f8",
+      "byte_identical": false,
+      "subject": "[PATCH 18/25] regulator: add Renesas ISL98608 display bias regulator driver",
+      "files": [
+        "drivers/regulator/Kconfig",
+        "drivers/regulator/Makefile",
+        "drivers/regulator/isl98608-regulator.c"
+      ],
+      "signed_off": true,
+      "patch_id_7_3_3": "9c8d502ce160373bfb6f39362b6672daba511576",
+      "patch_id_6_18_62": "f71787c2a204092757423b81ba34d63938074a17",
+      "same_stable_patch_id": false
+    },
+    {
+      "number": 19,
+      "file": "0019-input-himax_hx83112b-add-SPI-transport-and-hx83102e-.patch",
+      "sha256_7_3_3": "773b5207e400d0257409f31177712c78b173ca7bf9a3609b9c1f9573e05480d2",
+      "sha256_6_18_62": "0cfd300d3f7a4b0c74639cbb1c3d2e85c0140fb90e1f77109f6aed8e77afbb06",
+      "byte_identical": false,
+      "subject": "[PATCH 19/25] input: himax_hx83112b - add SPI transport and hx83102e support",
+      "files": [
+        "drivers/input/touchscreen/Kconfig",
+        "drivers/input/touchscreen/himax_hx83112b.c"
+      ],
+      "signed_off": true,
+      "patch_id_7_3_3": "5cb09581bc348fd09a9077593a97a9f082988d78",
+      "patch_id_6_18_62": "95ba43503ecef76f69585b9c3952b78ad5bae407",
+      "same_stable_patch_id": false
+    },
+    {
+      "number": 20,
+      "file": "0020-drm-panel-himax-hx83102-add-BOE-TV104WUM-and-DCS-bac.patch",
+      "sha256_7_3_3": "518bda12ec715e171e50eb28454af9d2c1c449c314063373d1cd96b6c649c085",
+      "sha256_6_18_62": "3d37e4a9a658f5f95dc219b59d6d2afdfee5d21477deabd4cef896389c3c9aa4",
+      "byte_identical": false,
+      "subject": "[PATCH 20/25] drm/panel: himax-hx83102: add BOE TV104WUM and DCS backlight",
+      "files": [
+        "drivers/gpu/drm/panel/panel-himax-hx83102.c"
+      ],
+      "signed_off": true,
+      "patch_id_7_3_3": "59efd5d79b4bc46dd1cdd79a3f14b806fba197f7",
+      "patch_id_6_18_62": "59bfadedb9c8feed9297274ea665207043d1dad1",
+      "same_stable_patch_id": false
+    },
+    {
+      "number": 21,
+      "file": "0021-Bluetooth-hci_qca-fix-a-memdump-use-after-free-and-k.patch",
+      "sha256_7_3_3": "835a7dbb897f7ed2e5b2675c608c2e1cb3097a0715f469b4613dd9e93afb81f4",
+      "sha256_6_18_62": "df4905aeba1966312a8063173af0f1889e9722f0089a94e425b682c952382102",
+      "byte_identical": false,
+      "subject": "[PATCH 21/25] Bluetooth: hci_qca: fix a memdump use-after-free, and keep WCN3991 awake",
+      "files": [
+        "drivers/bluetooth/hci_qca.c",
+        "include/net/bluetooth/hci.h",
+        "include/net/bluetooth/hci_core.h"
+      ],
+      "signed_off": true,
+      "patch_id_7_3_3": "1dc06794c8d1615616a12ef21e4dad495c38e85c",
+      "patch_id_6_18_62": "1dc06794c8d1615616a12ef21e4dad495c38e85c",
+      "same_stable_patch_id": true
+    },
+    {
+      "number": 22,
+      "file": "0022-arm64-dts-qcom-gta4xlve-enable-panel-touch-audio-and.patch",
+      "sha256_7_3_3": "538f5a66b4c9e7ff048266467fdc06cf6f066d5497f0d99e4cca2c3d875ef83f",
+      "sha256_6_18_62": "e3f1b2e5716f690f696a33a8b274138e8a73dd6c7c57f57daa95238c0b7ffd77",
+      "byte_identical": false,
+      "subject": "[PATCH 22/25] arm64: dts: qcom: gta4xlve: enable panel, touch, audio and Wi-Fi",
+      "files": [
+        "arch/arm64/boot/dts/qcom/sm7125-samsung-gta4xlve.dts"
+      ],
+      "signed_off": true,
+      "patch_id_7_3_3": "457acb9fdb2fc59f19364cdf3180f3a02f8f248e",
+      "patch_id_6_18_62": "457acb9fdb2fc59f19364cdf3180f3a02f8f248e",
+      "same_stable_patch_id": true
+    },
+    {
+      "number": 23,
+      "file": "0023-arm64-dts-qcom-gta4xlve-disable-USB2-LPM-and-tune-QU.patch",
+      "sha256_7_3_3": "a1b874727b59138907ade0beae189fa8b05156e56aa9a1ee9d27e447f3ec76ad",
+      "sha256_6_18_62": "a8bbe6e7e24de3244686b2e678134fe9ac5345d8ade6f7ae45743bbb4704a215",
+      "byte_identical": false,
+      "subject": "[PATCH 23/25] arm64: dts: qcom: gta4xlve: disable USB2 LPM and tune QUSB2 PHY",
+      "files": [
+        "arch/arm64/boot/dts/qcom/sm7125-samsung-gta4xlve.dts"
+      ],
+      "signed_off": true,
+      "patch_id_7_3_3": "5ba85de83403de1b6917380f853361238718afed",
+      "patch_id_6_18_62": "5ba85de83403de1b6917380f853361238718afed",
+      "same_stable_patch_id": true
+    },
+    {
+      "number": 24,
+      "file": "0024-arm64-dts-qcom-gta4xlve-describe-the-battery.patch",
+      "sha256_7_3_3": "03554c315cc68fbae9710049727093ce6aefdf13c17615ea5f196b2da3c3e3aa",
+      "sha256_6_18_62": "62c00c74a8103a804f98f9573f876e13e3dd0a697631a9c7cba0fd2223b5e503",
+      "byte_identical": false,
+      "subject": "[PATCH 24/25] arm64: dts: qcom: gta4xlve: describe the battery",
+      "files": [
+        "arch/arm64/boot/dts/qcom/sm7125-samsung-gta4xlve.dts"
+      ],
+      "signed_off": true,
+      "patch_id_7_3_3": "6519ccf77c9ca28b56532a49428b186343d148b8",
+      "patch_id_6_18_62": "6519ccf77c9ca28b56532a49428b186343d148b8",
+      "same_stable_patch_id": true
+    },
+    {
+      "number": 25,
+      "file": "0025-power-supply-sm5714-fg-fix-units-and-report-capacity.patch",
+      "sha256_7_3_3": "7a51f7d7be1049214a5ffb59673de98c4a588cfbe1e22a2546a1f942e315a639",
+      "sha256_6_18_62": "143560f8c061a005b0b404754429cfa52d083e97f6067e9fd707a3e84426eece",
+      "byte_identical": false,
+      "subject": "[PATCH 25/25] power: supply: sm5714-fg: fix units and report capacity",
+      "files": [
+        "drivers/power/supply/sm5714-fg.c"
+      ],
+      "signed_off": true,
+      "patch_id_7_3_3": "893a34a95f06036f1e64f9b097a1691f543df4ac",
+      "patch_id_6_18_62": "893a34a95f06036f1e64f9b097a1691f543df4ac",
+      "same_stable_patch_id": true
+    }
+  ],
+  "config_sha256": {
+    "config-6.14.7-gta4xlve-full": "239d3ac61be32fa180c7f3a33b6c57e4c10225aee9050e14854cda068c3624cc",
+    "config-6.18.62-gta4xlve": "633546463518138786258a21ecc5dd9e6c7300cc181dfbc4d7058dd17dfa49d1",
+    "config-7.3.3-gta4xlve": "2a2eff05c775b7c8a2ad5727cc883804938db5a077b96d281d8f935c4ad02f21"
+  },
+  "vendor_comparison": {
+    "revision": "21b136df15332dfc3569223a3b5784f778ae8b40",
+    "files": [
+      {
+        "path": "drivers/battery/charger/sm5714_charger.c",
+        "sha256": "9f20e109246cc5402fe372f5b4759663146957ba150917be183b64104c5a673a",
+        "bytes": 45287
+      },
+      {
+        "path": "drivers/battery/fuelgauge/sm5714_fuelgauge.c",
+        "sha256": "bba3e6d270609f1a36d3759c6ab782b0d144954ca4c26ee442d3cf0bf5996a5a",
+        "bytes": 92902
+      },
+      {
+        "path": "drivers/mfd/sm/sm5714/sm5714_core.c",
+        "sha256": "d60fe423914ef5719182f1849d9cd2f34405a9b8ad9e3c3318d0e1aa9982ba1a",
+        "bytes": 12921
+      }
+    ]
+  },
+  "limitations": [
+    "Changed-file patch application check, not a full kernel checkout or include/Kconfig/schema validation",
+    "No compilation, dtc, boot tool execution, root filesystem generation, Docker start or device access",
+    "No independent verification of maintainer runtime claims; no thermal, charging, suspend, S Pen or Bluetooth audio acceptance",
+    "No new hardware support assertions from patch applicability"
+  ]
+}

@@ -1,5 +1,7 @@
 # Development steps
 
+**Historical 4.14 workflow.** As of 2026-12-18, use PLAN.md for the modern-kernel evaluation. The current authorization is audit/planning only; do not run the build, packaging or hardware commands below as part of it.
+
 Run from the repository root. Build/package scripts do not flash or reboot the tablet.
 
 ## Storage and builder

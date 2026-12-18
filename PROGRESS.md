@@ -1,6 +1,6 @@
 # Progress
 
-Status: step 10 in progress. Revision 13 runs the native Arch/Omarchy mobile prototype with Power-button display controls and untimed deep sleep/resume. Packaged startup/cleanup, actual sleep timing, RTC alarm disabled, Wi-Fi/power-policy restoration and post-resume app cycles are verified. Connected-WLAN sleep, USB recovery reliability, secure locking, idle/low-battery actions and longer hardware/drain checks remain open. BusyBox remains PID 1.
+Status: source-only mainline-port audit and updated plan completed on 2026-12-18; builds and hardware work remain paused. Historical revision-13 results follow. Current blockers and new gates are in docs/mainline-port-audit.md and PLAN.md.
 
 - [x] Read-only SM-P613 hardware audit.
 - [x] Pin and fetch the exact running kernel source.
@@ -599,3 +599,15 @@ Owner requested documentation and removal of all project-related local data, inc
 ### Shelving cleanup verified (2026-12-08)
 
 Removed the SSD project folder (about 78 GiB), matching Downloads archives/extractions and Omarchy ISO, old Codex audit/output files and the empty project visualization folder. Removed nine project Docker images, two downloaded build base images, both project volumes, all identified project build cache and build history. Docker now reports zero images, containers, volumes and build cache; no containers existed before cleanup. Removed the duplicate matching SM-P613 ROM under Documents/platform-tools; retained shared Android tools and another device’s flame ROM. No tablet writes or connection were performed. Final local checkout deletion follows the push/verification of this receipt, then SSD eject. Source, patches, sanitized results and the complete restart handoff remain on GitHub.
+
+### Source-only modern-kernel audit completed (2026-12-18)
+
+- [x] Recreate small source/documentation checkouts, without restoring old binaries, private keys/backups, SSD build image or Docker resources.
+- [x] Pin gta4xlve-pmos at ac40ad2236515ed363f589ae9ffce851e01a2290.
+- [x] Resolve both advertised stable base tags and verify all 25 patches apply sequentially to each changed-file snapshot (50 checks).
+- [x] Compare the resulting board/driver/config/packaging code against our hardware records and pinned vendor SM5714 code.
+- [x] Record a patch-by-patch audit and machine-readable source/config hashes.
+- [x] Replace the old default plan with modern-kernel evaluation gates and explicit build/hardware authorization boundaries.
+- [ ] Resolve charger register-width/protection, boot packaging/AVB/root contract, fresh recovery and complete firmware/service reproduction blockers before a future build phase.
+
+No compilation, DT compilation, rootfs/image generation, Docker startup, tablet access, reboot or flash was performed. The candidate is promising, not build/flash-ready. Main findings: 16-bit charger regmap versus pinned vendor byte transactions; inherited charging values and incomplete protection policy; opaque boot-image tail preservation; missing audio workaround; undocumented Bluetooth IBS setting and private address placeholder; peripheral-only USB; no demonstrated S Pen or suspend support. Patch applicability does not establish any new hardware pass. See docs/mainline-port-audit.md and docs/build-records/mainline-port-audit.json.

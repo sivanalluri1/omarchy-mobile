@@ -111,3 +111,7 @@ remove another device's LineageOS flame download. Do not erase the whole SSD.
 5. Resume the unvalidated USB input check first, then the open acceptance matrix.
    Use bounded services, collect logs before rebooting, and commit only accurate
    pass/fail/blocked results. No tests are scheduled or left running by shelving.
+
+## Later source audit
+
+On 2026-12-18 the owner authorized a source-only audit and updated plan. Small repository/patch snapshots were recreated; builds and hardware work remain paused. No deleted binaries, private backups, keys or old Docker resources were recovered. Read [mainline-port-audit.md](mainline-port-audit.md) and [PLAN.md](../PLAN.md) before any revival.

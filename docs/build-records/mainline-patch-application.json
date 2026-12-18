@@ -1,0 +1,442 @@
+{
+  "7.3.3": {
+    "base_commit": "d50d994bffa3c7c6db2d8bc4c5f0c55e3f46b0cd",
+    "fetched_base_files": [
+      {
+        "path": "arch/arm64/boot/dts/qcom/Makefile",
+        "sha256": "b78adb4942092b1e0cd4ea4cf115b08becbc99d659d41ee97090fbb3d0030119",
+        "bytes": 26622
+      },
+      {
+        "path": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "sha256": "d15a49609b66d16b76df3728ea190b3ed2418723667179ff6514fddf4c26ef83",
+        "bytes": 121639
+      },
+      {
+        "path": "drivers/bluetooth/hci_qca.c",
+        "sha256": "1f8b5df4ee3dd48e73b24358fcb1620888e7b947c3d9bd623e71eaf0abb87ad1",
+        "bytes": 73110
+      },
+      {
+        "path": "drivers/firmware/qcom/qcom_tzmem.c",
+        "sha256": "3415308faf9a823d7170f0a470cee9654cb57653446618ce8b0b52b3e515c1a9",
+        "bytes": 12371
+      },
+      {
+        "path": "drivers/gpu/drm/msm/adreno/a6xx_catalog.c",
+        "sha256": "17eb678609709a0c90f109e510036c4a71cc24408e92e44eabad728ce7d9d6d0",
+        "bytes": 94925
+      },
+      {
+        "path": "drivers/gpu/drm/panel/panel-himax-hx83102.c",
+        "sha256": "ec29fef12b897b574aa6106f2a05eb78774e3ee0ebf3bbf73dd67d5707183ee3",
+        "bytes": 62948
+      },
+      {
+        "path": "drivers/input/touchscreen/Kconfig",
+        "sha256": "9606ddc56f259e319dfb3774c3cadac6e3b5dab72ece0dab160f24cc3c1f535c",
+        "bytes": 38757
+      },
+      {
+        "path": "drivers/input/touchscreen/himax_hx83112b.c",
+        "sha256": "59739fe86f01c2cfbf6a965499ecc285d239e22f4629b934d7b1cf22483d66aa",
+        "bytes": 10337
+      },
+      {
+        "path": "drivers/power/supply/Kconfig",
+        "sha256": "a09c7ca04c20696888e5a88904204979f9205eeda0d6799b4c458e55723d2f7e",
+        "bytes": 38103
+      },
+      {
+        "path": "drivers/power/supply/Makefile",
+        "sha256": "c9c2fa9cfa4a27e60476fab2410252b50099035e567e02698e9a90b3aa3608b8",
+        "bytes": 6817
+      },
+      {
+        "path": "drivers/regulator/Kconfig",
+        "sha256": "867a2089128a4d2eea4005ea162c5807fa79563dfb3b39a4996aad202b2f599f",
+        "bytes": 62167
+      },
+      {
+        "path": "drivers/regulator/Makefile",
+        "sha256": "825ccf0b4e1ad080780d24fba6b7425b2103a6c6fa566720b6fa5981970740f2",
+        "bytes": 11599
+      },
+      {
+        "path": "drivers/soc/qcom/qcom_pd_mapper.c",
+        "sha256": "3bff0265c5caadad5c7d35d7b844e53e0bec9945d3323878eda71dd15b39ff82",
+        "bytes": 18363
+      },
+      {
+        "path": "drivers/video/backlight/qcom-wled.c",
+        "sha256": "6133ac8802950297e8c788c146e5fb66a5c46c6cb3283224e34782bc127652df",
+        "bytes": 44918
+      },
+      {
+        "path": "include/net/bluetooth/hci.h",
+        "sha256": "5fe58184b124ff4d78a72704d5cf5df996e26885446bcb6ccb696bcfb1293ccd",
+        "bytes": 82217
+      },
+      {
+        "path": "include/net/bluetooth/hci_core.h",
+        "sha256": "e0fa868c1bb776f94fedfb501efd38c0ef2b49f4f99feb71ffb31df3fe2591e9",
+        "bytes": 70696
+      },
+      {
+        "path": "sound/soc/qcom/sm8250.c",
+        "sha256": "2fdbc3f20e3b8ac0e9f978f531e6d89a8ad393faefe825197a8bd149fec548e8",
+        "bytes": 7097
+      }
+    ],
+    "fetch_errors": [],
+    "sequential_patch_checks": [
+      {
+        "patch": "0001-drm-msm-adreno-Add-A618-speedbin-0x9f.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0002-arm64-dts-qcom-sc7180-Add-0x9f-Adreno-speed-bin.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0003-drm-msm-adreno-Add-ZAP-firmware-name-to-A618.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0004-drm-msm-adreno-Add-A618-hwcg.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0005-arm64-dts-qcom-sc7180-Add-CDSP-remoteproc.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0006-arm64-dts-qcom-sc7180-Add-GPI-DMA.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0007-arm64-dts-qcom-sc7180-Mark-ADSP-as-non-secure.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0008-arm64-dts-qcom-sc7180-Add-sound-nodes.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0009-backlight-qcom-wled-fix-unbalanced-enable-irq.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0010-soc-qcom-pd-mapper-Add-CDSP-domain-to-SC7180.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0011-soc-qcom-pd-mapper-Add-SM7125-support.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0012-firmware-qcom-tzmem-disable-sm7125-platform.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0013-arm64-dts-qcom-Add-Samsung-SM7125-a52q-and-a72q-dts.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0014-power-supply-sm5714-Add-Silicon-Mitus-SM5714-fuelgau.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0015-arm64-dts-qcom-add-Samsung-Galaxy-Tab-S6-Lite-gta4xl.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0016-ASoC-qcom-sm8250-clock-the-quaternary-and-quinary-MI.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0017-ASoC-qcom-sm8250-tell-MI2S-codecs-the-frame-layout-a.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0018-regulator-add-Renesas-ISL98608-display-bias-regulato.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0019-input-himax_hx83112b-add-SPI-transport-and-hx83102e-.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0020-drm-panel-himax-hx83102-add-BOE-TV104WUM-and-DCS-bac.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0021-Bluetooth-hci_qca-fix-a-memdump-use-after-free-and-k.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0022-arm64-dts-qcom-gta4xlve-enable-panel-touch-audio-and.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0023-arm64-dts-qcom-gta4xlve-disable-USB2-LPM-and-tune-QU.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0024-arm64-dts-qcom-gta4xlve-describe-the-battery.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0025-power-supply-sm5714-fg-fix-units-and-report-capacity.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      }
+    ],
+    "all_25_apply": true,
+    "scope": "Changed-file source snapshot only; no kernel configuration, build, DT compile, image generation or device access"
+  },
+  "6.18.62": {
+    "base_commit": "c3f63d70f236bb7685e6d11d1d9b5b351552e600",
+    "fetched_base_files": [
+      {
+        "path": "arch/arm64/boot/dts/qcom/Makefile",
+        "sha256": "b71c562e86038d93a34eec9063d5f4f01eeffc4ef7366c46797cb91276d24fd1",
+        "bytes": 20379
+      },
+      {
+        "path": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "sha256": "ab3d741e860b8596a768ba91fd5c7fb6c747dc2a6c5a47c23f1f87b18ac3fb6b",
+        "bytes": 120999
+      },
+      {
+        "path": "drivers/bluetooth/hci_qca.c",
+        "sha256": "c3d8116bac2b44a40b0d2f724aaa2ec74ff218d66dc5c0a948f3e82553759214",
+        "bytes": 72891
+      },
+      {
+        "path": "drivers/firmware/qcom/qcom_tzmem.c",
+        "sha256": "a8a0c0f8787236d40d653ef483a187855a28e0278c440ddf6776f1afd2cb58d3",
+        "bytes": 12449
+      },
+      {
+        "path": "drivers/gpu/drm/msm/adreno/a6xx_catalog.c",
+        "sha256": "f1c5d7bd37ea0ffe1aeeb1bfb98e62eaefac2acd7b9cfdd6d1a874b8a5e8f224",
+        "bytes": 57399
+      },
+      {
+        "path": "drivers/gpu/drm/panel/panel-himax-hx83102.c",
+        "sha256": "a704f9f1054ca4d7633f5e5e5a354bc505a1c2cc470b40ce99d24fcf4ee5efc9",
+        "bytes": 50575
+      },
+      {
+        "path": "drivers/input/touchscreen/Kconfig",
+        "sha256": "bf03db99b0af02915f107064044e00234fedd36cc66a21cf98b80b23a8f1801e",
+        "bytes": 39002
+      },
+      {
+        "path": "drivers/input/touchscreen/himax_hx83112b.c",
+        "sha256": "2a014e5cbaa632432316819ee1c2243e7d4f3a4931f663f3fc54f466e970bbaa",
+        "bytes": 10291
+      },
+      {
+        "path": "drivers/power/supply/Kconfig",
+        "sha256": "f7b8c230ddfcebc2b95065c74929986eed9e74c4726a57a5a93b0ef4910003b7",
+        "bytes": 34597
+      },
+      {
+        "path": "drivers/power/supply/Makefile",
+        "sha256": "5062242508ba3ccee99eabb032b03c2717a015fefcdfbea7b536e88e17eba842",
+        "bytes": 6322
+      },
+      {
+        "path": "drivers/regulator/Kconfig",
+        "sha256": "ee58e00ec356113beadaf9ce38731a6fc44ddbfcc14edec0911eea26d04be174",
+        "bytes": 59580
+      },
+      {
+        "path": "drivers/regulator/Makefile",
+        "sha256": "7bd594dd75b7ba37c45dd89d36a49791beeb574864b7051ed4751a9e21060ad1",
+        "bytes": 11190
+      },
+      {
+        "path": "drivers/soc/qcom/qcom_pd_mapper.c",
+        "sha256": "e632207f393a38d96d2920c0945bcdda6b37813b8ed637fcc703ad65de5adf23",
+        "bytes": 16677
+      },
+      {
+        "path": "drivers/video/backlight/qcom-wled.c",
+        "sha256": "1a7caf0bf0c4a132c4ba3946cc4098349dd6b002d5516d44a6f44ec9eff2e85b",
+        "bytes": 44987
+      },
+      {
+        "path": "include/net/bluetooth/hci.h",
+        "sha256": "e30db0aa52226344ebd087df8882da691b2b518f8383883e9f253449afad8707",
+        "bytes": 72151
+      },
+      {
+        "path": "include/net/bluetooth/hci_core.h",
+        "sha256": "e4bc00c1dabb82366930afbb00a5a509062bbfe70b620de1e13f7c1a02f1b9c5",
+        "bytes": 69436
+      },
+      {
+        "path": "sound/soc/qcom/sm8250.c",
+        "sha256": "fbf521a90a318ef2d815695e79afe23c7333dc7719962eea84efed9cbea502aa",
+        "bytes": 7156
+      }
+    ],
+    "fetch_errors": [],
+    "sequential_patch_checks": [
+      {
+        "patch": "0001-drm-msm-adreno-Add-A618-speedbin-0x9f.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0002-arm64-dts-qcom-sc7180-Add-0x9f-Adreno-speed-bin.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0003-drm-msm-adreno-Add-ZAP-firmware-name-to-A618.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0004-drm-msm-adreno-Add-A618-hwcg.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0005-arm64-dts-qcom-sc7180-Add-CDSP-remoteproc.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0006-arm64-dts-qcom-sc7180-Add-GPI-DMA.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0007-arm64-dts-qcom-sc7180-Mark-ADSP-as-non-secure.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0008-arm64-dts-qcom-sc7180-Add-sound-nodes.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0009-backlight-qcom-wled-fix-unbalanced-enable-irq.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0010-soc-qcom-pd-mapper-Add-CDSP-domain-to-SC7180.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0011-soc-qcom-pd-mapper-Add-SM7125-support.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0012-firmware-qcom-tzmem-disable-sm7125-platform.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0013-arm64-dts-qcom-Add-Samsung-SM7125-a52q-and-a72q-dts.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0014-power-supply-sm5714-Add-Silicon-Mitus-SM5714-fuelgau.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0015-arm64-dts-qcom-add-Samsung-Galaxy-Tab-S6-Lite-gta4xl.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0016-ASoC-qcom-sm8250-clock-the-quaternary-and-quinary-MI.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0017-ASoC-qcom-sm8250-tell-MI2S-codecs-the-frame-layout-a.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0018-regulator-add-Renesas-ISL98608-display-bias-regulato.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0019-input-himax_hx83112b-add-SPI-transport-and-hx83102e-.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0020-drm-panel-himax-hx83102-add-BOE-TV104WUM-and-DCS-bac.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0021-Bluetooth-hci_qca-fix-a-memdump-use-after-free-and-k.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0022-arm64-dts-qcom-gta4xlve-enable-panel-touch-audio-and.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0023-arm64-dts-qcom-gta4xlve-disable-USB2-LPM-and-tune-QU.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0024-arm64-dts-qcom-gta4xlve-describe-the-battery.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      },
+      {
+        "patch": "0025-power-supply-sm5714-fg-fix-units-and-report-capacity.patch",
+        "check_exit": 0,
+        "diagnostic": ""
+      }
+    ],
+    "all_25_apply": true,
+    "scope": "Changed-file source snapshot only; no kernel configuration, build, DT compile, image generation or device access"
+  }
+}

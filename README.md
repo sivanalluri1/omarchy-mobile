@@ -2,6 +2,8 @@
 
 **Shelved on 2026-12-08.** Local builds, backups, keys and project caches were selected for deletion at the owner’s request. Source and sanitized documentation are retained here. Read [the final handoff and restart requirements](docs/SHELVED.md) before resuming.
 
+**Source audit resumed on 2026-12-18; builds and hardware work remain paused.** Read the [mainline port audit](docs/mainline-port-audit.md) and [updated gated plan](PLAN.md). Historical shelving notes describe the earlier cleanup; only small audit sources have been recreated.
+
 Experimental native Linux and Omarchy bring-up for the Samsung Galaxy Tab S6 Lite 2022 Wi-Fi (SM-P613 / gta4xlveu).
 
 Current milestone: revision 13 runs native Arch, accelerated Hyprland and Omarchy's mobile home, launcher, bar, recents and on-screen keyboard on SM-P613. Touch/S Pen response, built-in audio and battery percentage are verified. Power controls now toggle the display over USB and enter untimed deep sleep when unplugged; Power wakes the desktop. The tested sleep path temporarily disables Wi-Fi, serializes power callbacks and restores their prior settings afterward. Packaged startup/cleanup and post-resume app checks passed.
