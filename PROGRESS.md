@@ -1,6 +1,6 @@
 # Progress
 
-Status: source-only mainline-port audit and updated plan completed on 2026-12-18; builds and hardware work remain paused. Historical revision-13 results follow. Current blockers and new gates are in docs/mainline-port-audit.md and PLAN.md.
+Status: Gate 1 bounded diagnostic source/design packet completed on 2026-12-18; no builds, images or hardware work. Charger telemetry/byte-width/error patches are uncompiled; managed charging and runtime qualification remain open. See docs/gate1-review.md and PLAN.md.
 
 - [x] Read-only SM-P613 hardware audit.
 - [x] Pin and fetch the exact running kernel source.
@@ -611,3 +611,15 @@ Removed the SSD project folder (about 78 GiB), matching Downloads archives/extra
 - [ ] Resolve charger register-width/protection, boot packaging/AVB/root contract, fresh recovery and complete firmware/service reproduction blockers before a future build phase.
 
 No compilation, DT compilation, rootfs/image generation, Docker startup, tablet access, reboot or flash was performed. The candidate is promising, not build/flash-ready. Main findings: 16-bit charger regmap versus pinned vendor byte transactions; inherited charging values and incomplete protection policy; opaque boot-image tail preservation; missing audio workaround; undocumented Bluetooth IBS setting and private address placeholder; peripheral-only USB; no demonstrated S Pen or suspend support. Patch applicability does not establish any new hardware pass. See docs/mainline-port-audit.md and docs/build-records/mainline-port-audit.json.
+
+### Gate 1 source/design work (2026-12-18)
+
+- [x] Add version-matched diagnostic charger patches (8-bit register values, read-error propagation, no charge-control writes or inherited phone current/autostop programming). Firmware-configured charging is not disabled; managed charging is not implemented.
+- [x] Fix gauge SOC-error paths before capacity/energy calculations.
+- [x] Define explicit diagnostic initramfs/header/cmdline/DTB/AVB/root/recovery contract and add read-only template inspector. No image generator was run or delivered.
+- [x] Pass four follow-up patch-application checks and eleven in-memory parser tests. No C compilation or DT compilation.
+- [x] Document missing proprietary firmware hashes/formats, a630_gmu versus old a618_gmu mismatch, MPSS/PD/RMTFS prerequisites, amp/UCM reproduction gap and private Bluetooth identity/IBS requirements.
+- [x] Pin upstream Omamobile source review and add a design-only ram-only descriptor with empty write lists and no Pixel slot-A panic.
+- [x] Record source-level board inheritance, recovery plan and phased service admission.
+
+Bounded-diagnostic Gate 1 deliverables are complete; no new hardware capability is asserted. Before hardware, fresh backups, compiled image/DT checks and inherited charging safety must be reviewed. Managed charging, firmware provisioning and audio reproduction remain explicit runtime prerequisites. No kernel/rootfs build, image generation, Docker startup, tablet access, reboot or flashing occurred. Gate 2 remains unauthorized.

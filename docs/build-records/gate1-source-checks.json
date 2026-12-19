@@ -1,0 +1,54 @@
+{
+  "source_checks": {
+    "7.3.3": {
+      "checks": [
+        {
+          "patch": "patches/mainline/gate1/7.3.3/0001-sm5714-diagnostic-read-only.patch",
+          "sha256": "35d63831b3e3250c7ec74351b00e22d1b5bff7a77e36ff5219c0677098900eb9",
+          "apply_check_exit": 0
+        },
+        {
+          "patch": "patches/mainline/gate1/7.3.3/0002-sm5714-fg-return-before-soc-calculation-on-error.patch",
+          "sha256": "f61cf5a60bc5da8f3ffeb7e0f8e795bf256e0cd5bc3e75f52fe8443d128b76ac",
+          "apply_check_exit": 0
+        }
+      ],
+      "no_charger_register_write_calls": true,
+      "no_good_thermal_health_claim_from_vbus": true,
+      "all_three_soc_error_paths_checked": true,
+      "compiled": false
+    },
+    "6.18.62": {
+      "checks": [
+        {
+          "patch": "patches/mainline/gate1/6.18.62/0001-sm5714-diagnostic-read-only.patch",
+          "sha256": "63c7a8dcd1ff75f948a71c5b2863513c5e42b49bd69f1cd1ff07d8ce1f336e43",
+          "apply_check_exit": 0
+        },
+        {
+          "patch": "patches/mainline/gate1/6.18.62/0002-sm5714-fg-return-before-soc-calculation-on-error.patch",
+          "sha256": "f61cf5a60bc5da8f3ffeb7e0f8e795bf256e0cd5bc3e75f52fe8443d128b76ac",
+          "apply_check_exit": 0
+        }
+      ],
+      "no_charger_register_write_calls": true,
+      "no_good_thermal_health_claim_from_vbus": true,
+      "all_three_soc_error_paths_checked": true,
+      "compiled": false
+    }
+  },
+  "python_tests": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p test_mainline_boot_inspection.py -v",
+    "cases": 11,
+    "result": "pass",
+    "fixtures": "in-memory structural buffers only; no image files",
+    "optimized_mode_repeat": "pass: PYTHONOPTIMIZE=1, same 11 cases; rejection checks do not depend on assert"
+  },
+  "scope": {
+    "kernel_or_dtb_build": false,
+    "image_generation": false,
+    "docker_started": false,
+    "device_access": false,
+    "flashing": false
+  }
+}

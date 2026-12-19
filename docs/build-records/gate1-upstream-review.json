@@ -1,0 +1,29 @@
+{
+  "commit": "73b1ab7018082dfc0bc8adde093ff7330c97225f",
+  "files": [
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "9f585ddc875f8cfed0b290e06acc05d9852a883529e3500587def902085c14c7"
+    },
+    {
+      "path": "device/gta7litewifi/device.conf",
+      "sha256": "a3c6ac44911c735933262abf013ffc97b1eaea2aca39bdc972795bcf6078859a"
+    },
+    {
+      "path": "device/r8q/device.conf",
+      "sha256": "75dbc0b8f0d00641d0192e2fae2962cc5a4c3e9e0a7c0ecb96a66d68434e3198"
+    },
+    {
+      "path": "initramfs/init",
+      "sha256": "88f4b43eeb34664f8ba52832b06f0ec5cd308918be57ba337479b110ff499301"
+    },
+    {
+      "path": "packages/omamobile-device-gta7litewifi/PKGBUILD",
+      "sha256": "176ff2db462bffb37308deb3cfd9d233bfaf5557d579f2c6477e9830314d2a21"
+    },
+    {
+      "path": "packages/omamobile-device-gta7litewifi/README.md",
+      "sha256": "aaeb8fc05a53a3f7101d78aecaf71b42e67ef10099aaa15b9befac58631e5b4d"
+    }
+  ]
+}

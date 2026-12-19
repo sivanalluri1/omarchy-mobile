@@ -1,6 +1,6 @@
 # SM-P613 plan: evaluate a modern-kernel Omamobile port
 
-Updated 2026-12-18. Scope currently authorized: **source audit, comparison and planning only**. No builds, image generation, Docker environment recreation, device access, reboots or flashing. Historical revision-13 development remains shelved. This plan supersedes the old default of completing all peripherals on kernel 4.14; that sequence and its results remain in PROGRESS.md and STEPS.md.
+Updated 2026-12-18. Scope currently authorized: **Gate 1 source changes, read-only preflight tests, documentation and planning only**. No builds, image generation, Docker environment recreation, device access, reboots or flashing. Historical revision-13 development remains shelved. This plan supersedes the old default of completing all peripherals on kernel 4.14; that sequence and its results remain in PROGRESS.md and STEPS.md.
 
 Target: SM-P613 / gta4xlveu, Qualcomm SM7125. Retain LineageOS as the behavior/recovery reference. Evaluate the exact-model gta4xlve mainline series, then integrate current Omamobile with a small device package rather than recreate the shared desktop/service platform.
 
@@ -15,18 +15,18 @@ Target: SM-P613 / gta4xlveu, Qualcomm SM7125. Retain LineageOS as the behavior/r
 
 Result: promising modern-kernel candidate, **not build/flash-ready**. Applicability does not mean the complete kernel compiles or the tablet works.
 
-## Gate 1 — close the design and reproduction gaps (not started)
+## Gate 1 — bounded diagnostic source/design packet (completed within source-only scope)
 
-- [ ] **Charger:** resolve the 16-bit regmap versus vendor byte-access discrepancy; define I/O error handling, float voltage, temperature cutoffs, source/current limits, watchdog and safe shutdown. Validate inherited settings against the tablet. Treat fuel-gauge reporting as separate from charger control.
-- [ ] **Boot packager:** specify explicit kernel/DTB/initramfs/cmdline inputs, component bounds, template/header provenance, permitted partitions, partition sizing and AVB/footer validation. Do not reuse the candidate's opaque tail copying or either old packager unchanged.
-- [ ] **Board audit:** review all inherited Samsung phone nodes, regulators, GPIOs, reserved-memory/ramoops regions, Type-C/role policy, panel variant, touchscreen and pen path. Schedule schema/include checks for the build phase; source inspection alone cannot validate them.
-- [ ] **Firmware/services:** list exact requested filenames, source partitions, extraction/conversion requirements, hashes and redistribution boundaries for ADSP/CDSP/MPSS, GPU, WLAN, Bluetooth and audio topology. Record module/PD/RMTFS startup order and preserve calibration/NV isolation.
-- [ ] **Missing reproducer:** define/include the amplifier workaround or proper fix and versioned UCM integration; specify Bluetooth's private address provisioning and `ibs_host_sleep` policy instead of relying on undocumented local state.
-- [ ] **Single-slot recovery:** design the button-accessible return path, backup/readback requirements and write allowlist. Candidate documentation changes BOOT and DTBO; our old BOOT-only approval/runbook does not cover it. No automatic A/B fallback is available.
-- [ ] **Upstream integration:** pin current Omamobile source and review its Samsung descriptor, storage guard, no-USB fallback and package boundaries. Proposed device package: `omamobile-device-gta4xlveu`, with upstream-agreed codename mapping to the kernel's `gta4xlve`.
-- [ ] Complete a build/hardware review packet with explicit unresolved items. Do not mark services, firmware extraction or recovery implemented merely because they are described.
+- [x] **Charger:** correct byte-width access and error handling in local patches, remove charge-control writes/inherited phone policy and adopt telemetry-only diagnostics. This does not inhibit firmware-configured charging or implement managed charging.
+- [x] **Boot contract:** specify explicit new initramfs/cmdline/DTB, fresh template provenance, header/component/AVB checks, storage boundaries and independent recovery. Deliver read-only preflight inspector and rejection tests; defer generator implementation to Gate 2.
+- [x] **Board source review:** inventory inherited regulator/GPIO/panel/Hall/codec/role/memory assumptions and list compiled-DT/hardware checks still required.
+- [x] **Firmware/services:** document requested paths, source/conversion/hash requirements, GPU GMU mismatch, PD/RMTFS/module order and private provisioning. Unknown output hashes remain explicit; no install payload delivered.
+- [x] **Missing reproducer policy:** document missing amp/UCM source and Bluetooth address/IBS requirements. Leave diagnostic audio/Bluetooth off rather than invent working service scripts.
+- [x] **Single-slot recovery design:** define fresh backup/readback, exact future write allowlist and no automatic fallback. No hardware actions performed.
+- [x] **Upstream integration review:** pin Omamobile at 73b1ab7018082dfc0bc8adde093ff7330c97225f and supply a design-only ram-only descriptor with empty write lists and Pixel no-USB panic disabled.
+- [x] Deliver [Gate 1 review packet](docs/gate1-review.md), code and verification records; preserve all runtime limitations.
 
-Exit criterion: the reproducibility and charging blockers are resolved or an explicit bounded diagnostic configuration is reviewed; packaging/storage/recovery contracts are concrete. This gate can produce documents and source review without hardware work. The owner has not yet authorized proceeding beyond this audit/plan task.
+The permitted bounded-diagnostic alternative is selected. **Managed charging, private firmware provisioning and amplifier recovery remain unresolved runtime requirements**, explicitly excluded from the first diagnostic service set. Read [the charging/service limits](docs/mainline-firmware-services.md) before interpreting this as readiness for hardware. The source changes are uncompiled; the future generator is specified, not implemented. Gate 2 still requires separate owner authorization. Nothing in this checklist is a new hardware pass.
 
 ## Gate 2 — offline build and image validation (requires future authorization)
 

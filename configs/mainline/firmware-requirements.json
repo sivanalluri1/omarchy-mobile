@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "kind": "requirements_not_install_manifest",
+  "candidate_commit": "ac40ad2236515ed363f589ae9ffce851e01a2290",
+  "proprietary_payloads_in_git": false,
+  "all_payloads_provisioned": false,
+  "entries": [
+    {
+      "id": "adsp",
+      "requested_paths": [
+        "qcom/sm7125/gta4xlve/adsp.mbn"
+      ],
+      "source_candidate": "matching own Samsung NON-HLOS/vendor firmware",
+      "private_payload_sha256": null,
+      "status": "not_provisioned",
+      "required_checks": [
+        "loader representation and ELF/MDT segments",
+        "fresh source/output hashes",
+        "board/firmware compatibility"
+      ]
+    },
+    {
+      "id": "cdsp",
+      "requested_paths": [
+        "qcom/sm7125/gta4xlve/cdsp.mbn"
+      ],
+      "source_candidate": "matching own Samsung NON-HLOS/vendor firmware",
+      "private_payload_sha256": null,
+      "status": "not_provisioned",
+      "required_checks": [
+        "loader representation and ELF/MDT segments",
+        "fresh source/output hashes",
+        "board/firmware compatibility"
+      ]
+    },
+    {
+      "id": "mpss",
+      "requested_paths": [
+        "qcom/sm7125/gta4xlve/modem.mbn"
+      ],
+      "source_candidate": "matching own Samsung NON-HLOS/vendor firmware",
+      "private_payload_sha256": null,
+      "status": "not_provisioned",
+      "required_checks": [
+        "loader representation and ELF/MDT segments",
+        "fresh source/output hashes",
+        "board/firmware compatibility"
+      ]
+    },
+    {
+      "id": "ipa",
+      "requested_paths": [
+        "qcom/sm7125/gta4xlve/ipa_fws.mbn"
+      ],
+      "source_candidate": "matching own Samsung NON-HLOS/vendor firmware",
+      "private_payload_sha256": null,
+      "status": "not_provisioned",
+      "required_checks": [
+        "loader representation and ELF/MDT segments",
+        "fresh source/output hashes",
+        "board/firmware compatibility"
+      ]
+    },
+    {
+      "id": "venus",
+      "requested_paths": [
+        "qcom/sm7125/gta4xlve/venus.mbn"
+      ],
+      "source_candidate": "matching own Samsung NON-HLOS/vendor firmware",
+      "private_payload_sha256": null,
+      "status": "not_provisioned",
+      "required_checks": [
+        "loader representation and ELF/MDT segments",
+        "fresh source/output hashes",
+        "board/firmware compatibility"
+      ]
+    },
+    {
+      "id": "gpu-zap",
+      "requested_paths": [
+        "qcom/sm7125/gta4xlve/a615_zap.mbn"
+      ],
+      "source_candidate": "matching own Samsung NON-HLOS/vendor firmware",
+      "private_payload_sha256": null,
+      "status": "not_provisioned",
+      "required_checks": [
+        "loader representation and ELF/MDT segments",
+        "fresh source/output hashes",
+        "board/firmware compatibility"
+      ]
+    },
+    {
+      "id": "gpu-sqe",
+      "requested_paths": [
+        "qcom/a630_sqe.fw",
+        "a630_sqe.fw"
+      ],
+      "historical_hash_reference": "docs/build-records/graphics-firmware.json",
+      "private_payload_sha256": null,
+      "status": "not_provisioned"
+    },
+    {
+      "id": "gpu-gmu",
+      "requested_paths": [
+        "qcom/a630_gmu.bin",
+        "a630_gmu.bin"
+      ],
+      "warning": "old manifest a618_gmu.bin is not an established equivalent",
+      "private_payload_sha256": null,
+      "status": "not_provisioned"
+    },
+    {
+      "id": "wlan",
+      "requested_family": "ath10k/WCN3990/hw1.0",
+      "requested_paths": [],
+      "status": "board/API-specific names and representation not fully resolved",
+      "source_candidates": [
+        "wlan/qca_cld/bdwlan.bin",
+        "wlan/qca_cld/bdwlan.bin1",
+        "wlan/qca_cld/bdwlan.bin2",
+        "wlanmdsp.mbn"
+      ],
+      "private_payload_sha256": null
+    },
+    {
+      "id": "bluetooth",
+      "requested_paths": [
+        "qca/crbtfw32.tlv",
+        "qca/crnv32u.bin"
+      ],
+      "status": "reported version-specific names; runtime identity not verified",
+      "private_payload_sha256": null,
+      "device_address": "private_required_nonzero_unicast",
+      "service_default": "off"
+    },
+    {
+      "id": "audio-ucm",
+      "requested_paths": [],
+      "requested_profile": "Samsung/gta4xlve",
+      "status": "complete versioned profile and amplifier fix missing",
+      "private_payload_sha256": null,
+      "service_default": "off"
+    }
+  ]
+}

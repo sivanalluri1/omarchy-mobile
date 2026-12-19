@@ -153,3 +153,7 @@ All candidate paths above refer to the pinned source commit, not moving main:
 - [Missing workarounds and provisioning](https://github.com/pliskin-industrie/gta4xlve-pmos/blob/ac40ad2236515ed363f589ae9ffce851e01a2290/docs/hacks.md)
 - [Samsung overlay behavior](https://github.com/pliskin-industrie/gta4xlve-pmos/blob/ac40ad2236515ed363f589ae9ffce851e01a2290/docs/abl-dtbo.md)
 - [Our accepted hardware baseline](SHELVED.md), [input](input-bringup.md), [audio](audio-bringup.md), [power](power-bringup.md), [architecture](../ARCHITECTURE.md).
+
+## Gate 1 follow-up
+
+The subsequent [Gate 1 packet](gate1-review.md) adds matched source patches and a bounded diagnostic contract. It corrects byte access/error handling and removes charge programming, rather than claiming complete charging protection. Boot packaging is specified with a read-only preflight; actual generation stays in Gate 2. Original audit findings above remain historical evidence; runtime qualification and missing firmware/audio inputs remain open.
