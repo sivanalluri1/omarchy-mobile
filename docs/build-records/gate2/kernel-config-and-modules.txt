@@ -1,0 +1,26 @@
+-ARM64_LSUI y
+-AS_HAS_LSUI y
+-CC_HAS_COUNTED_BY y
+-CC_HAS_MULTIDIMENSIONAL_NONSTRING y
+-DEBUG_EFI n
+-DEBUG_INFO y
+-DEBUG_INFO_COMPRESSED_NONE y
+-DEBUG_INFO_COMPRESSED_ZLIB n
+-DEBUG_INFO_COMPRESSED_ZSTD n
+-DEBUG_INFO_REDUCED y
+-DEBUG_INFO_SPLIT n
+-GDB_SCRIPTS n
+ AS_VERSION 24600 -> 24400
+ CC_VERSION_TEXT "aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0" -> "gcc (Debian 14.2.0-19) 14.2.0"
+ DEBUG_INFO_DWARF5 y -> n
+ DEBUG_INFO_NONE n -> y
+ GCC_VERSION 150200 -> 140200
+ LD_VERSION 24600 -> 24400
+MODULE_COUNT
+749
+REQUIRED_MODULES
+/work/out/modules-install/lib/modules/7.3.3-gta4xlve/kernel/drivers/bluetooth/hci_uart.ko.zst
+/work/out/modules-install/lib/modules/7.3.3-gta4xlve/kernel/drivers/remoteproc/qcom_q6v5_mss.ko.zst
+/work/out/modules-install/lib/modules/7.3.3-gta4xlve/kernel/drivers/net/wireless/ath/ath10k/ath10k_snoc.ko.zst
+MODULE_ABI
+7.3.3-gta4xlve SMP preempt mod_unload aarch64

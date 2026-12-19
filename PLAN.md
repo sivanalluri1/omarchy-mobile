@@ -26,16 +26,20 @@ Result: promising modern-kernel candidate, **not build/flash-ready**. Applicabil
 - [x] **Upstream integration review:** pin Omamobile at 73b1ab7018082dfc0bc8adde093ff7330c97225f and supply a design-only ram-only descriptor with empty write lists and Pixel no-USB panic disabled.
 - [x] Deliver [Gate 1 review packet](docs/gate1-review.md), code and verification records; preserve all runtime limitations.
 
-The permitted bounded-diagnostic alternative is selected. **Managed charging, private firmware provisioning and amplifier recovery remain unresolved runtime requirements**, explicitly excluded from the first diagnostic service set. Read [the charging/service limits](docs/mainline-firmware-services.md) before interpreting this as readiness for hardware. The source changes are uncompiled; the future generator is specified, not implemented. Gate 2 still requires separate owner authorization. Nothing in this checklist is a new hardware pass.
+The permitted bounded-diagnostic alternative is selected. **Managed charging, private firmware provisioning and amplifier recovery remain unresolved runtime requirements**, explicitly excluded from the first diagnostic service set. Read [the charging/service limits](docs/mainline-firmware-services.md) before interpreting this as readiness for hardware. The Gate 1 source changes have now compiled in Gate 2; the future generator remains specified, not implemented. Gate 2 offline work is authorized. Nothing in this checklist is a new hardware pass.
 
-## Gate 2 — offline build and image validation (authorized, in progress)
+## Gate 2 — offline build and image validation (offline milestones complete; exit blocked)
 
 - [x] Establish new isolated case-sensitive SSD build storage and disposable ARM64 toolchain. Old deleted private data has not been recovered.
-- [ ] Reproduce the maintainer-reported 7.3.3 source baseline first, subject to current-version/support review. Keep the 6.18.62 series separate and explicitly untested on hardware; do not silently combine series or choose LTS solely because its patches apply.
-- [ ] Configure and build kernel, DTBs and modules; run binding/DT/schema and warning checks, and verify required driver/module/firmware dependencies.
-- [ ] Build a minimal system with a conventional service manager, udev, pinned-key recovery access and a storage guard. Choose RAM/initramfs versus microSD root from the reviewed boot contract; neither is assumed to work already.
+- [x] Reproduce the maintainer-reported 7.3.3 source baseline first, subject to current-version/support review. Keep the 6.18.62 series separate and explicitly untested on hardware; do not silently combine series or choose LTS solely because its patches apply.
+- [x] Build kernel, DTB and 749 modules; run compile, overlay merge, memory-map, ABI, warning and dependency checks.
+- [ ] Clear DT-schema validation: 22 diagnostic headings remain. Missing private firmware prevents runtime dependency qualification.
+- [x] Build RAM diagnostic initramfs and separate Arch/systemd/udev ext4 root with matching modules; pass offline filesystem/package/service checks.
+- [ ] Provision recovery keys/firmware and connect the root boot chain. Neither component is hardware-admitted or an installed Omamobile desktop.
 - [ ] Validate generated BOOT/DTBO structurally and against the exact complete memory map, header/AVB contract, root-selection and rollback design. No real partition writes in this gate.
 - [ ] Test packager rejection of wrong/truncated templates, unexpected sections, oversized images and stale authentication metadata using fixtures once implementation exists.
+
+Current disposition: **NOT_FOR_FLASHING**. Schema errors, missing fresh trusted boot inputs, unfinished packager and private firmware/service prerequisites block exit. See [the offline build record](docs/gate2-offline-build.md).
 
 Exit criterion: reviewed artifacts, complete manifests, reproducible build results and a separate attended hardware plan. A successful build is not permission to flash.
 

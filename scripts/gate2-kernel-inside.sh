@@ -13,5 +13,5 @@ cp /out/.config /out/config.olddefconfig
 make -C /src O=/out ARCH=arm64 olddefconfig
 make -C /src O=/out ARCH=arm64 W=1 DTC_FLAGS=-@ -j4 Image.gz qcom/sm7125-samsung-gta4xlve.dtb modules
 make -C /src O=/out ARCH=arm64 INSTALL_MOD_PATH=/out/modules-install modules_install
-make -C /src O=/out ARCH=arm64 kernelrelease > /out/kernelrelease.txt
+make -s -C /src O=/out ARCH=arm64 kernelrelease > /out/kernelrelease.txt
 sha256sum /out/arch/arm64/boot/Image.gz /out/arch/arm64/boot/dts/qcom/sm7125-samsung-gta4xlve.dtb > /out/SHA256SUMS

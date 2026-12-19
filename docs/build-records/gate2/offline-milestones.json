@@ -1,5 +1,5 @@
 {
-  "state": "offline partial milestones; kernel build in progress",
+  "state": "offline component build/check milestones complete; Gate 2 exit blocked",
   "tablet_access": false,
   "flash_ready": false,
   "sources": {
@@ -31,6 +31,31 @@
       "path": "build/device-tree/gta4xlve-overlay-explicit.dtbo",
       "bytes": 680,
       "sha256": "dd9c4227166de9a399392e2979e2c6f663263812346e3370b6818c7e07990c17"
+    },
+    {
+      "path": "build/kernel-export/Image.gz",
+      "bytes": 16556238,
+      "sha256": "d7051ea2c0d06111cd36f81675b34dcd62c9d4870938309040107d43587ee2b5"
+    },
+    {
+      "path": "build/kernel-export/modules.tar",
+      "bytes": 10444800,
+      "sha256": "b8b7fe17d28a9a0a8e127583fed7c41e42e7a2fd30dda2f33e223e702d259822"
+    },
+    {
+      "path": "build/kernel-export/kernel.config",
+      "bytes": 249366,
+      "sha256": "8ba92d36ea240fd7fe35203b18011270e3c1d54ea02d2793c2257430f783418f"
+    },
+    {
+      "path": "build/kernel-export/Module.symvers",
+      "bytes": 1084479,
+      "sha256": "f3d46b1bf0725246f5d91849fecb8ecfb360cf90845684a342bb9397f5974204"
+    },
+    {
+      "path": "build/rootfs-integrated/diagnostic-root-integrated.ext4.zst",
+      "bytes": 453588932,
+      "sha256": "a5a1afa58a74b7286dc6329399c0b9e48962c32cc33ee63054c98c18eb1529bd"
     }
   ],
   "initramfs": {
@@ -193,5 +218,36 @@
     ],
     "network": "none",
     "device_commands": "fixtures only"
-  }
+  },
+  "hardware_admitted": false,
+  "kernel": {
+    "release": "7.3.3-gta4xlve",
+    "build_passed": true,
+    "module_count": 749,
+    "module_abi_and_symbol_check_passed": true,
+    "warning_clean": false,
+    "compiler_matches_maintainer": false,
+    "lts_alternative_built": false
+  },
+  "rootfs": {
+    "kind": "diagnostic Arch ARM base; separate from initramfs; no full Omamobile session",
+    "uncompressed_bytes": 8589934592,
+    "uncompressed_sha256": "07d06dacb938e613b81e742f983a172905addade9fda75e346d436043d7b63a2",
+    "module_count": 749,
+    "e2fsck_passed": true,
+    "pacman_dependency_check_passed": true,
+    "sshd_networkmanager_unit_verification_passed": true,
+    "compressed_roundtrip_hash_passed": true,
+    "bootstrap_detached_signature_verified": false,
+    "pacman_package_signatures_required": true,
+    "firmware_provisioned": false,
+    "recovery_keys_provisioned": false,
+    "actual_pid1_boot_tested": false
+  },
+  "blockers": [
+    "22 device-tree schema diagnostic headings remain",
+    "Fresh trusted BOOT/DTBO metadata/template unavailable; final image packager and its rejection tests remain unimplemented",
+    "Private firmware, identity/calibration, recovery keys and managed charging/service admission missing",
+    "Initramfs-to-root boot chain and hardware behavior untested; no tablet access authorized"
+  ]
 }

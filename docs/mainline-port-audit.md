@@ -50,7 +50,7 @@ Required: read-only partition/firmware inventory and fresh verified backups, a b
 
 The config enables HCI UART/serdev/QCA support as modules; patch 22 selects WCN3991 and patch 21 changes controller recovery and LE capability quirks. This directly addresses a missing layer in our 4.14 build. However, `local-bd-address` is an all-zero placeholder that must be provisioned privately per device.
 
-Patch 21 adds `hci_qca.ibs_host_sleep`, default **true**, while its explanation describes disabling controller sleep to avoid a wake failure. No supplied module-options file or runbook setting reproduces that workaround. Disabling it could affect drain and suspend; this is not automatically a power fix. The quirks affect multiple WCN399x variants and need appropriately scoped regression review.
+Patch 21 adds `ibs_host_sleep` in hci_qca.c, default **true**. Gate 2 compilation confirms that this object belongs to **hci_uart.ko**, so the module option is `hci_uart.ibs_host_sleep` and the sysfs parameter is `/sys/module/hci_uart/parameters/ibs_host_sleep`. The patch explanation describes disabling controller sleep to avoid a wake failure. No supplied module-options file or runbook setting reproduces that workaround. Disabling it could affect drain and suspend; this is not automatically a power fix. The quirks affect multiple WCN399x variants and need appropriately scoped regression review.
 
 Required: exact firmware filenames/hashes, device-address provisioning, explicit module-option policy, repeated initialization/pairing/audio/reconnect and sleep tests. No pairing or Bluetooth audio was independently tested here.
 

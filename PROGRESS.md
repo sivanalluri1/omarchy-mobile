@@ -633,3 +633,14 @@ Owner authorized builds/offline validation and supplied /Volumes/Siva/Developmen
 Diagnostic initramfs assembly and ARM64 BusyBox/Dropbear linkage checks passed; it contains no personal SSH keys or proprietary firmware and is not hardware-admitted. Board DTB and Samsung overlay compiled and merged offline. Explicit overlay address/size cells remove its local default-cell warnings. Identity, boot-selection IDs, reserved-range non-overlap and unchanged merge ranges passed. Full schema validation emitted 22 diagnostic headings despite process exit zero; the strict project validator correctly marks this failed. Diagnostics are recorded, including board compatibility, codec, Bluetooth, pinctrl, CDSP, RPMh regulator, SoundWire, buttons and vibrator issues. No schema-clean or hardware-ready claim.
 
 Selected upstream boot-method/storage-guard/root-policy/module-load fixtures and all 11 local boot-inspector tests passed in a network-disabled container. Kernel/module compilation and root filesystem finalization continue; no tablet access. Offline milestones and exact hashes are in docs/build-records/gate2.
+
+### Gate 2: kernel and integrated diagnostic root complete; exit blocked
+
+- [x] Build Linux 7.3.3-gta4xlve Image.gz, board DTB and all 749 configured modules with Gate 1 charger/gauge fixes. Verify module release/vermagic and symbol-version dependency graph. Record compiler/config differences and W=1 warnings; no warning-clean claim.
+- [x] Integrate modules into a separate Arch/systemd diagnostic root. Pass pacman dependency consistency, offline sshd/NetworkManager unit verification and read-only e2fsck. Compress/export root; verify decompressed round-trip SHA256 matches the original image.
+- [x] Export checksums, package/toolchain versions, config differences and explicit NOT_FOR_FLASHING/hardware_admitted=false manifests. Correct Bluetooth parameter owner to hci_uart based on compiled module evidence.
+- [ ] Resolve 22 DT-schema diagnostic headings. Compilation/merge/memory-map checks passed, schema did not.
+- [ ] Implement and validate final BOOT packaging after fresh trusted template/authentication-policy inputs become available. No final flashable image or combined root boot chain was generated.
+- [ ] Provision private firmware, identity/calibration, recovery keys and qualified charging/services; these remain absent, not simulated as working.
+
+Gate 2 remains incomplete at its exit criterion. The diagnostic initramfs and Arch filesystem are independently built components, not a tested Omamobile boot. No tablet access, reboot, flashing or device change occurred. SSD artifacts are under /Volumes/OmarchyGate2/build inside /Volumes/Siva/Development/OmarchyGate2/OmarchyGate2.sparsebundle. See docs/gate2-offline-build.md and docs/build-records/gate2/offline-milestones.json. Builds and verification jobs have finished; hardware Gates 3–5 remain unauthorized.
