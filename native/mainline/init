@@ -1,0 +1,70 @@
+#!/bin/sh
+# Diagnostic RAM init only; no disk/root mounts, installer or charge programming.
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin HOME=/root
+exec >/diagnostic.log 2>&1
+say() { echo "p613-mainline: $*"; }
+stop() { say "STOP: $*"; while :; do sleep 60; done; }
+mount -t proc proc /proc || stop proc
+mount -t sysfs sysfs /sys || stop sysfs
+mount -t devtmpfs devtmpfs /dev || stop devtmpfs
+mkdir -p /run /tmp /dev/pts /sys/kernel/config
+mount -t tmpfs -o mode=0755,size=16m tmpfs /run || stop run
+mount -t tmpfs -o mode=1777,size=32m tmpfs /tmp || stop tmp
+mount -t devpts -o mode=0620,ptmxmode=0666 devpts /dev/pts || stop devpts
+# Empty write allowlist. Include parent disks and partitions; never mount them.
+# Repeat while builtin UFS discovery settles. Future module/mapper creation needs
+# equivalent guarding before admission; this init does not autoload such modules.
+found=0
+for attempt in $(seq 1 10); do
+    for entry in /sys/class/block/*; do
+        [ -e "$entry" ] || continue
+        name=${entry##*/}
+        case "$name" in loop*|ram*|zram*) continue;; esac
+        [ -b "/dev/$name" ] || stop "missing block node"
+        blockdev --setro "/dev/$name" || stop "cannot guard block node"
+        [ "$(blockdev --getro "/dev/$name")" = 1 ] || stop "writable block node"
+        found=1
+    done
+    sleep 1
+done
+[ "$found" = 1 ] || stop "no internal storage discovered; guard not proven"
+echo empty-allowlist-verified >/run/p613-storage-guard
+say 'Internal block nodes read-only; RAM root only. Charging is not managed.'
+ip link set lo up
+mount -t configfs configfs /sys/kernel/config || stop configfs
+udc=''
+for attempt in $(seq 1 30); do
+    for candidate in /sys/class/udc/*; do
+        [ -e "$candidate" ] && udc=${candidate##*/} && break
+    done
+    [ -n "$udc" ] && break
+    sleep 1
+done
+[ -n "$udc" ] || stop 'no UDC; staying alive, no Pixel fallback'
+g=/sys/kernel/config/usb_gadget/p613-mainline
+mkdir "$g" || stop gadget
+echo 0x1d6b >"$g/idVendor"
+echo 0x0104 >"$g/idProduct"
+mkdir -p "$g/strings/0x409" "$g/configs/c.1/strings/0x409"
+echo p613-mainline-diagnostic >"$g/strings/0x409/serialnumber"
+echo Omarchy >"$g/strings/0x409/manufacturer"
+echo 'SM-P613 mainline diagnostic' >"$g/strings/0x409/product"
+echo NCM >"$g/configs/c.1/strings/0x409/configuration"
+echo 100 >"$g/configs/c.1/MaxPower"
+mkdir "$g/functions/ncm.usb0" || stop NCM
+echo 02:61:30:00:00:01 >"$g/functions/ncm.usb0/dev_addr"
+echo 02:61:30:00:00:02 >"$g/functions/ncm.usb0/host_addr"
+ln -s "$g/functions/ncm.usb0" "$g/configs/c.1/ncm.usb0"
+echo "$udc" >"$g/UDC" || stop bind
+for attempt in $(seq 1 20); do [ -e /sys/class/net/usb0 ] && break; sleep 1; done
+[ -e /sys/class/net/usb0 ] || stop usb0
+ip addr add 192.168.77.1/24 dev usb0 || stop address
+ip link set usb0 up || stop link
+udhcpd -f /etc/udhcpd.conf &
+# Gate 2 intentionally includes neither personal SSH keys nor a trusted BOOT
+# template. No password login, key generation or unpinned host-key fallback.
+[ -s /root/.ssh/authorized_keys ] && [ -s /etc/dropbear/dropbear_ed25519_host_key ] || stop 'SSH keys not provisioned; offline artifact is not hardware-admitted'
+while :; do
+    /usr/sbin/dropbear -F -E -s -j -k -r /etc/dropbear/dropbear_ed25519_host_key -p 192.168.77.1:22
+    sleep 5
+done

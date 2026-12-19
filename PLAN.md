@@ -1,6 +1,6 @@
 # SM-P613 plan: evaluate a modern-kernel Omamobile port
 
-Updated 2026-12-18. Scope currently authorized: **Gate 1 source changes, read-only preflight tests, documentation and planning only**. No builds, image generation, Docker environment recreation, device access, reboots or flashing. Historical revision-13 development remains shelved. This plan supersedes the old default of completing all peripherals on kernel 4.14; that sequence and its results remain in PROGRESS.md and STEPS.md.
+Updated 2026-12-18. Scope currently authorized: **Gate 2 offline builds and validation**, using /Volumes/Siva/Development for artifacts. Host dependencies may be fetched; compilation is network-isolated where practical. No tablet access, reboots, flashing or other device changes. Historical revision-13 development remains shelved. This plan supersedes the old default of completing all peripherals on kernel 4.14; that sequence and its results remain in PROGRESS.md and STEPS.md.
 
 Target: SM-P613 / gta4xlveu, Qualcomm SM7125. Retain LineageOS as the behavior/recovery reference. Evaluate the exact-model gta4xlve mainline series, then integrate current Omamobile with a small device package rather than recreate the shared desktop/service platform.
 
@@ -28,9 +28,9 @@ Result: promising modern-kernel candidate, **not build/flash-ready**. Applicabil
 
 The permitted bounded-diagnostic alternative is selected. **Managed charging, private firmware provisioning and amplifier recovery remain unresolved runtime requirements**, explicitly excluded from the first diagnostic service set. Read [the charging/service limits](docs/mainline-firmware-services.md) before interpreting this as readiness for hardware. The source changes are uncompiled; the future generator is specified, not implemented. Gate 2 still requires separate owner authorization. Nothing in this checklist is a new hardware pass.
 
-## Gate 2 — offline build and image validation (requires future authorization)
+## Gate 2 — offline build and image validation (authorized, in progress)
 
-- [ ] Re-establish case-sensitive build storage and disposable toolchains only when asked. Do not restore the deleted 78 GiB cache simply to continue planning.
+- [x] Establish new isolated case-sensitive SSD build storage and disposable ARM64 toolchain. Old deleted private data has not been recovered.
 - [ ] Reproduce the maintainer-reported 7.3.3 source baseline first, subject to current-version/support review. Keep the 6.18.62 series separate and explicitly untested on hardware; do not silently combine series or choose LTS solely because its patches apply.
 - [ ] Configure and build kernel, DTBs and modules; run binding/DT/schema and warning checks, and verify required driver/module/firmware dependencies.
 - [ ] Build a minimal system with a conventional service manager, udev, pinned-key recovery access and a storage guard. Choose RAM/initramfs versus microSD root from the reviewed boot contract; neither is assumed to work already.

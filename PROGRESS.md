@@ -623,3 +623,7 @@ No compilation, DT compilation, rootfs/image generation, Docker startup, tablet 
 - [x] Record source-level board inheritance, recovery plan and phased service admission.
 
 Bounded-diagnostic Gate 1 deliverables are complete; no new hardware capability is asserted. Before hardware, fresh backups, compiled image/DT checks and inherited charging safety must be reviewed. Managed charging, firmware provisioning and audio reproduction remain explicit runtime prerequisites. No kernel/rootfs build, image generation, Docker startup, tablet access, reboot or flashing occurred. Gate 2 remains unauthorized.
+
+### Gate 2 authorized: offline workspace/toolchain ready
+
+Owner authorized builds/offline validation and supplied /Volumes/Siva/Development. Created a separate case-sensitive APFS sparsebundle on the NTFS SSD, fetched pinned source, prepared ARM64 GCC/LLVM/dt-schema toolchain and applied all 27 source patches. The first bind-mounted compile was stopped for filesystem throughput; a bounded project-owned Linux scratch volume is used for compilation and exports go to SSD. Kernel, modules and Arch diagnostic root are in progress. No tablet access or changes. Details: docs/gate2-offline-build.md.
