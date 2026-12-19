@@ -627,3 +627,9 @@ Bounded-diagnostic Gate 1 deliverables are complete; no new hardware capability 
 ### Gate 2 authorized: offline workspace/toolchain ready
 
 Owner authorized builds/offline validation and supplied /Volumes/Siva/Development. Created a separate case-sensitive APFS sparsebundle on the NTFS SSD, fetched pinned source, prepared ARM64 GCC/LLVM/dt-schema toolchain and applied all 27 source patches. The first bind-mounted compile was stopped for filesystem throughput; a bounded project-owned Linux scratch volume is used for compilation and exports go to SSD. Kernel, modules and Arch diagnostic root are in progress. No tablet access or changes. Details: docs/gate2-offline-build.md.
+
+### Gate 2: initramfs and DT compile/merge milestones
+
+Diagnostic initramfs assembly and ARM64 BusyBox/Dropbear linkage checks passed; it contains no personal SSH keys or proprietary firmware and is not hardware-admitted. Board DTB and Samsung overlay compiled and merged offline. Explicit overlay address/size cells remove its local default-cell warnings. Identity, boot-selection IDs, reserved-range non-overlap and unchanged merge ranges passed. Full schema validation emitted 22 diagnostic headings despite process exit zero; the strict project validator correctly marks this failed. Diagnostics are recorded, including board compatibility, codec, Bluetooth, pinctrl, CDSP, RPMh regulator, SoundWire, buttons and vibrator issues. No schema-clean or hardware-ready claim.
+
+Selected upstream boot-method/storage-guard/root-policy/module-load fixtures and all 11 local boot-inspector tests passed in a network-disabled container. Kernel/module compilation and root filesystem finalization continue; no tablet access. Offline milestones and exact hashes are in docs/build-records/gate2.

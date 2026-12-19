@@ -1,0 +1,197 @@
+{
+  "state": "offline partial milestones; kernel build in progress",
+  "tablet_access": false,
+  "flash_ready": false,
+  "sources": {
+    "kernel_commit": "d50d994bffa3c7c6db2d8bc4c5f0c55e3f46b0cd",
+    "port_commit": "ac40ad2236515ed363f589ae9ffce851e01a2290",
+    "omamobile_commit": "73b1ab7018082dfc0bc8adde093ff7330c97225f"
+  },
+  "toolchain_images": {
+    "omarchy-p613-mainline:gate2": "sha256:df9702b792a9c85490d47e1bc196c77946f58e4e8b50379840487f1ccee9edbb",
+    "omarchy-p613-mainline-init:gate2": "sha256:fcec702ba477e7ad97f562a462fc06313407777ca0c9423267aa310ec79905e1"
+  },
+  "artifacts": [
+    {
+      "path": "build/initramfs/diagnostic-initramfs.cpio.gz",
+      "bytes": 2955264,
+      "sha256": "e90ead04c1c77bb2202c3af77bf7c5f425e10a3599e6bffda6f3f8cacd949528"
+    },
+    {
+      "path": "build/device-tree/gta4xlve-merged-explicit.dtb",
+      "bytes": 140349,
+      "sha256": "138a586c8961fe996d6b18a217cfbd457f209a8b47d56f564e2b51b595d6546d"
+    },
+    {
+      "path": "build/device-tree/sm7125-samsung-gta4xlve.dtb",
+      "bytes": 140337,
+      "sha256": "cb004483907e0b8c159a8d63ee10d42fd8bac6613031a5b8f3f7df45f29c9010"
+    },
+    {
+      "path": "build/device-tree/gta4xlve-overlay-explicit.dtbo",
+      "bytes": 680,
+      "sha256": "dd9c4227166de9a399392e2979e2c6f663263812346e3370b6818c7e07990c17"
+    }
+  ],
+  "initramfs": {
+    "assembly_passed": true,
+    "busybox_and_dropbear_linkage_checked": true,
+    "keys_provisioned": false,
+    "firmware_provisioned": false,
+    "hardware_admitted": false
+  },
+  "dtb": {
+    "hardware_admitted": false,
+    "schema_validation_passed": false,
+    "errors": [
+      "DT schema diagnostics remain; tool exit zero is not a pass"
+    ],
+    "identity_passed": true,
+    "range_merge_checks_passed": true,
+    "reserved_ranges": [
+      {
+        "node": "memory@80000000",
+        "start": 2147483648,
+        "size": 6291456,
+        "end": 2153775104
+      },
+      {
+        "node": "memory@80600000",
+        "start": 2153775104,
+        "size": 2097152,
+        "end": 2155872256
+      },
+      {
+        "node": "memory@80800000",
+        "start": 2155872256,
+        "size": 131072,
+        "end": 2156003328
+      },
+      {
+        "node": "memory@80820000",
+        "start": 2156003328,
+        "size": 131072,
+        "end": 2156134400
+      },
+      {
+        "node": "memory@808ff000",
+        "start": 2156916736,
+        "size": 4096,
+        "end": 2156920832
+      },
+      {
+        "node": "memory@80900000",
+        "start": 2156920832,
+        "size": 2097152,
+        "end": 2159017984
+      },
+      {
+        "node": "memory@80b00000",
+        "start": 2159017984,
+        "size": 118489088,
+        "end": 2277507072
+      },
+      {
+        "node": "memory@8b000000",
+        "start": 2332033024,
+        "size": 143654912,
+        "end": 2475687936
+      },
+      {
+        "node": "memory@93900000",
+        "start": 2475687936,
+        "size": 2097152,
+        "end": 2477785088
+      },
+      {
+        "node": "memory@93b00000",
+        "start": 2477785088,
+        "size": 65536,
+        "end": 2477850624
+      },
+      {
+        "node": "memory@93b10000",
+        "start": 2477850624,
+        "size": 20480,
+        "end": 2477871104
+      },
+      {
+        "node": "memory@93b15000",
+        "start": 2477871104,
+        "size": 8192,
+        "end": 2477879296
+      },
+      {
+        "node": "memory@93c00000",
+        "start": 2478833664,
+        "size": 65011712,
+        "end": 2543845376
+      },
+      {
+        "node": "memory@97a00000",
+        "start": 2543845376,
+        "size": 5242880,
+        "end": 2549088256
+      },
+      {
+        "node": "memory@97f00000",
+        "start": 2549088256,
+        "size": 5242880,
+        "end": 2554331136
+      },
+      {
+        "node": "memory@98400000",
+        "start": 2554331136,
+        "size": 5242880,
+        "end": 2559574016
+      },
+      {
+        "node": "memory@98900000",
+        "start": 2559574016,
+        "size": 31457280,
+        "end": 2591031296
+      },
+      {
+        "node": "cont-splash@9c000000",
+        "start": 2617245696,
+        "size": 24117248,
+        "end": 2641362944
+      },
+      {
+        "node": "memory@9e000000",
+        "start": 2650800128,
+        "size": 33554432,
+        "end": 2684354560
+      },
+      {
+        "node": "ramoops@b4600000",
+        "start": 3026190336,
+        "size": 1048576,
+        "end": 3027238912
+      },
+      {
+        "node": "memory@f3700000",
+        "start": 4084203520,
+        "size": 2105344,
+        "end": 4086308864
+      }
+    ],
+    "schema_diagnostic_count": 22,
+    "artifact_sha256": {
+      "sm7125-samsung-gta4xlve.dtb": "cb004483907e0b8c159a8d63ee10d42fd8bac6613031a5b8f3f7df45f29c9010",
+      "gta4xlve-merged-explicit.dtb": "138a586c8961fe996d6b18a217cfbd457f209a8b47d56f564e2b51b595d6546d"
+    }
+  },
+  "source_tests": {
+    "exit": 0,
+    "suites": [
+      "upstream boot-method",
+      "upstream storage-guard",
+      "upstream initramfs-root-policy.py",
+      "upstream module-load-once",
+      "11 local boot-inspector tests"
+    ],
+    "network": "none",
+    "device_commands": "fixtures only"
+  }
+}

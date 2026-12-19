@@ -44,7 +44,7 @@ printf '%s\n' 'OFFLINE DIAGNOSTIC ROOT — NO FIRMWARE, NO BOOT AUTHORIZATION' >
 systemctl disable sshd.service NetworkManager.service 2>/dev/null || true
 systemctl mask systemd-firstboot.service systemd-growfs-root.service systemd-repart.service
 pacman -Q >/root/gate2-package-versions.txt
-systemd --version >/root/gate2-systemd-version.txt
+/usr/lib/systemd/systemd --version >/root/gate2-systemd-version.txt
 Hyprland --version >/root/gate2-hyprland-version.txt
 pacman -Qkk >/root/gate2-package-integrity.txt 2>&1 || true
 ARCH
