@@ -1,0 +1,140 @@
+{
+  "hardware_admitted": false,
+  "schema_validation_passed": true,
+  "errors": [],
+  "identity_passed": true,
+  "range_merge_checks_passed": true,
+  "reserved_ranges": [
+    {
+      "node": "memory@80000000",
+      "start": 2147483648,
+      "size": 6291456,
+      "end": 2153775104
+    },
+    {
+      "node": "memory@80600000",
+      "start": 2153775104,
+      "size": 2097152,
+      "end": 2155872256
+    },
+    {
+      "node": "memory@80800000",
+      "start": 2155872256,
+      "size": 131072,
+      "end": 2156003328
+    },
+    {
+      "node": "memory@80820000",
+      "start": 2156003328,
+      "size": 131072,
+      "end": 2156134400
+    },
+    {
+      "node": "memory@808ff000",
+      "start": 2156916736,
+      "size": 4096,
+      "end": 2156920832
+    },
+    {
+      "node": "memory@80900000",
+      "start": 2156920832,
+      "size": 2097152,
+      "end": 2159017984
+    },
+    {
+      "node": "memory@80b00000",
+      "start": 2159017984,
+      "size": 118489088,
+      "end": 2277507072
+    },
+    {
+      "node": "memory@8b000000",
+      "start": 2332033024,
+      "size": 143654912,
+      "end": 2475687936
+    },
+    {
+      "node": "memory@93900000",
+      "start": 2475687936,
+      "size": 2097152,
+      "end": 2477785088
+    },
+    {
+      "node": "memory@93b00000",
+      "start": 2477785088,
+      "size": 65536,
+      "end": 2477850624
+    },
+    {
+      "node": "memory@93b10000",
+      "start": 2477850624,
+      "size": 20480,
+      "end": 2477871104
+    },
+    {
+      "node": "memory@93b15000",
+      "start": 2477871104,
+      "size": 8192,
+      "end": 2477879296
+    },
+    {
+      "node": "memory@93c00000",
+      "start": 2478833664,
+      "size": 65011712,
+      "end": 2543845376
+    },
+    {
+      "node": "memory@97a00000",
+      "start": 2543845376,
+      "size": 5242880,
+      "end": 2549088256
+    },
+    {
+      "node": "memory@97f00000",
+      "start": 2549088256,
+      "size": 5242880,
+      "end": 2554331136
+    },
+    {
+      "node": "memory@98400000",
+      "start": 2554331136,
+      "size": 5242880,
+      "end": 2559574016
+    },
+    {
+      "node": "memory@98900000",
+      "start": 2559574016,
+      "size": 31457280,
+      "end": 2591031296
+    },
+    {
+      "node": "cont-splash@9c000000",
+      "start": 2617245696,
+      "size": 24117248,
+      "end": 2641362944
+    },
+    {
+      "node": "memory@9e000000",
+      "start": 2650800128,
+      "size": 33554432,
+      "end": 2684354560
+    },
+    {
+      "node": "ramoops@b4600000",
+      "start": 3026190336,
+      "size": 1048576,
+      "end": 3027238912
+    },
+    {
+      "node": "memory@f3700000",
+      "start": 4084203520,
+      "size": 2105344,
+      "end": 4086308864
+    }
+  ],
+  "schema_diagnostic_count": 0,
+  "artifact_sha256": {
+    "board.dtb": "6175c70cd1ce63224ebb6d99b177c3c4416df1854c52927e432396e22c12ee87",
+    "merged.dtb": "575d4c4f491daae398f516aaf528682acc71ae5928f68e4f3a53a82e3587e7aa"
+  }
+}

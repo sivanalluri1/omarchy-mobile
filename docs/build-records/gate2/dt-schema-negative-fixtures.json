@@ -1,0 +1,51 @@
+{
+  "positive_schema_clean": true,
+  "negative_fixtures": [
+    {
+      "fixture": "cdsp-wrong-fallback",
+      "rejected": true,
+      "expected_diagnostic": "compatible"
+    },
+    {
+      "fixture": "cdsp-six-names",
+      "rejected": true,
+      "expected_diagnostic": "interrupt-names"
+    },
+    {
+      "fixture": "mpss-still-needs-six",
+      "rejected": true,
+      "expected_diagnostic": "too short"
+    },
+    {
+      "fixture": "cdsp-wrong-domains",
+      "rejected": true,
+      "expected_diagnostic": "power-domain-names"
+    },
+    {
+      "fixture": "lpass-wrong-prefix",
+      "rejected": true,
+      "expected_diagnostic": "compatible"
+    },
+    {
+      "fixture": "vmon-wrong-type",
+      "rejected": true,
+      "expected_diagnostic": "ti,vmon-slot-no"
+    },
+    {
+      "fixture": "unknown-amp-property",
+      "rejected": true,
+      "expected_diagnostic": "ti,invented-property"
+    },
+    {
+      "fixture": "unknown-bt-property",
+      "rejected": true,
+      "expected_diagnostic": "qcom,invented-property"
+    },
+    {
+      "fixture": "bt-too-many-gpios",
+      "rejected": true,
+      "expected_diagnostic": "swctrl-gpios"
+    }
+  ],
+  "hardware_admitted": false
+}

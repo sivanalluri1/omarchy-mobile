@@ -644,3 +644,14 @@ Selected upstream boot-method/storage-guard/root-policy/module-load fixtures and
 - [ ] Provision private firmware, identity/calibration, recovery keys and qualified charging/services; these remain absent, not simulated as working.
 
 Gate 2 remains incomplete at its exit criterion. The diagnostic initramfs and Arch filesystem are independently built components, not a tested Omamobile boot. No tablet access, reboot, flashing or device change occurred. SSD artifacts are under /Volumes/OmarchyGate2/build inside /Volumes/Siva/Development/OmarchyGate2/OmarchyGate2.sparsebundle. See docs/gate2-offline-build.md and docs/build-records/gate2/offline-milestones.json. Builds and verification jobs have finished; hardware Gates 3–5 remain unauthorized.
+
+
+### Gate 2 DT/schema source follow-up (2026-12-21)
+
+- [x] Review all 22 original diagnostic headings against DTS, binding and driver code.
+- [x] Deliver a 7.3.3-only follow-up patch for node/state names and precise driver-supported binding properties/compatible tuples. Preserve IRQs, memory ranges and CDSP/LPASS driver fallbacks. Explicit GPIO69 mux and equivalent TLMM touchscreen configuration remain hardware-untested.
+- [x] Recompile board DTB and overlay merge offline. Pass all five modified binding metadata checks, full-board schema validation with empty diagnostics, board identity and reserved-memory checks.
+- [x] Reject nine mutated DTB fixtures; preserve MPSS's six-IRQ requirement and reject invalid tuples, types, domains, GPIO counts and unknown properties.
+- [x] Export separately hashed candidate DTBs, updated manifest, original failure history and new pass/fixture records. Kernel C/Image/modules/initramfs/root are unchanged; inherited DTC warnings remain.
+
+The DT-schema blocker is resolved locally. Gate 2 exit remains blocked on trusted fresh boot inputs, the final packager/root boot chain, private firmware/recovery keys and service qualification. No tablet access or change. See docs/gate2-offline-build.md and patches/mainline/gate2/README.md.

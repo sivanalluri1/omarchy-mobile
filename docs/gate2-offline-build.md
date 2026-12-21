@@ -94,12 +94,9 @@ behavior, not a new flashable image generator, which remains unimplemented.
 
 **Gate 2 is incomplete; every artifact is NOT_FOR_FLASHING and hardware_admitted=false.**
 
-1. Review and correct the 22 DT-schema diagnostic headings recorded in
-   `build-records/gate2/dt-schema-diagnostics.txt`. Compile/overlay merge, IDs and
-   complete reserved-memory range checks passed, but schema validation failed.
-   CDSP interrupt/compatible differences require source review; do not invent IRQs
-   or weaken schemas to hide them. Other groups cover board binding, TI codec,
-   Bluetooth, pinctrl, regulators, SoundWire, volume button and vibrator nodes.
+1. **Resolved in the source follow-up below:** all 22 original DT-schema headings.
+   `build-records/gate2/dt-schema-diagnostics.txt` preserves the original failure,
+   not the current candidate result. Current schema, merge, ID and memory checks pass.
 2. Obtain a fresh trusted device-specific BOOT/DTBO template and documented header,
    size and authentication policy in a separately authorized read-only device
    phase. Do not copy stale authentication metadata or change verification policy.
@@ -118,3 +115,45 @@ behavior, not a new flashable image generator, which remains unimplemented.
 No tablet command, flash, reboot, partition write or device change occurred.
 Large binaries stay on the SSD; public manifests and package/config/service
 records are committed. See `build-records/gate2/offline-milestones.json` for hashes.
+
+## DT/schema follow-up — 2026-12-21
+
+All 22 prior schema diagnostic headings are resolved for the new 7.3.3 DTB.
+Five modified binding files pass metadata validation. The merged full-board DTB
+passes dt-validate against the complete processed binding set with **empty output**;
+identity, boot-selection IDs and all reserved-memory checks pass again. Nine
+mutated DTB fixtures are rejected, including incorrect CDSP fallback/interrupt
+count/domain names, MPSS with too few IRQs, wrong LPASS tuple, bad monitor type,
+unknown properties and too many SW_CTRL GPIOs. This is a local schema pass using
+reviewed binding additions, not proof that upstream accepted the bindings or that
+the hardware works. Inherited duplicate-unit-address DTC warnings remain.
+
+The CDSP fallback is retained: the existing driver matches SM6350 and its resource
+uses CX/MX. Binding conditions now recognize the exact SC7180+SM6350 tuple's five
+IRQs; MPSS still requires six. No interrupt was invented. Other additions describe
+already-consumed voltage-monitor and SW_CTRL properties and the exact LPASS
+fallback tuple. DTS corrections preserve labels and hardware values, except making
+GPIO69's intended GPIO mux explicit. UART sleep configurations consolidate the
+same mux and pulls per pin; touchscreen output-disable matches the old TLMM
+input-enable's oe_bit=0 behavior. PMIC input-enable is unchanged. Full rationale is
+in `patches/mainline/gate2/README.md`.
+
+No C driver code, kernel Image.gz, modules, initramfs or root filesystem changed.
+New DTBs are exported separately under `build/device-tree-schema-review`; previous
+artifacts remain historical and their hashes are retained. The source patch is
+applied to both the Linux build volume and SSD source snapshot. Current validation
+and fixture records are in `build-records/gate2/dt-schema-reviewed-validation.json`
+and `dt-schema-negative-fixtures.json`.
+
+Reproduction (Docker ARM64 toolchain/work volume from the preceding build):
+
+```sh
+docker run --rm --network none --cpus=2 --memory=3g \
+  --mount source=omarchy-p613-gate2-kernel-work,target=/work \
+  --mount type=bind,src=/Users/siva/Development/Omarchy,dst=/project,readonly \
+  omarchy-p613-mainline:gate2 bash /project/scripts/gate2-dt-schema-inside.sh
+```
+
+Gate 2 still cannot exit: fresh trusted boot inputs, packager/root-chain work,
+private firmware/keys and qualified services remain missing. No tablet access,
+flash, reboot or device change was performed.

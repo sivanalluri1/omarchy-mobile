@@ -33,13 +33,14 @@ The permitted bounded-diagnostic alternative is selected. **Managed charging, pr
 - [x] Establish new isolated case-sensitive SSD build storage and disposable ARM64 toolchain. Old deleted private data has not been recovered.
 - [x] Reproduce the maintainer-reported 7.3.3 source baseline first, subject to current-version/support review. Keep the 6.18.62 series separate and explicitly untested on hardware; do not silently combine series or choose LTS solely because its patches apply.
 - [x] Build kernel, DTB and 749 modules; run compile, overlay merge, memory-map, ABI, warning and dependency checks.
-- [ ] Clear DT-schema validation: 22 diagnostic headings remain. Missing private firmware prevents runtime dependency qualification.
+- [x] Clear all 22 DT-schema diagnostic headings with reviewed DTS/binding follow-up; pass binding metadata, full-board schema, identity/range checks and nine negative fixtures. Local binding additions are not upstream acceptance; inherited DTC warnings remain.
+- [ ] Qualify runtime firmware dependencies; private firmware is still absent.
 - [x] Build RAM diagnostic initramfs and separate Arch/systemd/udev ext4 root with matching modules; pass offline filesystem/package/service checks.
 - [ ] Provision recovery keys/firmware and connect the root boot chain. Neither component is hardware-admitted or an installed Omamobile desktop.
 - [ ] Validate generated BOOT/DTBO structurally and against the exact complete memory map, header/AVB contract, root-selection and rollback design. No real partition writes in this gate.
 - [ ] Test packager rejection of wrong/truncated templates, unexpected sections, oversized images and stale authentication metadata using fixtures once implementation exists.
 
-Current disposition: **NOT_FOR_FLASHING**. Schema errors, missing fresh trusted boot inputs, unfinished packager and private firmware/service prerequisites block exit. See [the offline build record](docs/gate2-offline-build.md).
+Current disposition: **NOT_FOR_FLASHING**. Missing fresh trusted boot inputs, unfinished packager/root boot chain and private firmware/service prerequisites block exit. DT-schema validation now passes. See [the offline build record](docs/gate2-offline-build.md).
 
 Exit criterion: reviewed artifacts, complete manifests, reproducible build results and a separate attended hardware plan. A successful build is not permission to flash.
 

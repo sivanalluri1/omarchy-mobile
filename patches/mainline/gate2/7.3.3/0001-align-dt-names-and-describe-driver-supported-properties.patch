@@ -1,0 +1,334 @@
+--- a/Documentation/devicetree/bindings/arm/qcom.yaml
++++ b/Documentation/devicetree/bindings/arm/qcom.yaml
+@@ -1068,6 +1068,7 @@
+ 
+       - items:
+           - enum:
++              - samsung,gta4xlve
+               - xiaomi,curtana
+               - xiaomi,joyeuse
+           - const: qcom,sm7125
+--- a/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn3990-bt.yaml
++++ b/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn3990-bt.yaml
+@@ -16,6 +16,10 @@
+       - qcom,wcn3990-bt
+       - qcom,wcn3991-bt
+       - qcom,wcn3998-bt
++
++  swctrl-gpios:
++    maxItems: 1
++    description: Controller SW_CTRL status signal, sampled as an input.
+ 
+   clocks:
+     items:
+--- a/Documentation/devicetree/bindings/pinctrl/qcom,sc7280-lpass-lpi-pinctrl.yaml
++++ b/Documentation/devicetree/bindings/pinctrl/qcom,sc7280-lpass-lpi-pinctrl.yaml
+@@ -15,7 +15,11 @@
+ 
+ properties:
+   compatible:
+-    const: qcom,sc7280-lpass-lpi-pinctrl
++    oneOf:
++      - const: qcom,sc7280-lpass-lpi-pinctrl
++      - items:
++          - const: qcom,sc7180-lpass-lpi-pinctrl
++          - const: qcom,sc7280-lpass-lpi-pinctrl
+ 
+   reg:
+     maxItems: 2
+--- a/Documentation/devicetree/bindings/remoteproc/qcom,sm6350-pas.yaml
++++ b/Documentation/devicetree/bindings/remoteproc/qcom,sm6350-pas.yaml
+@@ -15,10 +15,14 @@
+ 
+ properties:
+   compatible:
+-    enum:
+-      - qcom,sm6350-adsp-pas
+-      - qcom,sm6350-cdsp-pas
+-      - qcom,sm6350-mpss-pas
++    oneOf:
++      - enum:
++          - qcom,sm6350-adsp-pas
++          - qcom,sm6350-cdsp-pas
++          - qcom,sm6350-mpss-pas
++      - items:
++          - const: qcom,sc7180-cdsp-pas
++          - const: qcom,sm6350-cdsp-pas
+ 
+   reg:
+     maxItems: 1
+@@ -83,9 +87,10 @@
+   - if:
+       properties:
+         compatible:
+-          enum:
+-            - qcom,sm6350-adsp-pas
+-            - qcom,sm6350-cdsp-pas
++          contains:
++            enum:
++              - qcom,sm6350-adsp-pas
++              - qcom,sm6350-cdsp-pas
+     then:
+       properties:
+         interrupts:
+@@ -118,8 +123,8 @@
+   - if:
+       properties:
+         compatible:
+-          enum:
+-            - qcom,sm6350-cdsp-pas
++          contains:
++            const: qcom,sm6350-cdsp-pas
+     then:
+       properties:
+         power-domains:
+--- a/Documentation/devicetree/bindings/sound/ti,tas2562.yaml
++++ b/Documentation/devicetree/bindings/sound/ti,tas2562.yaml
+@@ -52,6 +52,10 @@
+     $ref: /schemas/types.yaml#/definitions/uint32
+     description: TDM TX current sense time slot.
+ 
++  ti,vmon-slot-no:
++    $ref: /schemas/types.yaml#/definitions/uint32
++    description: TDM TX voltage sense time slot.
++
+   '#sound-dai-cells':
+     # The codec has a single DAI, the #sound-dai-cells=<1>; case is left in for backward
+     # compatibility but is deprecated.
+--- a/arch/arm64/boot/dts/qcom/sc7180.dtsi
++++ b/arch/arm64/boot/dts/qcom/sc7180.dtsi
+@@ -4283,7 +4283,7 @@
+ 			#sound-dai-cells = <1>;
+ 		};
+ 
+-		swr1: soundwire-controller@62610000 {
++		swr1: soundwire@62610000 {
+ 			reg = <0 0x62610000 0 0x2000>;
+ 			compatible = "qcom,soundwire-v1.5.1";
+ 			status = "disabled";
+@@ -4330,7 +4330,7 @@
+ 			#sound-dai-cells = <1>;
+ 		};
+ 
+-		swr2: soundwire-controller@62630000 {
++		swr2: soundwire@62630000 {
+ 			reg = <0 0x62630000 0 0x2000>;
+ 			compatible = "qcom,soundwire-v1.5.1";
+ 			status = "disabled";
+@@ -4370,22 +4370,22 @@
+ 				<&q6afecc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>;
+ 			clock-names = "core", "audio";
+ 
+-			i2s1_active: i2s1-active-pins {
+-				clk {
++			i2s1_active: i2s1-active-state {
++				clk-pins {
+ 					pins = "gpio6";
+ 					function = "i2s1_clk";
+ 					drive-strength = <8>;
+ 					bias-disable;
+ 					output-high;
+ 				};
+-				ws {
++				ws-pins {
+ 					pins = "gpio7";
+ 					function = "i2s1_ws";
+ 					drive-strength = <8>;
+ 					bias-disable;
+ 					output-high;
+ 				};
+-				data {
++				data-pins {
+ 					pins = "gpio8", "gpio9";
+ 					function = "i2s1_data";
+ 					drive-strength = <8>;
+--- a/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
++++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
+@@ -37,7 +37,7 @@
+ 		pinctrl-names = "default";
+ 		pinctrl-0 = <&key_vol_up_default>, <&hall_sensor_default>;
+ 
+-		vol-up {
++		key-vol-up {
+ 			label = "Volume up";
+ 			gpios = <&pm6150l_gpios 8 GPIO_ACTIVE_LOW>;
+ 			linux,code = <KEY_VOLUMEUP>;
+@@ -135,7 +135,6 @@
+ 	vibrator {
+ 		compatible = "gpio-vibrator";
+ 		enable-gpios = <&tlmm 57 GPIO_ACTIVE_HIGH>;
+-		pinctrl-names = "default";
+ 	};
+ 
+ 	wcd938x: audio-codec {
+@@ -172,7 +171,7 @@
+ };
+ 
+ &apps_rsc {
+-	pm6150-rpmh-regulators {
++	regulators-0 {
+ 		compatible = "qcom,pm6150-rpmh-regulators";
+ 		qcom,pmic-id = "a";
+ 
+@@ -317,7 +316,7 @@
+ 		};
+ 	};
+ 
+-	pm6150l-rpmh-regulators {
++	regulators-1 {
+ 		compatible = "qcom,pm6150l-rpmh-regulators";
+ 		qcom,pmic-id = "c";
+ 
+@@ -519,7 +518,7 @@
+ 	hall_sensor_default: hall-sensor-default-state {
+ 		pins = "gpio10";
+ 		function = "normal";
+-		output-disable;
++		input-enable;
+ 		bias-disable;
+ 		power-source = <0>;
+ 	};
+@@ -732,7 +731,7 @@
+ &swr1 {
+ 	status = "okay";
+ 
+-	wcd_rx: wcd9380-rx@0,4 {
++	wcd_rx: codec@0,4 {
+ 		compatible = "sdw20217010d00";
+ 		reg = <0 4>;
+ 
+@@ -750,7 +749,7 @@
+ &swr2 {
+ 	status = "okay";
+ 
+-	wcd_tx: wcd9380-tx@0,3 {
++	wcd_tx: codec@0,3 {
+ 		compatible = "sdw20217010d00";
+ 		reg = <0 3>;
+ 
+@@ -796,22 +795,17 @@
+ 	};
+ 
+ 	qup_uart3_sleep: qup-uart3-sleep-state {
+-		pinmux {
+-			pins = "gpio38", "gpio39",
+-				"gpio40", "gpio41";
+-			function = "gpio";
+-		};
+-
+-		pinconf-cts {
++		cts-pins {
+ 			/*
+ 			 * Configure a pull-down on CTS to match the pull of
+ 			 * the Bluetooth module.
+ 			 */
+ 			pins = "gpio38";
++			function = "gpio";
+ 			bias-pull-down;
+ 		};
+ 
+-		pinconf-rts {
++		rts-pins {
+ 			/*
+ 			 * Configure pull-down on RTS. As RTS is active low
+ 			 * signal, pull it low to indicate the BT SoC that it
+@@ -819,25 +813,28 @@
+ 			 * pulling RX low (by sending wakeup bytes).
+ 			 */
+ 			pins = "gpio39";
++			function = "gpio";
+ 			bias-pull-down;
+ 		};
+ 
+-		pinconf-tx {
++		tx-pins {
+ 			/*
+ 			 * Configure pull-up on TX when it isn't actively driven
+ 			 * to prevent BT SoC from receiving garbage during sleep.
+ 			 */
+ 			pins = "gpio40";
++			function = "gpio";
+ 			bias-pull-up;
+ 		};
+ 
+-		pinconf-rx {
++		rx-pins {
+ 			/*
+ 			 * Configure a pull-up on RX. This is needed to avoid
+ 			 * garbage data when the TX pin of the Bluetooth module
+ 			 * is floating which may cause spurious wakeups.
+ 			 */
+ 			pins = "gpio41";
++			function = "gpio";
+ 			bias-pull-up;
+ 		};
+ 	};
+@@ -845,57 +842,59 @@
+ 	tsp_int: tsp-int-state {
+ 		pins = "gpio9";
+ 		function = "gpio";
+-		input-enable;
++		output-disable;
+ 		bias-disable;
+ 	};
+ 
+ 	sdc2_on: sdc2-on-state {
+-		pinconf-clk {
++		clk-pins {
+ 			pins = "sdc2_clk";
+ 			bias-disable;
+ 			drive-strength = <16>;
+ 		};
+ 
+-		pinconf-cmd {
++		cmd-pins {
+ 			pins = "sdc2_cmd";
+ 			bias-pull-up;
+ 			drive-strength = <10>;
+ 		};
+ 
+-		pinconf-data {
++		data-pins {
+ 			pins = "sdc2_data";
+ 			bias-pull-up;
+ 			drive-strength = <10>;
+ 		};
+ 
+-		pinconf-sd-cd {
++		sd-cd-pins {
+ 			pins = "gpio69";
++			function = "gpio";
+ 			bias-pull-up;
+ 			drive-strength = <2>;
+ 		};
+ 	};
+ 
+ 	sdc2_off: sdc2-off-state {
+-		pinconf-clk {
++		clk-pins {
+ 			pins = "sdc2_clk";
+ 			bias-disable;
+ 			drive-strength = <2>;
+ 		};
+ 
+-		pinconf-cmd {
++		cmd-pins {
+ 			pins = "sdc2_cmd";
+ 			bias-pull-up;
+ 			drive-strength = <2>;
+ 		};
+ 
+-		pinconf-data {
++		data-pins {
+ 			pins = "sdc2_data";
+ 			bias-pull-up;
+ 			drive-strength = <2>;
+ 		};
+ 
+-		pinconf-sd-cd {
++		sd-cd-pins {
+ 			pins = "gpio69";
++			function = "gpio";
+ 			bias-pull-up;
+ 			drive-strength = <2>;
+ 		};

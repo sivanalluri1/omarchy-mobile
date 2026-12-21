@@ -56,6 +56,16 @@
       "path": "build/rootfs-integrated/diagnostic-root-integrated.ext4.zst",
       "bytes": 453588932,
       "sha256": "a5a1afa58a74b7286dc6329399c0b9e48962c32cc33ee63054c98c18eb1529bd"
+    },
+    {
+      "path": "build/device-tree-schema-review/board.dtb",
+      "bytes": 139881,
+      "sha256": "6175c70cd1ce63224ebb6d99b177c3c4416df1854c52927e432396e22c12ee87"
+    },
+    {
+      "path": "build/device-tree-schema-review/merged.dtb",
+      "bytes": 139893,
+      "sha256": "575d4c4f491daae398f516aaf528682acc71ae5928f68e4f3a53a82e3587e7aa"
     }
   ],
   "initramfs": {
@@ -66,6 +76,194 @@
     "hardware_admitted": false
   },
   "dtb": {
+    "hardware_admitted": false,
+    "schema_validation_passed": true,
+    "errors": [],
+    "identity_passed": true,
+    "range_merge_checks_passed": true,
+    "reserved_ranges": [
+      {
+        "node": "memory@80000000",
+        "start": 2147483648,
+        "size": 6291456,
+        "end": 2153775104
+      },
+      {
+        "node": "memory@80600000",
+        "start": 2153775104,
+        "size": 2097152,
+        "end": 2155872256
+      },
+      {
+        "node": "memory@80800000",
+        "start": 2155872256,
+        "size": 131072,
+        "end": 2156003328
+      },
+      {
+        "node": "memory@80820000",
+        "start": 2156003328,
+        "size": 131072,
+        "end": 2156134400
+      },
+      {
+        "node": "memory@808ff000",
+        "start": 2156916736,
+        "size": 4096,
+        "end": 2156920832
+      },
+      {
+        "node": "memory@80900000",
+        "start": 2156920832,
+        "size": 2097152,
+        "end": 2159017984
+      },
+      {
+        "node": "memory@80b00000",
+        "start": 2159017984,
+        "size": 118489088,
+        "end": 2277507072
+      },
+      {
+        "node": "memory@8b000000",
+        "start": 2332033024,
+        "size": 143654912,
+        "end": 2475687936
+      },
+      {
+        "node": "memory@93900000",
+        "start": 2475687936,
+        "size": 2097152,
+        "end": 2477785088
+      },
+      {
+        "node": "memory@93b00000",
+        "start": 2477785088,
+        "size": 65536,
+        "end": 2477850624
+      },
+      {
+        "node": "memory@93b10000",
+        "start": 2477850624,
+        "size": 20480,
+        "end": 2477871104
+      },
+      {
+        "node": "memory@93b15000",
+        "start": 2477871104,
+        "size": 8192,
+        "end": 2477879296
+      },
+      {
+        "node": "memory@93c00000",
+        "start": 2478833664,
+        "size": 65011712,
+        "end": 2543845376
+      },
+      {
+        "node": "memory@97a00000",
+        "start": 2543845376,
+        "size": 5242880,
+        "end": 2549088256
+      },
+      {
+        "node": "memory@97f00000",
+        "start": 2549088256,
+        "size": 5242880,
+        "end": 2554331136
+      },
+      {
+        "node": "memory@98400000",
+        "start": 2554331136,
+        "size": 5242880,
+        "end": 2559574016
+      },
+      {
+        "node": "memory@98900000",
+        "start": 2559574016,
+        "size": 31457280,
+        "end": 2591031296
+      },
+      {
+        "node": "cont-splash@9c000000",
+        "start": 2617245696,
+        "size": 24117248,
+        "end": 2641362944
+      },
+      {
+        "node": "memory@9e000000",
+        "start": 2650800128,
+        "size": 33554432,
+        "end": 2684354560
+      },
+      {
+        "node": "ramoops@b4600000",
+        "start": 3026190336,
+        "size": 1048576,
+        "end": 3027238912
+      },
+      {
+        "node": "memory@f3700000",
+        "start": 4084203520,
+        "size": 2105344,
+        "end": 4086308864
+      }
+    ],
+    "schema_diagnostic_count": 0,
+    "artifact_sha256": {
+      "board.dtb": "6175c70cd1ce63224ebb6d99b177c3c4416df1854c52927e432396e22c12ee87",
+      "merged.dtb": "575d4c4f491daae398f516aaf528682acc71ae5928f68e4f3a53a82e3587e7aa"
+    },
+    "binding_metadata_passed": true,
+    "negative_fixture_count": 9,
+    "negative_fixtures_passed": true,
+    "upstream_accepted_binding_changes": false,
+    "dtc_warning_clean": false,
+    "patch_sha256": "78e25de55af24ec865826f209284bb4f3674a0f3dc8e2813d6fe7ddb5470ae51"
+  },
+  "source_tests": {
+    "exit": 0,
+    "suites": [
+      "upstream boot-method",
+      "upstream storage-guard",
+      "upstream initramfs-root-policy.py",
+      "upstream module-load-once",
+      "11 local boot-inspector tests"
+    ],
+    "network": "none",
+    "device_commands": "fixtures only"
+  },
+  "hardware_admitted": false,
+  "kernel": {
+    "release": "7.3.3-gta4xlve",
+    "build_passed": true,
+    "module_count": 749,
+    "module_abi_and_symbol_check_passed": true,
+    "warning_clean": false,
+    "compiler_matches_maintainer": false,
+    "lts_alternative_built": false
+  },
+  "rootfs": {
+    "kind": "diagnostic Arch ARM base; separate from initramfs; no full Omamobile session",
+    "uncompressed_bytes": 8589934592,
+    "uncompressed_sha256": "07d06dacb938e613b81e742f983a172905addade9fda75e346d436043d7b63a2",
+    "module_count": 749,
+    "e2fsck_passed": true,
+    "pacman_dependency_check_passed": true,
+    "sshd_networkmanager_unit_verification_passed": true,
+    "compressed_roundtrip_hash_passed": true,
+    "bootstrap_detached_signature_verified": false,
+    "pacman_package_signatures_required": true,
+    "firmware_provisioned": false,
+    "recovery_keys_provisioned": false,
+    "actual_pid1_boot_tested": false
+  },
+  "blockers": [
+    "Fresh trusted BOOT/DTBO metadata/template unavailable; final image packager and its rejection tests remain unimplemented",
+    "Private firmware, identity/calibration, recovery keys and managed charging/service admission missing",
+    "Initramfs-to-root boot chain and hardware behavior untested; no tablet access authorized"
+  ],
+  "dtb_before_schema_followup": {
     "hardware_admitted": false,
     "schema_validation_passed": false,
     "errors": [
@@ -206,48 +404,5 @@
       "sm7125-samsung-gta4xlve.dtb": "cb004483907e0b8c159a8d63ee10d42fd8bac6613031a5b8f3f7df45f29c9010",
       "gta4xlve-merged-explicit.dtb": "138a586c8961fe996d6b18a217cfbd457f209a8b47d56f564e2b51b595d6546d"
     }
-  },
-  "source_tests": {
-    "exit": 0,
-    "suites": [
-      "upstream boot-method",
-      "upstream storage-guard",
-      "upstream initramfs-root-policy.py",
-      "upstream module-load-once",
-      "11 local boot-inspector tests"
-    ],
-    "network": "none",
-    "device_commands": "fixtures only"
-  },
-  "hardware_admitted": false,
-  "kernel": {
-    "release": "7.3.3-gta4xlve",
-    "build_passed": true,
-    "module_count": 749,
-    "module_abi_and_symbol_check_passed": true,
-    "warning_clean": false,
-    "compiler_matches_maintainer": false,
-    "lts_alternative_built": false
-  },
-  "rootfs": {
-    "kind": "diagnostic Arch ARM base; separate from initramfs; no full Omamobile session",
-    "uncompressed_bytes": 8589934592,
-    "uncompressed_sha256": "07d06dacb938e613b81e742f983a172905addade9fda75e346d436043d7b63a2",
-    "module_count": 749,
-    "e2fsck_passed": true,
-    "pacman_dependency_check_passed": true,
-    "sshd_networkmanager_unit_verification_passed": true,
-    "compressed_roundtrip_hash_passed": true,
-    "bootstrap_detached_signature_verified": false,
-    "pacman_package_signatures_required": true,
-    "firmware_provisioned": false,
-    "recovery_keys_provisioned": false,
-    "actual_pid1_boot_tested": false
-  },
-  "blockers": [
-    "22 device-tree schema diagnostic headings remain",
-    "Fresh trusted BOOT/DTBO metadata/template unavailable; final image packager and its rejection tests remain unimplemented",
-    "Private firmware, identity/calibration, recovery keys and managed charging/service admission missing",
-    "Initramfs-to-root boot chain and hardware behavior untested; no tablet access authorized"
-  ]
+  }
 }
