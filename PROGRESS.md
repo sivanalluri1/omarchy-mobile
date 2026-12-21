@@ -692,3 +692,12 @@ Standing hardware authorization remains in force. The next manual action is ente
 - [ ] Investigate temperature reporting before longer tests: mainline399 versus recovery284 pre-test/288 afterward. Do not call this managed charging, validated sensor calibration or a proven overheating event. Device is left in recovery; normal boot currently selects the new headless diagnostic.
 
 Native proof/logs and all private images remain on SSD. Public summary: docs/build-records/gate3/first-mainline-diagnostic.json. Full new-kernel graphics/input/WLAN/audio/suspend/desktop qualification and repeated cold boots remain open. Earlier vendor-kernel feature passes remain historical, not transferred claims.
+
+### Temperature investigation: source mismatch confirmed
+
+- [x] Compare pinned vendor gauge/battery/ADC paths and actual recovery DTB wiring.
+- [x] Capture ten simultaneous recovery samples: battery28.9 C, gauge43.4–43.5 C; all ten battery values match the board's raw-ADC lookup table exactly.
+- [x] Identify the fault as exporting the gauge SRAM sensor under the battery-temperature ABI. The gauge conversion agrees with Samsung; no offset correction is justified.
+- [ ] Implement correct PM6150 thermistor input and separately labelled gauge diagnostic, then compile/schema/unit/hardware validate before desktop work.
+
+Source/evidence: docs/temperature-investigation.md. Recovery ADB currently works through the native Mac backend after the USB transport issue; mounting system was not used as a source modification or bypass.
