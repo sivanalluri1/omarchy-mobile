@@ -1,0 +1,45 @@
+{
+  "kernel": "7.3.3-gta4xlve",
+  "actual_tablet_boot": true,
+  "pid1": "systemd",
+  "pinned_usb_ssh": true,
+  "services": {
+    "p613-diagnostic.target": "active",
+    "p613-storage-guard.service": "active",
+    "p613-recovery.service": "active",
+    "systemd-udevd.service": "active"
+  },
+  "nonvolatile_block_nodes_verified_ro": 82,
+  "internal_filesystems_mounted": false,
+  "critical_postflash_hashes_match": {
+    "boot": true,
+    "recovery": true,
+    "dtbo": true,
+    "vbmeta_system": true,
+    "vbmeta": true
+  },
+  "unprovisioned_modules_loaded": false,
+  "hardware_desktop_tested": false,
+  "managed_charging_qualified": false,
+  "power_observation": "mainline gauge temp399 versus recovery preflight284; unresolved reporting/temperature discrepancy, test ended",
+  "followup": "Return to unchanged Lineage Recovery and review telemetry before longer mainline sessions",
+  "returned_to_unchanged_lineage_recovery": true,
+  "post_recovery_critical_hashes_match": {
+    "boot": true,
+    "dtbo": true,
+    "recovery": true,
+    "vbmeta": true,
+    "vbmeta_system": true
+  },
+  "recovery_power_comparison": {
+    "capacity": 28,
+    "temp": 288,
+    "voltage_now": 3967000,
+    "current_now": 1971,
+    "source": "Lineage Recovery 4.14; vendor current unit not assumed"
+  },
+  "usb_mode_transition_note": "Mac retained native NCM identity after recovery transition; tablet-only cable reconnect restored recovery ADB. Mainline runtime reconnect durability is not established.",
+  "boot_dtbo_written": true,
+  "userdata_erased": false,
+  "top_level_vbmeta_modified": false
+}

@@ -680,3 +680,15 @@ See docs/gate2-boot-chain.md. Original no-device-access records describe the pre
 - [ ] First attended actual-tablet RAM boot/USB/storage/basic-power proof. No new image has been flashed or booted; no wipe, partition write or agent-issued reboot has occurred yet.
 
 Standing hardware authorization remains in force. The next manual action is entering Download Mode for the narrowly scoped BOOT+DTBO test, after final preflight. Managed charging, firmware-dependent peripherals and full desktop remain later gates.
+
+
+### Actual SM-P613 mainline diagnostic: first boot/USB/storage pass
+
+- [x] Reverify normal Download Mode, actual unique mode identity, unchanged PIT and candidate hashes. Recovery ADB and Download Mode serials differ; record both privately and correlate the single Samsung device/physical mode transition/PIT rather than pretending they are the same identifier.
+- [x] Normal Heimdall upload of the reviewed BOOT+DTBO pair succeeded and rebooted into Linux 7.3.3-gta4xlve. No other partition was written; no wipe or verification/lock/rollback change.
+- [x] Actual pinned-key Mac SSH works over USB NCM. systemd is PID1; diagnostic target, udev, recovery and storage guard are active, independent of a desktop.
+- [x] Verify 82 nonvolatile block nodes RO, no internal filesystem mounts and no unprovisioned modules loaded. All five critical native readback hashes match expected candidate/original values.
+- [x] Return to unchanged Lineage Recovery; a tablet-only cable reconnect cleared a stale Mac NCM identity and restored root ADB. Verify all five critical hashes again. Mainline runtime reconnect durability is not inferred from that transition.
+- [ ] Investigate temperature reporting before longer tests: mainline399 versus recovery284 pre-test/288 afterward. Do not call this managed charging, validated sensor calibration or a proven overheating event. Device is left in recovery; normal boot currently selects the new headless diagnostic.
+
+Native proof/logs and all private images remain on SSD. Public summary: docs/build-records/gate3/first-mainline-diagnostic.json. Full new-kernel graphics/input/WLAN/audio/suspend/desktop qualification and repeated cold boots remain open. Earlier vendor-kernel feature passes remain historical, not transferred claims.

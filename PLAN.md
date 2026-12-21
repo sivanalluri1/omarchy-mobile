@@ -47,14 +47,15 @@ Current disposition: offline diagnostic build/packaging checks pass. Private can
 
 Exit criterion: reviewed artifacts, complete manifests, reproducible build results and a separate attended hardware plan. A successful build is not permission to flash.
 
-## Gate 3 — attended minimal hardware proof (owner authorized; recovery inputs pending)
+## Gate 3 — first mainline boot/USB/storage proof passed; power qualification pending
 
 - [x] Detect actual Download Mode and obtain a fresh PIT without reboot or flash.
 - [x] Inspect root Lineage Recovery; acquire fresh device/host/device-verified readbacks of all 70 physical non-userdata/non-super partitions, including BOOT/DTBO/RECOVERY/vbmeta, firmware and identity/calibration. Old private copies were not recovered; these are new captures.
-- [ ] Validate physical recovery and allowed-write plan before touching BOOT/DTBO. Do not relock or change bootloader, partition table, vbmeta, calibration or modem partitions.
-- [ ] Boot the reviewed minimal candidate; prove recovery access independently of Hyprland/Foot. Capture early logs before escalating to the desktop.
-- [ ] Prove root/service-manager startup, module/firmware loading, display and input enumeration. Verify the partition guard and no unintended internal filesystem mounting.
-- [ ] Qualify charging/thermal behavior under the reviewed bounded protocol before unattended operation. Do not use a correct-looking percentage as proof.
+- [x] Validate physical recovery and exact BOOT+DTBO write scope; normal Samsung tool upload succeeded. No bootloader/vbmeta/calibration/partition-table change. Return to unchanged root Lineage Recovery verified after tablet-only cable reconnect.
+- [x] Boot Linux 7.3.3 on actual SM-P613. Prove pinned-key USB SSH independent of UI; save kernel/service/storage/power logs and verify all five critical post-write/post-recovery hashes.
+- [x] Prove systemd PID1 and active udev/recovery/guard; all 82 nonvolatile block nodes RO and no internal filesystem mounts.
+- [ ] Qualify firmware/module loading, display and input. These are not established by the minimal RAM diagnostic.
+- [ ] Resolve gauge temperature/sensor mismatch before longer sessions: mainline reported399, Lineage Recovery284 before and288 afterward (tenths C). Verify conversion/sensor choice against vendor/source evidence; then qualify charging/thermal behavior. Percentage/status alone is not proof.
 - [ ] Establish dependable USB reconnect and an explicit, bounded key-only WLAN fallback. Listener/service lifetime must be visible so a timeout is not mistaken for a new hardware failure.
 
 Exit criterion: repeatable cold boots and recovery, correct storage boundaries and safe power behavior. Keep internal userdata intact during initial proof where the chosen root strategy permits it.

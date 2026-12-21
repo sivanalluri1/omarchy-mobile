@@ -63,3 +63,19 @@ Pass: repeatable root recovery independent of UI, correct PID1, storage boundari
 and normal basic power telemetry. It is not evidence of safe managed charging,
 Samsung peripheral support, stable suspend or usable Omamobile desktop. No write
 or boot is implied just by this document or the candidate report.
+
+
+## First execution result
+
+The normal Samsung upload succeeded for BOOT and DTBO only. Actual hardware
+booted 7.3.3-gta4xlve and accepted the pinned USB SSH client. systemd PID1, udev,
+recovery and guard were active; 82 nonvolatile block nodes were read-only and no
+internal filesystem was mounted. All five critical native and post-return recovery
+hashes matched. No userdata erase occurred. See [the evidence record](build-records/gate3/first-mainline-diagnostic.json).
+
+The test stopped for an unresolved temperature-report discrepancy (mainline399;
+recovery284 before/288 after). It does not prove overheating or safe charging.
+Lineage Recovery/root ADB was confirmed afterward; the Mac needed a tablet-only
+cable reconnect to clear the prior NCM identity. The actual normal-boot image is
+now the headless mainline diagnostic; the current running environment is Lineage
+Recovery. Repeated boot/reconnect and longer operation await the power review.

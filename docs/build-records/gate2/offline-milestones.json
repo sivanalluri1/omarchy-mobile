@@ -1,5 +1,5 @@
 {
-  "state": "Offline diagnostic packaging/root checks passed; first attended Samsung diagnostic pending",
+  "state": "Gate 2 diagnostic builds and first actual Samsung boot/USB/storage proof passed; power/peripheral qualification pending",
   "tablet_access": true,
   "flash_ready": false,
   "sources": {
@@ -283,9 +283,9 @@
     "actual_pid1_boot_tested": false
   },
   "blockers": [
-    "Actual Samsung diagnostic boot/USB/storage/power qualification pending; physical load placement is runtime-unverified",
-    "Private firmware backups are present but per-component extraction/matching and managed charging/services remain unqualified",
-    "The full Arch/Omamobile desktop remains separate; no daily-use or peripheral claims"
+    "Mainline gauge temp399 versus recovery284/288 needs sensor/conversion review before longer tests; managed charging unqualified",
+    "Repeated cold boot, mainline USB reconnect and power/suspend qualification pending",
+    "Firmware backups obtained; per-component matching/provisioning and full Arch/Omamobile desktop/peripherals remain later gates"
   ],
   "dtb_before_schema_followup": {
     "hardware_admitted": false,
@@ -429,8 +429,8 @@
       "gta4xlve-merged-explicit.dtb": "138a586c8961fe996d6b18a217cfbd457f209a8b47d56f564e2b51b595d6546d"
     }
   },
-  "tablet_access_scope": "read-only Download Mode detect/PIT; no flash or reboot command",
-  "tablet_storage_changed": false,
+  "tablet_access_scope": "Root recovery readbacks; authorized normal Samsung BOOT+DTBO flash; native pinned USB SSH; return to unchanged Lineage Recovery",
+  "tablet_storage_changed": true,
   "owner_hardware_authorization": "Dedicated development tablet; hardware testing and erasure if needed authorized; recovery inputs still required",
   "ram_root": {
     "positive_chain_passed": true,
@@ -438,7 +438,7 @@
     "hardware_admitted": false,
     "scope": "ARM64 virt fixture; no Samsung peripheral or authentication proof",
     "expanded_bytes": 36613020,
-    "actual_tablet_boot_tested": false,
+    "actual_tablet_boot_tested": true,
     "private_recovery_keys_provisioned": true,
     "pinned_openssh_dropbear_auth_fixture_passed": true,
     "unit_verification_diagnostics": ""
@@ -509,5 +509,50 @@
       },
       "hash_integrity_verified": true
     }
+  },
+  "first_hardware_diagnostic": {
+    "kernel": "7.3.3-gta4xlve",
+    "actual_tablet_boot": true,
+    "pid1": "systemd",
+    "pinned_usb_ssh": true,
+    "services": {
+      "p613-diagnostic.target": "active",
+      "p613-storage-guard.service": "active",
+      "p613-recovery.service": "active",
+      "systemd-udevd.service": "active"
+    },
+    "nonvolatile_block_nodes_verified_ro": 82,
+    "internal_filesystems_mounted": false,
+    "critical_postflash_hashes_match": {
+      "boot": true,
+      "recovery": true,
+      "dtbo": true,
+      "vbmeta_system": true,
+      "vbmeta": true
+    },
+    "unprovisioned_modules_loaded": false,
+    "hardware_desktop_tested": false,
+    "managed_charging_qualified": false,
+    "power_observation": "mainline gauge temp399 versus recovery preflight284; unresolved reporting/temperature discrepancy, test ended",
+    "followup": "Return to unchanged Lineage Recovery and review telemetry before longer mainline sessions",
+    "returned_to_unchanged_lineage_recovery": true,
+    "post_recovery_critical_hashes_match": {
+      "boot": true,
+      "dtbo": true,
+      "recovery": true,
+      "vbmeta": true,
+      "vbmeta_system": true
+    },
+    "recovery_power_comparison": {
+      "capacity": 28,
+      "temp": 288,
+      "voltage_now": 3967000,
+      "current_now": 1971,
+      "source": "Lineage Recovery 4.14; vendor current unit not assumed"
+    },
+    "usb_mode_transition_note": "Mac retained native NCM identity after recovery transition; tablet-only cable reconnect restored recovery ADB. Mainline runtime reconnect durability is not established.",
+    "boot_dtbo_written": true,
+    "userdata_erased": false,
+    "top_level_vbmeta_modified": false
   }
 }

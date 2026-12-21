@@ -177,3 +177,15 @@ Their report/checksums are recorded publicly without binary/key/calibration data
 The complete desktop root, individual firmware extraction/matching and charging/
 peripheral qualification remain later work. First hardware boot is a bounded,
 headless RAM diagnostic with independent USB access; no userdata wipe is needed.
+
+
+## First actual-device execution
+
+The prepared pair has now booted on the owner's SM-P613 through the normal Samsung
+path. Pinned-key USB SSH, systemd PID1, udev, guard, no internal mounts and 82 RO
+nonvolatile block nodes were verified. All five critical partition hashes match
+both from native Linux and after returning to unchanged Lineage Recovery. This
+adds actual Samsung evidence to the earlier VM results; see
+[the first hardware record](build-records/gate3/first-mainline-diagnostic.json).
+Power telemetry disagrees between drivers and remains unqualified, so the device
+is left in recovery and extended/desktop testing has not started.

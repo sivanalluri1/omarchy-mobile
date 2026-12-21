@@ -1,5 +1,47 @@
 # Architecture
 
+## Current SM-P613 mainline diagnostic
+
+The first actual-tablet mainline boot is verified: Linux 7.3.3-gta4xlve, compact
+Arch/systemd RAM root, udev and pinned-key USB recovery. This supersedes the
+shelved vendor-kernel runtime described below. The full Arch/Omamobile desktop
+image is a separate component and has not run on this new kernel yet.
+
+```mermaid
+flowchart LR
+    Firmware[Existing unlocked Samsung firmware] --> Boot[BOOT v2 kernel and private RAM initramfs]
+    Overlay[Matched DTBO and board DTB] --> Boot
+    Boot --> Guard[Empty-write-allowlist storage guard]
+    Guard --> PID1[systemd PID 1 in RAM]
+    PID1 --> Udev[udev]
+    PID1 --> SSH[Key-only USB NCM recovery]
+    Guard --> RO[82 nonvolatile block nodes read-only]
+    Recovery[Unchanged Lineage Recovery] -. independent recovery .-> Firmware
+```
+
+Only BOOT and DTBO were changed in the attended test. Native and subsequent
+recovery reads confirm their new hashes and unchanged RECOVERY/vbmeta hashes.
+No internal filesystem was mounted and no userdata/super wipe occurred. The
+existing NONE footer settings were preserved; separately signed top-level vbmeta
+was not changed. Structural/hash checks do not constitute cryptographic trust.
+
+Build source/config/scripts and public evidence live in Git. Mainline compilation
+uses project-owned ARM64 Docker scratch volumes; exported artifacts and fresh
+private firmware/calibration/restoration captures live on the SSD-backed APFS
+workspace. Keys and keyed images stay private. QEMU is an offline boot-chain test,
+not the deployed OS or a substitute for Samsung hardware tests.
+
+Current limitation: gauge temperature reporting differs from Lineage Recovery;
+managed charging, repeated boots/reconnect, graphics/input, firmware-consuming
+services and desktop integration remain unqualified. The tablet was returned to
+Lineage Recovery after the short test. See [hardware evidence](docs/build-records/gate3/first-mainline-diagnostic.json)
+and [current plan](PLAN.md).
+
+## Historical vendor-kernel prototype (shelved)
+
+The following describes the earlier 4.14/BusyBox/KGSL prototype and its historical
+artifact flow; those desktop hardware passes do not transfer to kernel 7.3.3.
+
 ## Host and build boundary
 
 Apple M4 macOS -> Docker ARM64 Linux -> pinned Samsung kernel source -> ignored build outputs. A Debian container provides clang/LLVM, host build tools and packaging dependencies. Source/configuration/provenance live in Git; upstream checkouts, images and logs stay outside tracked content. The case-sensitive SSD source tree is mounted read-only; configuration and build outputs use separate writable directories on the same SSD build image. The macOS source checkout has filename case collisions and serves only as a Git-object seed, never as the compiler input.
