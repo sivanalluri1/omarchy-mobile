@@ -701,3 +701,11 @@ Native proof/logs and all private images remain on SSD. Public summary: docs/bui
 - [ ] Implement correct PM6150 thermistor input and separately labelled gauge diagnostic, then compile/schema/unit/hardware validate before desktop work.
 
 Source/evidence: docs/temperature-investigation.md. Recovery ADB currently works through the native Mac backend after the USB transport issue; mounting system was not used as a source modification or bypass.
+
+### Temperature correction: offline validation complete, hardware comparison prepared
+
+- [x] Route battery temp through the board's PM6150 ADC5 0x4f ratiometric thermistor and exact calibration table; retain SRAM temperature as separately labelled read-only hwmon.
+- [x] Compile the new kernel/DTB; config and Module.symvers match baseline. Six production-helper tests cover all 65,536 ADC codes and all 65,536 gauge words, calibration knots, ten real samples and invalid/error cases.
+- [x] Pass full DT schema/identity/reserved-memory checks and four invalid-binding fixtures. New missing/bad/out-of-table inputs return errors rather than gauge/cached/clamped substitutes.
+- [x] Capture fresh current BOOT/DTBO/recovery/vbmeta restoration inputs; generate and structurally/hash/policy validate a BOOT-only candidate. Existing validated DTBO overlay remains unchanged.
+- [ ] Short actual-device ambient sensor/ADC/lookup/hwmon comparison and return to recovery. Desktop remains paused and charging control is not modified.
