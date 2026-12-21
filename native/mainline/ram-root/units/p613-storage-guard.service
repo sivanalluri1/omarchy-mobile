@@ -1,0 +1,11 @@
+[Unit]
+Description=Continuous empty-allowlist block read-only guard
+DefaultDependencies=no
+Before=systemd-udevd.service p613-recovery.service
+OnFailure=p613-guard-failed.target
+OnFailureJobMode=isolate
+[Service]
+Type=exec
+ExecStart=/usr/local/libexec/p613-storage-guard watch
+StandardOutput=tty
+StandardError=tty

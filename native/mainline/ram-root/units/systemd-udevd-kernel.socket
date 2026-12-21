@@ -1,0 +1,8 @@
+[Unit]
+Description=Diagnostic udev kernel events
+DefaultDependencies=no
+[Socket]
+Service=systemd-udevd.service
+ListenNetlink=kobject-uevent 1
+ReceiveBuffer=8M
+PassCredentials=yes

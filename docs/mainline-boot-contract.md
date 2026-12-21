@@ -1,6 +1,6 @@
 # Gate 1 boot and recovery contract
 
-Status: source/design only; no artifacts generated or device accessed. Supersedes
+Original Gate 1 status: source/design only. Gate 2 has since delivered an unsigned AOSP intermediate packager and VM-tested RAM/systemd root chain; see [the current boot-chain record](gate2-boot-chain.md). Final authenticated device packaging remains pending fresh inputs. The following records the original contract. Supersedes
 the candidate mkboot.py workflow for our port. The first permitted future design
 is a **new diagnostic initramfs with a RAM-only root**, not direct boot of the
 Lineage ramdisk or an internal userdata root. Builds and hardware remain separate,

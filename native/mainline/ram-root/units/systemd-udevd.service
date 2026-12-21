@@ -1,0 +1,11 @@
+[Unit]
+Description=Diagnostic device event manager
+DefaultDependencies=no
+Requires=systemd-udevd-control.socket systemd-udevd-kernel.socket p613-storage-guard.service
+After=systemd-udevd-control.socket systemd-udevd-kernel.socket p613-storage-guard.service
+[Service]
+Type=notify
+ExecStart=/usr/lib/systemd/systemd-udevd --resolve-names=never --children-max=4
+KillMode=mixed
+StandardOutput=tty
+StandardError=tty

@@ -1,0 +1,8 @@
+[Unit]
+Description=Diagnostic udev control socket
+DefaultDependencies=no
+[Socket]
+Service=systemd-udevd.service
+ListenSequentialPacket=/run/udev/control
+SocketMode=0600
+RemoveOnStop=yes

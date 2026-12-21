@@ -1,15 +1,17 @@
 {
   "state": "offline component build/check milestones complete; Gate 2 exit blocked",
-  "tablet_access": false,
+  "tablet_access": true,
   "flash_ready": false,
   "sources": {
     "kernel_commit": "d50d994bffa3c7c6db2d8bc4c5f0c55e3f46b0cd",
     "port_commit": "ac40ad2236515ed363f589ae9ffce851e01a2290",
-    "omamobile_commit": "73b1ab7018082dfc0bc8adde093ff7330c97225f"
+    "omamobile_commit": "73b1ab7018082dfc0bc8adde093ff7330c97225f",
+    "aosp_mkbootimg_commit": "d2bb0af5ba6d3198a3e99529c97eda1be0b5a093"
   },
   "toolchain_images": {
     "omarchy-p613-mainline:gate2": "sha256:df9702b792a9c85490d47e1bc196c77946f58e4e8b50379840487f1ccee9edbb",
-    "omarchy-p613-mainline-init:gate2": "sha256:fcec702ba477e7ad97f562a462fc06313407777ca0c9423267aa310ec79905e1"
+    "omarchy-p613-mainline-init:gate2": "sha256:fcec702ba477e7ad97f562a462fc06313407777ca0c9423267aa310ec79905e1",
+    "omarchy-p613-mainline-bootchain:gate2": "sha256:48a91d6868345491ce275c72659ab27c07b3f814f052e1633832f62a9c0cf9f2"
   },
   "artifacts": [
     {
@@ -66,6 +68,16 @@
       "path": "build/device-tree-schema-review/merged.dtb",
       "bytes": 139893,
       "sha256": "575d4c4f491daae398f516aaf528682acc71ae5928f68e4f3a53a82e3587e7aa"
+    },
+    {
+      "path": "build/ram-root-v3/ram-systemd-diagnostic.cpio.gz",
+      "bytes": 14638839,
+      "sha256": "3b84b6ce8f39f26298d09471e8578da6155170ec4a7ff5c3afedc23151299b82"
+    },
+    {
+      "path": "build/ram-root-v3/ram-systemd-vm-fixture.cpio.gz",
+      "bytes": 14639215,
+      "sha256": "6408c1244d35d1ce6b20ac7fde419ead78415d80f3d746931a9ba8eddbbc4ae2"
     }
   ],
   "initramfs": {
@@ -259,9 +271,9 @@
     "actual_pid1_boot_tested": false
   },
   "blockers": [
-    "Fresh trusted BOOT/DTBO metadata/template unavailable; final image packager and its rejection tests remain unimplemented",
-    "Private firmware, identity/calibration, recovery keys and managed charging/service admission missing",
-    "Initramfs-to-root boot chain and hardware behavior untested; no tablet access authorized"
+    "Fresh trusted BOOT/DTBO/RECOVERY readbacks and actual authentication/rollback policy still missing; unsigned intermediate is not a final image",
+    "Private firmware, calibration/identity, recovery keys and charging/service admission remain pending",
+    "RAM/systemd root handoff passes ARM64 VM checks; Samsung USB/recovery/hardware behavior and actual load ownership untested"
   ],
   "dtb_before_schema_followup": {
     "hardware_admitted": false,
@@ -404,5 +416,27 @@
       "sm7125-samsung-gta4xlve.dtb": "cb004483907e0b8c159a8d63ee10d42fd8bac6613031a5b8f3f7df45f29c9010",
       "gta4xlve-merged-explicit.dtb": "138a586c8961fe996d6b18a217cfbd457f209a8b47d56f564e2b51b595d6546d"
     }
+  },
+  "tablet_access_scope": "read-only Download Mode detect/PIT; no flash or reboot command",
+  "tablet_storage_changed": false,
+  "owner_hardware_authorization": "Dedicated development tablet; hardware testing and erasure if needed authorized; recovery inputs still required",
+  "ram_root": {
+    "positive_chain_passed": true,
+    "forbidden_disk_root_rejected": true,
+    "hardware_admitted": false,
+    "scope": "ARM64 virt fixture; no Samsung peripheral or authentication proof",
+    "expanded_bytes": 36483043,
+    "recovery_keys_provisioned": false,
+    "actual_tablet_boot_tested": false,
+    "unit_verification_diagnostics": "",
+    "full_arch_desktop_root": false
+  },
+  "boot_packaging": {
+    "unsigned_aosp_stage_implemented": true,
+    "final_authenticated_packaging_implemented": false,
+    "real_template_validated": false,
+    "synthetic_template_real_component_tests_passed": 16,
+    "legacy_preflight_tests_passed": 11,
+    "template_authentication_metadata_copied": false
   }
 }

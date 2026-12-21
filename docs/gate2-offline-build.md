@@ -157,3 +157,14 @@ docker run --rm --network none --cpus=2 --memory=3g \
 Gate 2 still cannot exit: fresh trusted boot inputs, packager/root-chain work,
 private firmware/keys and qualified services remain missing. No tablet access,
 flash, reboot or device change was performed.
+
+
+## Later boot-chain milestone and scope update
+
+See [the boot-chain record](gate2-boot-chain.md): unsigned AOSP intermediate
+packaging now passes 16 tests, and a compact RAM/systemd root chain passes ARM64 VM
+positive/forbidden-root tests. Final authenticated device packaging remains blocked
+on fresh trusted inputs. The owner subsequently authorized actual-tablet development
+and erasure if needed. Read-only Download Mode detection/PIT acquisition succeeded;
+no storage write or reboot command occurred. Prior no-tablet-access statements in
+this document describe the completed offline phase, not this later inventory.

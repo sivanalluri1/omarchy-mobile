@@ -1,0 +1,78 @@
+{
+  "result": "UNSIGNED_PAYLOAD_ONLY_NOT_FOR_FLASHING",
+  "flash_ready": false,
+  "hardware_admitted": false,
+  "authentication_verified": false,
+  "authentication_metadata_copied": false,
+  "finalization_implemented": false,
+  "template_provenance": {
+    "kind": "synthetic-test-fixture"
+  },
+  "aosp_tools": {
+    "repository": "https://android.googlesource.com/platform/system/tools/mkbootimg",
+    "commit": "d2bb0af5ba6d3198a3e99529c97eda1be0b5a093",
+    "files": {
+      "mkbootimg.py": "37d84b3d162e0bc62e36c1f4e1c63c85ea0caa9f29be023eb2f8efe006ad948c",
+      "unpack_bootimg.py": "a9d260978a63bd06a24b6347e7dee8a28ff96639793caea15dff6aa491316308",
+      "gki/generate_gki_certificate.py": "1bb1feec68a13da18d581aa2c631798f86f6bc10b55d587b2dd31446a0f8a203"
+    }
+  },
+  "inputs": {
+    "template": "24a3d4b34c7ade6623252063f8481178f7e155aafcd30e5480b2675382947abd",
+    "kernel": "d7051ea2c0d06111cd36f81675b34dcd62c9d4870938309040107d43587ee2b5",
+    "ramdisk": "3b84b6ce8f39f26298d09471e8578da6155170ec4a7ff5c3afedc23151299b82",
+    "dtb": "6175c70cd1ce63224ebb6d99b177c3c4416df1854c52927e432396e22c12ee87",
+    "dt_validation": "a7468714574f0338e73b967e5d38b5b766f023590703c48e841a47bec0c9589e"
+  },
+  "payload_sha256": "f5051463544ff260155a83a4d5f23d58ed89cc6a883187526e573467494cbe47",
+  "payload_bytes": 31346688,
+  "payload_budget_bytes": 83886080,
+  "root_archive_entries": 373,
+  "root": "ram-only-systemd",
+  "cmdline": "console=ttyAMA0 p613.mode=diagnostic panic=-1",
+  "template_structure": {
+    "template_sha256": "24a3d4b34c7ade6623252063f8481178f7e155aafcd30e5480b2675382947abd",
+    "partition_bytes": 100663296,
+    "header_version": 2,
+    "page_size": 4096,
+    "header_bytes": 1660,
+    "component_sizes": {
+      "kernel": 1,
+      "ramdisk": 1,
+      "dtb": 40
+    },
+    "component_offsets": {
+      "kernel": 4096,
+      "ramdisk": 8192,
+      "dtb": 12288
+    },
+    "avb": {
+      "footer_version": [
+        1,
+        0
+      ],
+      "original_image_size": 16384,
+      "vbmeta_offset": 16384,
+      "vbmeta_size": 256,
+      "algorithm_id": 0
+    },
+    "authentication_verified": false,
+    "result": "STRUCTURE_ONLY_NOT_FLASH_AUTHORIZATION",
+    "requirements": [
+      "Independently verify AVB descriptors/signatures and actual device policy",
+      "Supply a new explicit diagnostic initramfs, cmdline and reviewed DTB",
+      "Recreate metadata using established tools; never copy template tail",
+      "No change to boot trust/rollback policy or vbmeta partition"
+    ]
+  },
+  "reviewed_header": {
+    "kernel_addr": 2148007936,
+    "ramdisk_addr": 2684354560,
+    "second_addr": 0,
+    "tags_addr": 2147483904,
+    "os_version": 0,
+    "dtb_addr": 2717908992,
+    "board": "OFFLINE-FIXTURE"
+  },
+  "load_range_checks": "pairwise only; actual RAM/firmware ownership remains unverified"
+}

@@ -1,0 +1,38 @@
+#!/bin/sh
+# No internal write allowlist. Skip only volatile block classes.
+set -eu
+scan() {
+    found=0
+    for entry in /sys/class/block/*; do
+        [ -e "$entry" ] || continue
+        name=${entry##*/}
+        case "$name" in loop*|ram*|zram*) continue;; esac
+        [ -b "/dev/$name" ] || return 1
+        blockdev --setro "/dev/$name" || return 1
+        [ "$(blockdev --getro "/dev/$name")" = 1 ] || return 1
+        found=1
+    done
+    [ "$found" = 1 ]
+}
+case "${1:-}" in
+initial)
+    proven=0
+    for attempt in $(seq 1 10); do
+        if scan; then proven=1; else proven=0; fi
+        sleep 1
+    done
+    [ "$proven" = 1 ] || exit 1
+    printf 'empty-allowlist-verified\n' >/run/p613-storage-guard
+    ;;
+watch)
+    while :; do
+        if ! scan; then
+            rm -f /run/p613-storage-guard
+            echo 'P613_STORAGE_GUARD_FAILED' >/dev/console
+            exit 1
+        fi
+        sleep 1
+    done
+    ;;
+*) exit 2;;
+esac

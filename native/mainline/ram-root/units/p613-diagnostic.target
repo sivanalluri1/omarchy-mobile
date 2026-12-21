@@ -1,0 +1,6 @@
+[Unit]
+Description=SM-P613 RAM-only diagnostic target (not hardware admitted)
+DefaultDependencies=no
+Requires=p613-storage-guard.service systemd-udevd.service p613-recovery.service
+After=p613-storage-guard.service systemd-udevd.service
+AllowIsolate=yes

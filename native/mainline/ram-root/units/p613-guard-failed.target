@@ -1,0 +1,5 @@
+[Unit]
+Description=Storage guard failure: stop diagnostic services
+DefaultDependencies=no
+Conflicts=p613-diagnostic.target p613-recovery.service systemd-udevd.service systemd-udevd-control.socket systemd-udevd-kernel.socket
+AllowIsolate=yes

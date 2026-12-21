@@ -655,3 +655,15 @@ Gate 2 remains incomplete at its exit criterion. The diagnostic initramfs and Ar
 - [x] Export separately hashed candidate DTBs, updated manifest, original failure history and new pass/fixture records. Kernel C/Image/modules/initramfs/root are unchanged; inherited DTC warnings remain.
 
 The DT-schema blocker is resolved locally. Gate 2 exit remains blocked on trusted fresh boot inputs, the final packager/root boot chain, private firmware/recovery keys and service qualification. No tablet access or change. See docs/gate2-offline-build.md and patches/mainline/gate2/README.md.
+
+
+### Gate 2 boot packaging/root-chain milestone; hardware preparation authorized
+
+- [x] Pin official AOSP mkbootimg/unpack_bootimg source and imported-file checksums. Implement local unsigned intermediate packaging; independently roundtrip real kernel/RAM-root/DTB components against a synthetic template. All 16 packaging tests and 11 legacy preflight tests pass.
+- [x] Build a compact Arch systemd RAM root with storage guard, udev and independent unprovisioned key-only recovery. Final units verify without diagnostics. Fix missing dlopen libraries and explicit udev socket Service= discovered by VM tests.
+- [x] Prove the same kernel's init-to-systemd PID1 handoff, active udev, read-only virtual disk, RAM-only mounts, absent unprovisioned recovery listener and clean shutdown in ARM64 QEMU. A second forbidden root=/dev/vda boot stops before systemd. No Samsung capability is inferred.
+- [x] Record new standing authorization: use tablet as dedicated development hardware; erasure permitted if needed. Detect Download Mode and download fresh PIT with --no-reboot. Save raw/layout/hash/logs privately; no device storage writes or reboot command.
+- [ ] Obtain actual boot/DTBO/recovery/verification/firmware/identity inputs through an accessible existing recovery or running system, with device+host hashes. ADB has not appeared yet; owner was asked to enter recovery.
+- [ ] Complete final authenticated packaging under existing trust/rollback policy, provision private recovery keys/firmware and qualify actual Samsung behavior. Unsigned intermediate and VM tests do not close these requirements.
+
+See docs/gate2-boot-chain.md. Original no-device-access records describe the preceding offline phase; the newly authorized read-only hardware preparation is separate. No wipe or flash has occurred.

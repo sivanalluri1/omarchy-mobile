@@ -1,0 +1,11 @@
+[Unit]
+Description=VM-only root chain assertion
+DefaultDependencies=no
+Requires=p613-diagnostic.target
+After=p613-diagnostic.target
+ConditionPathExists=/etc/p613-mainline/VM_SELFTEST_ONLY
+[Service]
+Type=oneshot
+ExecStart=/usr/local/libexec/p613-vm-selftest
+StandardOutput=tty
+StandardError=tty

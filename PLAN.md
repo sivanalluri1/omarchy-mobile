@@ -1,6 +1,6 @@
 # SM-P613 plan: evaluate a modern-kernel Omamobile port
 
-Updated 2026-12-18. Scope currently authorized: **Gate 2 offline builds and validation**, using /Volumes/Siva/Development for artifacts. Host dependencies may be fetched; compilation is network-isolated where practical. No tablet access, reboots, flashing or other device changes. Historical revision-13 development remains shelved. This plan supersedes the old default of completing all peripherals on kernel 4.14; that sequence and its results remain in PROGRESS.md and STEPS.md.
+Updated 2026-12-21. The owner first authorized Gate 2 offline builds, then authorized use of the actual SM-P613 as a dedicated development device, including erasure if needed. Continue offline packaging and read-only device recovery preparation now; obtain trusted boot/firmware inputs before a write. SSD artifacts use /Volumes/Siva/Development. Historical revision-13 work remains shelved; this plan supersedes that sequence.
 
 Target: SM-P613 / gta4xlveu, Qualcomm SM7125. Retain LineageOS as the behavior/recovery reference. Evaluate the exact-model gta4xlve mainline series, then integrate current Omamobile with a small device package rather than recreate the shared desktop/service platform.
 
@@ -36,17 +36,20 @@ The permitted bounded-diagnostic alternative is selected. **Managed charging, pr
 - [x] Clear all 22 DT-schema diagnostic headings with reviewed DTS/binding follow-up; pass binding metadata, full-board schema, identity/range checks and nine negative fixtures. Local binding additions are not upstream acceptance; inherited DTC warnings remain.
 - [ ] Qualify runtime firmware dependencies; private firmware is still absent.
 - [x] Build RAM diagnostic initramfs and separate Arch/systemd/udev ext4 root with matching modules; pass offline filesystem/package/service checks.
-- [ ] Provision recovery keys/firmware and connect the root boot chain. Neither component is hardware-admitted or an installed Omamobile desktop.
+- [x] Connect a compact RAM-only root to systemd PID1; pass ARM64 VM boot, udev, read-only storage, shutdown and forbidden-disk-root checks. This is not a Samsung hardware pass or the full desktop.
+- [ ] Provision private recovery keys/firmware and qualify the boot chain on Samsung hardware.
 - [ ] Validate generated BOOT/DTBO structurally and against the exact complete memory map, header/AVB contract, root-selection and rollback design. No real partition writes in this gate.
-- [ ] Test packager rejection of wrong/truncated templates, unexpected sections, oversized images and stale authentication metadata using fixtures once implementation exists.
+- [x] Implement AOSP-based unsigned intermediate assembly with exact hash/header/root/DT checks and independent unpack roundtrip; pass 16 fixture tests. Final AVB/partition packaging remains pending real template/policy inputs.
+- [ ] Complete final authenticated packaging and its device-policy/signature checks using trusted real inputs.
 
-Current disposition: **NOT_FOR_FLASHING**. Missing fresh trusted boot inputs, unfinished packager/root boot chain and private firmware/service prerequisites block exit. DT-schema validation now passes. See [the offline build record](docs/gate2-offline-build.md).
+Current disposition: **NOT_FOR_FLASHING**. Missing fresh trusted boot inputs, unfinished authenticated finalization/hardware qualification and private firmware/service prerequisites block exit. DT-schema validation now passes. See [the offline build record](docs/gate2-offline-build.md).
 
 Exit criterion: reviewed artifacts, complete manifests, reproducible build results and a separate attended hardware plan. A successful build is not permission to flash.
 
-## Gate 3 — attended minimal hardware proof (requires future authorization)
+## Gate 3 — attended minimal hardware proof (owner authorized; recovery inputs pending)
 
-- [ ] Inspect the actual tablet state read-only; the old native BOOT may still be installed. Obtain fresh verified private recovery/identity/calibration backups and matching restoration files; old private copies/keys were deleted during shelving.
+- [x] Detect actual Download Mode and obtain a fresh PIT without reboot or flash.
+- [ ] Inspect running/recovery state read-only; the old native BOOT may still be installed. Obtain fresh verified private recovery/identity/calibration backups and matching restoration files; old private copies/keys were deleted during shelving.
 - [ ] Validate physical recovery and allowed-write plan before touching BOOT/DTBO. Do not relock or change bootloader, partition table, vbmeta, calibration or modem partitions.
 - [ ] Boot the reviewed minimal candidate; prove recovery access independently of Hyprland/Foot. Capture early logs before escalating to the desktop.
 - [ ] Prove root/service-manager startup, module/firmware loading, display and input enumeration. Verify the partition guard and no unintended internal filesystem mounting.

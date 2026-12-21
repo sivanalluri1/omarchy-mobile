@@ -1,0 +1,20 @@
+#!/bin/sh
+# VM-only fixture: not enabled in the exported tablet diagnostic archive.
+set -eu
+[ -f /etc/p613-mainline/VM_SELFTEST_ONLY ]
+[ "$(cat /proc/1/comm)" = systemd ]
+[ -f /run/p613-storage-guard ]
+for attempt in $(seq 1 30); do
+    if systemctl --quiet is-active systemd-udevd.service; then break; fi
+    sleep 1
+done
+systemctl --quiet is-active systemd-udevd.service
+systemctl --quiet is-active p613-storage-guard.service
+[ "$(blockdev --getro /dev/vda)" = 1 ]
+[ -z "$(awk '$2 != "/dev" && $3 !~ /^(rootfs|tmpfs|devtmpfs|proc|sysfs|devpts|cgroup2|securityfs|pstore|bpf|tracefs|debugfs|configfs|mqueue|hugetlbfs|fusectl|ramfs)$/ {print}' /proc/mounts)" ]
+printf 'ram-write-test\n' >/run/p613-vm-proof
+# Neither unprovisioned remote access nor a firmware/desktop service is admitted.
+[ ! -e /root/.ssh/authorized_keys ]
+! pidof dropbear
+printf 'P613_VM_SYSTEMD_CHAIN_PASS pid1=systemd udev=active storage=ro root=ram recovery=unprovisioned\n' >/dev/console
+systemctl poweroff --force

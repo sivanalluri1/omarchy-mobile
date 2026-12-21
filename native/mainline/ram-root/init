@@ -1,0 +1,19 @@
+#!/bin/sh
+# RAM root only. No external root, filesystem probing, storage mounts or module loading.
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin HOME=/root
+fail() { echo "P613_CHAIN_STOP: $*" >/dev/console; while :; do sleep 60; done; }
+mount -t proc proc /proc || fail proc
+mount -t sysfs sysfs /sys || fail sysfs
+mount -t devtmpfs devtmpfs /dev || fail devtmpfs
+mkdir -p /run /tmp /dev/pts
+mount -t tmpfs -o mode=0755,size=32m tmpfs /run || fail run
+mount -t tmpfs -o mode=1777,size=32m tmpfs /tmp || fail tmp
+mount -t devpts -o mode=0620,ptmxmode=0666 devpts /dev/pts || fail devpts
+case " $(cat /proc/cmdline) " in *' p613.mode=diagnostic '*) :;; *) fail 'explicit diagnostic mode missing';; esac
+# Do not use a cmdline root selector, alternate init, systemd override or writeback target.
+for option in $(cat /proc/cmdline); do
+    case "$option" in root=*|init=*|rdinit=*|systemd.unit=*|rd.systemd.unit=*|skip_initramfs|*autoformat*|*autoresize*) fail "unreviewed option: $option";; esac
+done
+/usr/local/libexec/p613-storage-guard initial || fail 'initial storage guard'
+exec /usr/lib/systemd/systemd --unit=p613-diagnostic.target --log-target=console
+fail 'PID1 exec returned'

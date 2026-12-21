@@ -1,0 +1,10 @@
+[Unit]
+Description=Key-only USB recovery independent of desktop
+DefaultDependencies=no
+Requires=p613-storage-guard.service
+After=p613-storage-guard.service
+[Service]
+Type=exec
+ExecStart=/usr/local/libexec/p613-recovery
+StandardOutput=tty
+StandardError=tty
