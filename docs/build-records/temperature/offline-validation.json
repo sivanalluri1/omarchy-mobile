@@ -1,0 +1,30 @@
+{
+  "kernel_build_passed": true,
+  "kernel_config_unchanged": true,
+  "module_symvers_unchanged": true,
+  "helper_tests_passed": 6,
+  "gauge_conversion_register_words_checked": 65536,
+  "adc_domain_codes_checked": 65536,
+  "negative_dtb_fixtures_passed": 4,
+  "full_schema_passed": true,
+  "actual_new_kernel_tested": false,
+  "charger_register_programming_added": false,
+  "desktop_integration_paused": true,
+  "artifacts": [
+    {
+      "path": "kernel-export/Image.gz",
+      "bytes": 16556202,
+      "sha256": "edf3520a06c8f2e6c6bd5fed84484cc6cbc6911ac87cd04260027475ae83d8b1"
+    },
+    {
+      "path": "device-tree/board.dtb",
+      "bytes": 140301,
+      "sha256": "ee8f68889b54c4101c665d8ea916eaa3a2cd5d2fec175bd51f91f2d057db7c19"
+    },
+    {
+      "path": "device-tree/merged.dtb",
+      "bytes": 140313,
+      "sha256": "4f2a20700372fe9490b45c5f78def99ea59119de79a7b467a7da5cddf83888e8"
+    }
+  ]
+}

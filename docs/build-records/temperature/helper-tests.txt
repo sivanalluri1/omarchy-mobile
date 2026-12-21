@@ -1,0 +1,11 @@
+test_actual_recovery_samples (test_sm5714_temperature.Temperature.test_actual_recovery_samples) ... ok
+test_all_calibration_knots (test_sm5714_temperature.Temperature.test_all_calibration_knots) ... ok
+test_full_adc_domain_and_monotonicity (test_sm5714_temperature.Temperature.test_full_adc_domain_and_monotonicity) ... ok
+test_gauge_matches_vendor_for_every_register_word (test_sm5714_temperature.Temperature.test_gauge_matches_vendor_for_every_register_word) ... ok
+test_gauge_read_errors_do_not_become_temperatures (test_sm5714_temperature.Temperature.test_gauge_read_errors_do_not_become_temperatures) ... ok
+test_malformed_tables_and_null_output (test_sm5714_temperature.Temperature.test_malformed_tables_and_null_output) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.121s
+
+OK

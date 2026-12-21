@@ -1,0 +1,21 @@
+{
+  "positive_schema_clean": true,
+  "negative_fixtures": [
+    {
+      "case": "missing-table",
+      "rejected": true
+    },
+    {
+      "case": "missing-channel",
+      "rejected": true
+    },
+    {
+      "case": "wrong-channel-name",
+      "rejected": true
+    },
+    {
+      "case": "out-of-range-adc",
+      "rejected": true
+    }
+  ]
+}
