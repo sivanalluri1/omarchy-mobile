@@ -20,12 +20,12 @@
   "inputs": {
     "template": "24a3d4b34c7ade6623252063f8481178f7e155aafcd30e5480b2675382947abd",
     "kernel": "d7051ea2c0d06111cd36f81675b34dcd62c9d4870938309040107d43587ee2b5",
-    "ramdisk": "3b84b6ce8f39f26298d09471e8578da6155170ec4a7ff5c3afedc23151299b82",
+    "ramdisk": "afec5654192e227b6b832caad6103fb757a98f3a74a74a40fc4dc7920ca2ee2f",
     "dtb": "6175c70cd1ce63224ebb6d99b177c3c4416df1854c52927e432396e22c12ee87",
     "dt_validation": "a7468714574f0338e73b967e5d38b5b766f023590703c48e841a47bec0c9589e"
   },
-  "payload_sha256": "f5051463544ff260155a83a4d5f23d58ed89cc6a883187526e573467494cbe47",
-  "payload_bytes": 31346688,
+  "payload_sha256": "eb241f3e348056d9816586f6aff57176ba1797ef29d3e826e676685d39a63b41",
+  "payload_bytes": 31350784,
   "payload_budget_bytes": 83886080,
   "root_archive_entries": 373,
   "root": "ram-only-systemd",
@@ -74,5 +74,7 @@
     "dtb_addr": 2717908992,
     "board": "OFFLINE-FIXTURE"
   },
-  "load_range_checks": "pairwise only; actual RAM/firmware ownership remains unverified"
+  "load_address_mode": "absolute-load-addresses",
+  "load_range_checks": "pairwise absolute ranges only; actual firmware/RAM ownership unverified",
+  "candidate_physical_placement_verified": false
 }

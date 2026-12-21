@@ -107,3 +107,28 @@ otherwise enabled USB-no-host SysRq panic intended to fall back to Pixel slot A;
 our descriptor disables it. Its storage guard remains subject to complete
 SM-P613 LUN/whole-disk verification. No stock fallback or guarded installer for
 SM-P613 is established by copying this descriptor.
+
+## Fresh recovery sources and first diagnostic boundary
+
+The actual SM-P613's non-userdata/non-super partition sources have now been
+captured privately with three-way checksums (70 partitions, ~1.83 GiB). Firmware,
+identity and calibration sources are available; individual loader-format/path/hash
+matching remains unprovisioned. No proprietary data was put in Git.
+
+The first new-kernel test remains a short attended RAM diagnostic. Source review
+confirms that the corrected SM5714 charger probe/property paths do not program
+charging registers. The gauge's write is the SRAM read-address selector, followed
+by data reads; no battery-model table programming is added. This preserves
+inherited charging state rather than establishing qualified charge management.
+The preflight Lineage Recovery observation is 22% capacity, 28.4 C and Charging;
+raw current/voltage values are retained privately without inferring unverified
+vendor-current units or protection thresholds.
+
+Limit the first native diagnostic to roughly three minutes; if USB recovery does
+not appear within about a minute, return to the unchanged recovery with physical
+buttons. Check telemetry promptly and stop on invalid/error readings or unexpected
+power behavior. Do not leave this profile unattended or describe it as validated
+charging. Watchdog/cutoff/negotiation/termination and managed-charge protection
+remain unqualified; those are explicit follow-up work, not facts established by a
+successful short boot. Use the existing recovery for the interim, not a new
+unqualified charge-control script or another tablet's limits.

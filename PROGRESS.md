@@ -667,3 +667,16 @@ The DT-schema blocker is resolved locally. Gate 2 exit remains blocked on truste
 - [ ] Complete final authenticated packaging under existing trust/rollback policy, provision private recovery keys/firmware and qualify actual Samsung behavior. Unsigned intermediate and VM tests do not close these requirements.
 
 See docs/gate2-boot-chain.md. Original no-device-access records describe the preceding offline phase; the newly authorized read-only hardware preparation is separate. No wipe or flash has occurred.
+
+
+### Fresh recovery set, private keyed RAM root and partition candidates
+
+- [x] Enable ADB through the owner's existing recovery menu; confirm root Lineage Recovery, SM-P613, bootloader P613XXS8CYE1, unlocked/orange state, 4096-byte blocks, BOOT/RECOVERY 96 MiB, DTBO 24 MiB and matching live msm/board IDs.
+- [x] Capture all 70 physical non-userdata/non-super partitions (~1.83 GiB), excluding parent disks, with matching device-before/host/device-after hashes. Raw firmware/calibration/identity/restoration data stays private on SSD.
+- [x] Pin AOSP avbtool/mkdtboimg. Finish exact-size BOOT/DTBO candidates with new hash footers under the existing NONE policies; verify source/output integrity, table entry, header and size. Preserve footer flags/rollback and leave signed top-level vbmeta untouched. No authentication/signed-chain claim or policy downgrade.
+- [x] Correct nominal-header-versus-runtime-address assumption using hashed recovery FDT/iomem observations. Preserve actual matching nominal fields; leave candidate physical placement for hardware validation. No invented physical address or synthetic relocation evidence.
+- [x] Generate fresh private recovery keys/pins. Correct Dropbear child re-exec interpreter/RPATH; verify strict OpenSSH host pin, valid-key login and wrong-key rejection in a disposable network-none fixture. Public RAM root v4 and private keyed v2 supersede older archives.
+- [x] Repeat VM PID1/udev/read-only/shutdown proof and forbidden-root rejection. Pass 18 payload tests, 8 policy/table tests and 11 original inspector tests. Export manifests, hashes and first attended test/restore plan.
+- [ ] First attended actual-tablet RAM boot/USB/storage/basic-power proof. No new image has been flashed or booted; no wipe, partition write or agent-issued reboot has occurred yet.
+
+Standing hardware authorization remains in force. The next manual action is entering Download Mode for the narrowly scoped BOOT+DTBO test, after final preflight. Managed charging, firmware-dependent peripherals and full desktop remain later gates.

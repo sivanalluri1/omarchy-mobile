@@ -168,3 +168,14 @@ on fresh trusted inputs. The owner subsequently authorized actual-tablet develop
 and erasure if needed. Read-only Download Mode detection/PIT acquisition succeeded;
 no storage write or reboot command occurred. Prior no-tablet-access statements in
 this document describe the completed offline phase, not this later inventory.
+
+
+## Current diagnostic packaging result
+
+Fresh actual-device readbacks and private recovery keys have now been acquired.
+Local policy-matched BOOT/DTBO candidates, pinned-key authentication and the compact
+RAM root pass offline checks. See [the current boot-chain record](gate2-boot-chain.md)
+and [the attended first diagnostic plan](gate3-first-diagnostic.md). Original
+missing-input/unfinished-packager statements above are historical. Actual Samsung
+boot/USB/power behavior, physical load placement and full desktop/peripheral
+qualification are still unproven; no device storage writes have occurred.

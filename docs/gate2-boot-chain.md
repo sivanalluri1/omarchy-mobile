@@ -1,5 +1,11 @@
 # Gate 2 boot packaging and RAM-root chain
 
+Current result: real-device policy-matched BOOT/DTBO candidates built and checked;
+RAM/systemd and pinned-key recovery pass offline fixtures. Fresh device inputs
+are collected. First attended Samsung diagnostic is next; see
+[the exact test/restore scope](gate3-first-diagnostic.md). Earlier sections below
+record the initial unsigned-stage milestone and are superseded where noted.
+
 ## Delivered offline
 
 The new `scripts/package-mainline-payload.py` builds an **unsigned intermediate**
@@ -114,3 +120,60 @@ After reviewing these, finish authenticated packaging under the existing policy,
 validate the exact BOOT+DTBO pairing and restoration procedure, and run an attended
 minimal tablet boot. The owner has authorized hardware testing; missing factual
 inputs are engineering blockers, not a request to approve the same scope again.
+
+
+## Fresh device inputs and completed partition candidates
+
+Root ADB in existing Lineage Recovery confirmed SM-P613/gta4xlveu, actual 4096-byte
+blocks, 96 MiB BOOT/RECOVERY and 24 MiB DTBO, and live msm/board IDs 0x1bb/0 and
+0x22/0. `capture-p613-recovery.py` saved device+host+device checksum-verified copies
+of all 70 physical partitions except userdata/super (about 1.83 GiB). Parent disks
+are excluded. Private firmware/calibration/identity data and images remain off Git.
+No tablet partition write or agent-issued reboot occurred during acquisition.
+
+The actual BOOT passes structural inspection and its own AVB SHA256 integrity
+check. BOOT and DTBO use algorithm NONE; the separate top-level vbmeta is signed.
+`finalize-mainline-partitions.py` uses pinned AOSP avbtool/mkdtboimg to rebuild
+metadata for new payloads under **the same existing footer policy**. It refuses a
+signed-partition profile instead of falling back to unsigned, preserves flags and
+rollback fields, generates a new hash descriptor/footer, validates exact partition
+sizes and DTBO entry selection, and verifies both resulting image hashes using
+avbtool. It does not copy old metadata or modify the top-level vbmeta image.
+Old Android overlay bytes/build-fingerprint properties are not reused as though
+this diagnostic were an Android build.
+
+These are integrity/structure checks, not cryptographic authentication. No trusted
+signed-chain proof is claimed. No verification flag, bootloader lock, rollback or
+vbmeta change is performed. A profile requiring a trusted signing key still stops
+without that key; none is fabricated. Normal Samsung tool rejection must not be
+worked around. The candidate report remains hardware_admitted=false and is not an
+installer or generic permission to write another partition/device.
+
+The earlier absolute-address check exposed a wrong assumption: this device's
+nominal header fields (kernel 0x8000, ramdisk 0x1000000) are **not** its observed
+runtime physical addresses. Read-only recovery FDT/iomem data shows relocated
+kernel/initrd placement; the observed initrd length exactly matches the recovery
+header. BOOT/recovery nominal fields agree. A separately hashed, actual-device
+observation is now required for the observed-relocation profile; the packager
+preserves those fields and explicitly leaves candidate physical placement
+unverified. Synthetic plans cannot select this profile. Absolute-address fixtures
+still reject overlaps. No arbitrary replacement RAM address was invented to make
+a checker pass. Actual placement belongs to the attended boot proof.
+
+A new private client/host key pair and known_hosts pin were created on SSD. The
+keyed RAM archive is private. An OpenSSH→Dropbear loopback fixture with strict
+host-key pinning accepts the correct key and rejects a wrong key, with password
+login disabled. This uncovered Dropbear re-exec losing its isolated library path;
+its dedicated ELF interpreter and inherited RPATH were corrected using patchelf.
+Arch systemd's libraries remain separate. Public root v4 and the private keyed
+root supersede the earlier SSH-unqualified archives. Updated VM positive/negative,
+18 payload tests, 8 partition-policy/table tests and 11 original inspector tests
+pass. The source tool image additionally includes an OpenSSH client for the same
+interoperability path used by the Mac.
+
+Current private candidates:
+`/Volumes/OmarchyGate2/private/tablet-current/partition-candidates-v2`.
+Their report/checksums are recorded publicly without binary/key/calibration data.
+The complete desktop root, individual firmware extraction/matching and charging/
+peripheral qualification remain later work. First hardware boot is a bounded,
+headless RAM diagnostic with independent USB access; no userdata wipe is needed.

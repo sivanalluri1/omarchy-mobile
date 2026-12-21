@@ -1,0 +1,19 @@
+{
+  "model": "SM-P613",
+  "device": "gta4xlveu",
+  "bootloader": "P613XXS8CYE1",
+  "readback_partition_count": 70,
+  "readback_bytes": 1964621824,
+  "all_device_host_device_hashes_match": true,
+  "parent_disks_userdata_super_excluded": true,
+  "private_raw_data_in_git": false,
+  "block_bytes": 4096,
+  "boot_bytes": 100663296,
+  "dtbo_bytes": 25165824,
+  "live_board_ids_match_candidate": true,
+  "tablet_storage_writes": false,
+  "reboots_by_agent": false,
+  "boot_footer_integrity_verified": true,
+  "boot_authentication_verified": false,
+  "top_level_vbmeta_unchanged": true
+}

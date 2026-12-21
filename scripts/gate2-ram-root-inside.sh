@@ -1,9 +1,14 @@
 #!/bin/bash
 # Build only from the existing local Arch image and toolchain; no tablet access.
 set -euo pipefail
-root=/work/ram-chain-root
+root=/work/ram-chain-root-v4
+if [ -n "${P613_RECOVERY_KEYS:-}" ]; then
+    [ "$P613_RECOVERY_KEYS" = /keys ]
+    root=/work/ram-chain-root-provisioned-v4
+fi
 out=/export
-[ ! -e "$root" ] && [ ! -e "$out/ram-systemd-diagnostic.cpio.gz" ]
+[ ! -e "$root" ] || { echo 'Refusing existing root stage'; exit 1; }
+[ ! -e "$out/ram-systemd-diagnostic.cpio.gz" ] || { echo 'Refusing existing archive'; exit 1; }
 [ -c /dev/loop-control ] || mknod /dev/loop-control c 10 237
 for n in $(seq 0 63); do [ -b /dev/loop$n ] || mknod /dev/loop$n b 7 "$n"; done
 loop=$(losetup --read-only --find --show /work/diagnostic-root-integrated.ext4)
@@ -39,6 +44,9 @@ cp /usr/sbin/dropbear "$root/usr/bin/dropbear"
 for lib in $(ldd /usr/sbin/dropbear | sed -n 's/.*=> \(\/[^ ]*\).*/\1/p; s@^[[:space:]]*\(/[^ ]*\).*@\1@p'); do
     cp -L "$lib" "$root/lib/p613-dropbear/"
 done
+# Dropbear re-execs itself for child connections; fix its interpreter and RPATH
+# so child processes also use the isolated Debian loader/libraries.
+patchelf --set-interpreter /lib/p613-dropbear/ld-linux-aarch64.so.1 --force-rpath --set-rpath /lib/p613-dropbear "$root/usr/bin/dropbear"
 cp /arch/etc/os-release "$root/etc/os-release"
 cp /project/initramfs/udhcpd.conf "$root/etc/udhcpd.conf"
 cp /project/native/mainline/ram-root/units/* "$root/etc/systemd/system/"
@@ -60,10 +68,19 @@ ln -s /dev/null "$root/etc/systemd/system/systemd-modules-load.service"
 ln -s /dev/null "$root/etc/systemd/system/systemd-remount-fs.service"
 ln -s p613-diagnostic.target "$root/etc/systemd/system/default.target"
 chroot "$root" /usr/lib/systemd/systemd --version >"$out/ram-systemd-version.txt"
-chroot "$root" /lib/p613-dropbear/ld-linux-aarch64.so.1 --library-path /lib/p613-dropbear /usr/sbin/dropbear -V 2>"$out/ram-dropbear-version.txt"
+chroot "$root" /usr/sbin/dropbear -V 2>"$out/ram-dropbear-version.txt"
 chroot "$root" /usr/bin/env SYSTEMD_OFFLINE=1 /usr/bin/systemd-analyze --man=no verify p613-diagnostic.target p613-vm-selftest.service >"$out/unit-verification.txt" 2>&1
 archive() { (cd "$root" && find . -print0 | LC_ALL=C sort -z | cpio --null -o --format=newc --owner=0:0 | gzip -n -9) >"$out/$1"; }
+if [ -n "${P613_RECOVERY_KEYS:-}" ]; then
+    [ -s /keys/authorized_keys ] && [ -s /keys/dropbear_ed25519_host_key ]
+    grep -q '^ssh-ed25519 ' /keys/authorized_keys
+    dropbearkey -y -f /keys/dropbear_ed25519_host_key >/dev/null
+    install -m600 /keys/authorized_keys "$root/root/.ssh/authorized_keys"
+    install -m600 /keys/dropbear_ed25519_host_key "$root/etc/dropbear/dropbear_ed25519_host_key"
+    chmod 700 "$root/root/.ssh"
+fi
 archive ram-systemd-diagnostic.cpio.gz
+if [ -z "${P613_RECOVERY_KEYS:-}" ]; then
 # A separate fixture adds automatic assertions/poweroff; never package it for tablet.
 touch "$root/etc/p613-mainline/VM_SELFTEST_ONLY"
 mkdir "$root/etc/systemd/system/p613-diagnostic.target.wants"
@@ -71,6 +88,7 @@ ln -s ../p613-vm-selftest.service "$root/etc/systemd/system/p613-diagnostic.targ
 archive ram-systemd-vm-fixture.cpio.gz
 rm "$root/etc/p613-mainline/VM_SELFTEST_ONLY" "$root/etc/systemd/system/p613-diagnostic.target.wants/p613-vm-selftest.service"
 rmdir "$root/etc/systemd/system/p613-diagnostic.target.wants"
+fi
 sha256sum "$out"/*.cpio.gz >"$out/SHA256SUMS"
 du -sb "$root" >"$out/ram-root-expanded-size.txt"
 umount /arch

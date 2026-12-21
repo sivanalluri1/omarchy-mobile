@@ -1,0 +1,12 @@
+{
+  "avb": {
+    "commit": "0008bdd99e5fb385dfdc1d94c84e065eed271fc9",
+    "relative_path": "avbtool.py",
+    "sha256": "de48b076dd000a8d43df80808be4ac454fdddf186248e6dd85a6dc25e74b8fb4"
+  },
+  "libufdt": {
+    "commit": "9b70f594cf149c7c73989c78f03d210f8aa1c1f6",
+    "relative_path": "utils/src/mkdtboimg.py",
+    "sha256": "04011264802cc566cb994b71344fd20e6f58363293e4ce80757b8176a165d7be"
+  }
+}

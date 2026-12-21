@@ -1,6 +1,1 @@
-{
-  "positive_chain_passed": true,
-  "forbidden_disk_root_rejected": true,
-  "hardware_admitted": false,
-  "scope": "ARM64 virt fixture; no Samsung peripheral or authentication proof"
-}
+{"positive_chain_passed":true,"forbidden_disk_root_rejected":true,"hardware_admitted":false,"scope":"ARM64 virt fixture; no Samsung peripheral or authentication proof"}

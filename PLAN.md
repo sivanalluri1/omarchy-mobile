@@ -28,7 +28,7 @@ Result: promising modern-kernel candidate, **not build/flash-ready**. Applicabil
 
 The permitted bounded-diagnostic alternative is selected. **Managed charging, private firmware provisioning and amplifier recovery remain unresolved runtime requirements**, explicitly excluded from the first diagnostic service set. Read [the charging/service limits](docs/mainline-firmware-services.md) before interpreting this as readiness for hardware. The Gate 1 source changes have now compiled in Gate 2; the future generator remains specified, not implemented. Gate 2 offline work is authorized. Nothing in this checklist is a new hardware pass.
 
-## Gate 2 — offline build and image validation (offline milestones complete; exit blocked)
+## Gate 2 — diagnostic software/package checks passed; hardware admission pending
 
 - [x] Establish new isolated case-sensitive SSD build storage and disposable ARM64 toolchain. Old deleted private data has not been recovered.
 - [x] Reproduce the maintainer-reported 7.3.3 source baseline first, subject to current-version/support review. Keep the 6.18.62 series separate and explicitly untested on hardware; do not silently combine series or choose LTS solely because its patches apply.
@@ -37,19 +37,20 @@ The permitted bounded-diagnostic alternative is selected. **Managed charging, pr
 - [ ] Qualify runtime firmware dependencies; private firmware is still absent.
 - [x] Build RAM diagnostic initramfs and separate Arch/systemd/udev ext4 root with matching modules; pass offline filesystem/package/service checks.
 - [x] Connect a compact RAM-only root to systemd PID1; pass ARM64 VM boot, udev, read-only storage, shutdown and forbidden-disk-root checks. This is not a Samsung hardware pass or the full desktop.
-- [ ] Provision private recovery keys/firmware and qualify the boot chain on Samsung hardware.
-- [ ] Validate generated BOOT/DTBO structurally and against the exact complete memory map, header/AVB contract, root-selection and rollback design. No real partition writes in this gate.
+- [x] Provision private recovery keys and prove pinned OpenSSH/Dropbear authentication and wrong-key rejection in an isolated fixture.
+- [ ] Qualify the boot chain on Samsung hardware; private firmware is backed up but component provisioning/services remain later work.
+- [x] Build exact-size real-template BOOT/DTBO candidates, verify structure/roundtrip/overlay map/footer integrity and preserve actual NONE footer policy/rollback fields. Leave separately signed top-level vbmeta untouched; no cryptographic-authentication claim. Observed relocated nominal addresses are preserved; actual candidate physical placement remains a hardware check.
 - [x] Implement AOSP-based unsigned intermediate assembly with exact hash/header/root/DT checks and independent unpack roundtrip; pass 16 fixture tests. Final AVB/partition packaging remains pending real template/policy inputs.
-- [ ] Complete final authenticated packaging and its device-policy/signature checks using trusted real inputs.
+- [x] Implement policy-matched local partition finalization with pinned AOSP tools and real readback provenance; pass 8 policy/table tests. Reject signing-required profiles without their trusted key, rather than downgrading. Current development partition footers are NONE, so checks establish integrity, not authentication.
 
-Current disposition: **NOT_FOR_FLASHING**. Missing fresh trusted boot inputs, unfinished authenticated finalization/hardware qualification and private firmware/service prerequisites block exit. DT-schema validation now passes. See [the offline build record](docs/gate2-offline-build.md).
+Current disposition: offline diagnostic build/packaging checks pass. Private candidates stay **NOT_HARDWARE_ADMITTED** pending the attended Samsung test/restore plan. No tablet storage write has occurred. Actual readbacks, private keys and a complete nondata restoration set are now present. See [the boot-chain record](docs/gate2-boot-chain.md) and [the first diagnostic plan](docs/gate3-first-diagnostic.md).
 
 Exit criterion: reviewed artifacts, complete manifests, reproducible build results and a separate attended hardware plan. A successful build is not permission to flash.
 
 ## Gate 3 — attended minimal hardware proof (owner authorized; recovery inputs pending)
 
 - [x] Detect actual Download Mode and obtain a fresh PIT without reboot or flash.
-- [ ] Inspect running/recovery state read-only; the old native BOOT may still be installed. Obtain fresh verified private recovery/identity/calibration backups and matching restoration files; old private copies/keys were deleted during shelving.
+- [x] Inspect root Lineage Recovery; acquire fresh device/host/device-verified readbacks of all 70 physical non-userdata/non-super partitions, including BOOT/DTBO/RECOVERY/vbmeta, firmware and identity/calibration. Old private copies were not recovered; these are new captures.
 - [ ] Validate physical recovery and allowed-write plan before touching BOOT/DTBO. Do not relock or change bootloader, partition table, vbmeta, calibration or modem partitions.
 - [ ] Boot the reviewed minimal candidate; prove recovery access independently of Hyprland/Foot. Capture early logs before escalating to the desktop.
 - [ ] Prove root/service-manager startup, module/firmware loading, display and input enumeration. Verify the partition guard and no unintended internal filesystem mounting.

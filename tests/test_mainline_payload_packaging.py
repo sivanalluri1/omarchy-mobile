@@ -27,7 +27,7 @@ class Packaging(unittest.TestCase):
                     'template_provenance':{'kind':'synthetic-test-fixture'},
                     'cmdline':['console=ttyAMA0','p613.mode=diagnostic','panic=-1']}
         for name, relative in [('kernel','kernel-export/Image.gz'),
-                               ('ramdisk','ram-root-v3/ram-systemd-diagnostic.cpio.gz'),
+                               ('ramdisk',os.environ.get('P613_RAM_ROOT_SUBDIR','ram-root-v3')+'/ram-systemd-diagnostic.cpio.gz'),
                                ('dtb','device-tree-schema-review/board.dtb'),
                                ('dt_validation','device-tree-schema-review/validation.json')]:
             data=(inputs/relative).read_bytes(); p=cls.root/name;p.write_bytes(data)
@@ -109,7 +109,7 @@ class Packaging(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'DT validation is stale'):self.run_build()
 
     def test_vm_archive_rejected(self):
-        p=Path(os.environ['P613_PACKAGING_INPUTS'])/'ram-root-v3/ram-systemd-vm-fixture.cpio.gz'
+        p=Path(os.environ['P613_PACKAGING_INPUTS'])/(os.environ.get('P613_RAM_ROOT_SUBDIR','ram-root-v3')+'/ram-systemd-vm-fixture.cpio.gz')
         self.plan['ramdisk']={'path':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
         with self.assertRaisesRegex(ValueError,'VM fixture'):self.run_build()
 
@@ -125,6 +125,14 @@ class Packaging(unittest.TestCase):
     def test_nonregular_input_refused(self):
         self.plan['kernel']['path']='/dev/null'
         with self.assertRaisesRegex(ValueError,'regular file'):self.run_build()
+
+    def test_unknown_load_semantics_refused(self):
+        self.plan['load_address_mode']='ignore-overlaps'
+        with self.assertRaisesRegex(ValueError,'Unreviewed load-address'):self.run_build()
+
+    def test_synthetic_relocation_evidence_refused(self):
+        self.plan['load_address_mode']='observed-relocated-header-fields'
+        with self.assertRaisesRegex(ValueError,'real readback'):self.run_build()
 
     def test_load_range_overlap(self):
         data=bytearray(self.template)

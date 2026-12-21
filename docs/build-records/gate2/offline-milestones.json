@@ -1,5 +1,5 @@
 {
-  "state": "offline component build/check milestones complete; Gate 2 exit blocked",
+  "state": "Offline diagnostic packaging/root checks passed; first attended Samsung diagnostic pending",
   "tablet_access": true,
   "flash_ready": false,
   "sources": {
@@ -11,7 +11,9 @@
   "toolchain_images": {
     "omarchy-p613-mainline:gate2": "sha256:df9702b792a9c85490d47e1bc196c77946f58e4e8b50379840487f1ccee9edbb",
     "omarchy-p613-mainline-init:gate2": "sha256:fcec702ba477e7ad97f562a462fc06313407777ca0c9423267aa310ec79905e1",
-    "omarchy-p613-mainline-bootchain:gate2": "sha256:48a91d6868345491ce275c72659ab27c07b3f814f052e1633832f62a9c0cf9f2"
+    "omarchy-p613-mainline-bootchain:gate2": "sha256:48a91d6868345491ce275c72659ab27c07b3f814f052e1633832f62a9c0cf9f2",
+    "omarchy-p613-mainline-bootchain:gate2-r2": "sha256:3c02d5ac9825abaa4a706fe43dc76e377f6cb0417ac27006478b42437fdebbcb",
+    "omarchy-p613-mainline-bootchain:gate2-r3": "sha256:4205133bd78ae396b0f09d9693b9ec5b445013a1317d673fd9a218c756315d27"
   },
   "artifacts": [
     {
@@ -78,6 +80,16 @@
       "path": "build/ram-root-v3/ram-systemd-vm-fixture.cpio.gz",
       "bytes": 14639215,
       "sha256": "6408c1244d35d1ce6b20ac7fde419ead78415d80f3d746931a9ba8eddbbc4ae2"
+    },
+    {
+      "path": "build/ram-root-v4/ram-systemd-diagnostic.cpio.gz",
+      "bytes": 14641853,
+      "sha256": "afec5654192e227b6b832caad6103fb757a98f3a74a74a40fc4dc7920ca2ee2f"
+    },
+    {
+      "path": "build/ram-root-v4/ram-systemd-vm-fixture.cpio.gz",
+      "bytes": 14641929,
+      "sha256": "7265aac5539fb1b42416b2b28b00d24d0df67e686e8dd7ea69f783fff0a39551"
     }
   ],
   "initramfs": {
@@ -271,9 +283,9 @@
     "actual_pid1_boot_tested": false
   },
   "blockers": [
-    "Fresh trusted BOOT/DTBO/RECOVERY readbacks and actual authentication/rollback policy still missing; unsigned intermediate is not a final image",
-    "Private firmware, calibration/identity, recovery keys and charging/service admission remain pending",
-    "RAM/systemd root handoff passes ARM64 VM checks; Samsung USB/recovery/hardware behavior and actual load ownership untested"
+    "Actual Samsung diagnostic boot/USB/storage/power qualification pending; physical load placement is runtime-unverified",
+    "Private firmware backups are present but per-component extraction/matching and managed charging/services remain unqualified",
+    "The full Arch/Omamobile desktop remains separate; no daily-use or peripheral claims"
   ],
   "dtb_before_schema_followup": {
     "hardware_admitted": false,
@@ -425,18 +437,77 @@
     "forbidden_disk_root_rejected": true,
     "hardware_admitted": false,
     "scope": "ARM64 virt fixture; no Samsung peripheral or authentication proof",
+    "expanded_bytes": 36613020,
+    "actual_tablet_boot_tested": false,
+    "private_recovery_keys_provisioned": true,
+    "pinned_openssh_dropbear_auth_fixture_passed": true,
+    "unit_verification_diagnostics": ""
+  },
+  "boot_packaging": {
+    "unsigned_aosp_stage_implemented": true,
+    "final_authenticated_packaging_implemented": false,
+    "real_template_validated": true,
+    "synthetic_template_real_component_tests_passed": 18,
+    "legacy_preflight_tests_passed": 11,
+    "template_authentication_metadata_copied": false,
+    "final_existing_policy_partition_packaging_implemented": true,
+    "partition_policy_tests_passed": 8,
+    "existing_footer_policy_preserved": true,
+    "top_level_vbmeta_changed": false,
+    "signed_chain_trust_established": false
+  },
+  "fresh_recovery_preparation": {
+    "model": "SM-P613",
+    "device": "gta4xlveu",
+    "bootloader": "P613XXS8CYE1",
+    "readback_partition_count": 70,
+    "readback_bytes": 1964621824,
+    "all_device_host_device_hashes_match": true,
+    "parent_disks_userdata_super_excluded": true,
+    "private_raw_data_in_git": false,
+    "block_bytes": 4096,
+    "boot_bytes": 100663296,
+    "dtbo_bytes": 25165824,
+    "live_board_ids_match_candidate": true,
+    "tablet_storage_writes": false,
+    "reboots_by_agent": false,
+    "boot_footer_integrity_verified": true,
+    "boot_authentication_verified": false,
+    "top_level_vbmeta_unchanged": true
+  },
+  "ram_root_before_ssh_child_fix": {
+    "positive_chain_passed": true,
+    "forbidden_disk_root_rejected": true,
+    "hardware_admitted": false,
+    "scope": "ARM64 virt fixture; no Samsung peripheral or authentication proof",
     "expanded_bytes": 36483043,
     "recovery_keys_provisioned": false,
     "actual_tablet_boot_tested": false,
     "unit_verification_diagnostics": "",
     "full_arch_desktop_root": false
   },
-  "boot_packaging": {
-    "unsigned_aosp_stage_implemented": true,
-    "final_authenticated_packaging_implemented": false,
-    "real_template_validated": false,
-    "synthetic_template_real_component_tests_passed": 16,
-    "legacy_preflight_tests_passed": 11,
-    "template_authentication_metadata_copied": false
+  "private_candidate_artifacts": {
+    "boot": {
+      "bytes": 100663296,
+      "sha256": "7cb368b2267802bd64923c1526e8b735404028c4b380e1bbd99b8a8fd07e939f",
+      "footer_policy": {
+        "algorithm": "NONE",
+        "rollback_index": 0,
+        "rollback_index_location": 0,
+        "flags": 3
+      },
+      "hash_integrity_verified": true
+    },
+    "dtbo": {
+      "bytes": 25165824,
+      "sha256": "12146918e6a365868fcf362a0989d6d430a64a52c330f21f24894caf815565e3",
+      "footer_policy": {
+        "algorithm": "NONE",
+        "rollback_index": 0,
+        "rollback_index_location": 0,
+        "flags": 0
+      },
+      "hash_integrity_verified": true
+    }
   }
 }

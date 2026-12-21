@@ -136,12 +136,36 @@ def build(plan_path, tools, output):
     require(digest(inputs['dtb']) in validation['artifact_sha256'].values(), 'DT validation is stale')
     require(inputs['dtb'][:4] == b'\xd0\x0d\xfe\xed' and
             struct.unpack_from('>I', inputs['dtb'], 4)[0] == len(inputs['dtb']), 'Invalid/trailing DTB')
-    ranges = [(fields['kernel_addr'], image_bytes), (fields['ramdisk_addr'], len(inputs['ramdisk'])),
-              (fields['dtb_addr'], len(inputs['dtb']))]
-    for i, (start, size) in enumerate(ranges):
-        require(start > 0, 'Unreviewed zero load address')
-        for other, length in ranges[i+1:]:
-            require(start + size <= other or other + length <= start, 'Overlapping component load ranges')
+    load_mode = plan.get('load_address_mode', 'absolute-load-addresses')
+    if load_mode == 'absolute-load-addresses':
+        ranges = [(fields['kernel_addr'], image_bytes), (fields['ramdisk_addr'], len(inputs['ramdisk'])),
+                  (fields['dtb_addr'], len(inputs['dtb']))]
+        for i, (start, size) in enumerate(ranges):
+            require(start > 0, 'Unreviewed zero load address')
+            for other, length in ranges[i+1:]:
+                require(start + size <= other or other + length <= start, 'Overlapping component load ranges')
+        load_checks = 'pairwise absolute ranges only; actual firmware/RAM ownership unverified'
+    elif load_mode == 'observed-relocated-header-fields':
+        require(plan['template_provenance']['kind'] == 'fresh-private-readback', 'Relocation needs a real readback')
+        item = plan['relocation_evidence']
+        evidence_path = Path(item['path'])
+        evidence_path = evidence_path if evidence_path.is_absolute() else plan_path.parent/evidence_path
+        evidence_data = regular(evidence_path, 1024*1024)
+        require(digest(evidence_data) == item['sha256'], 'Relocation evidence SHA256 mismatch')
+        evidence = json.loads(evidence_data)
+        require(evidence['kind'] == 'fresh-recovery-observation' and
+                evidence['boot_template_sha256'] == plan['template']['sha256'], 'Wrong relocation provenance')
+        require(evidence['model'] == 'SM-P613' and evidence['three_way_readback_hashes_verified'], 'Unverified observation')
+        for name in ['kernel_addr', 'ramdisk_addr', 'tags_addr', 'dtb_addr']:
+            require(fields[name] == evidence['recovery_header_fields'][name], 'Boot/recovery nominal fields differ')
+        require(evidence['observed_initrd_end'] - evidence['observed_initrd_start'] ==
+                evidence['recovery_ramdisk_bytes'] > 0, 'Recovery initrd size does not match header')
+        require(evidence['observed_initrd_start'] != fields['ramdisk_addr'] and
+                evidence['observed_kernel_code_start'] != fields['kernel_addr'], 'No relocated placement observed')
+        inputs['relocation_evidence'] = evidence_data
+        load_checks = 'nominal fields preserved; recovery proves relocation; candidate physical placement unverified'
+    else:
+        raise ValueError('Unreviewed load-address semantics')
     output = Path(output).absolute()
     require(not any(p.is_symlink() for p in [output, *output.parents]), 'Symlink output refused')
     require(not output.exists() and output.parent.is_dir(), 'Output must be a new local directory')
@@ -181,7 +205,8 @@ def build(plan_path, tools, output):
                   'payload_bytes': len(assembled), 'payload_budget_bytes': MAX_PAYLOAD,
                   'root_archive_entries': len(archive), 'root': 'ram-only-systemd', 'cmdline': command,
                   'template_structure': structure, 'reviewed_header': fields,
-                  'load_range_checks': 'pairwise only; actual RAM/firmware ownership remains unverified'}
+                  'load_address_mode': load_mode, 'load_range_checks': load_checks,
+                  'candidate_physical_placement_verified': False}
         (output/'report.json').write_text(json.dumps(report, indent=2)+'\n')
         (output/'NOT_FOR_FLASHING.txt').write_text('Unsigned intermediate only. No AVB footer or partition padding.\n')
         return report
