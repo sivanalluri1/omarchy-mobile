@@ -7,6 +7,20 @@ flash and complete the thermistor hardware test before desktop integration.
 Use the local model only for bounded reviewed analysis; actual-device evidence
 and supervising checks decide admission. The prior pause notes below are history.
 
+## Latest verified hardware state
+
+Recovery root ADB worked after tablet cable reconnect. Current BOOT SHA256 matches
+pre-fix baseline7cb368b2…, not the thermistor candidate8024cf44…. DTBO, recovery,
+vbmeta and vbmeta_system also match the original preflight inventory. Thus BOOT
+completeness is now verified for the old image; the corrected kernel is not yet
+installed. Five fresh recovery samples: battery299deciC, ADC12837, gauge430deciC.
+`adb reboot bootloader` selected a different USB bootloader mode (18d1:d00d), not
+Samsung Download Mode. Await owner entering Download Mode manually for the
+reviewed BOOT-only update. No tablet partition was written during this preflight.
+See docs/build-records/temperature/resume-recovery-verification.json.
+
+The older unknown/failed-flash notes below describe the state before this check.
+
 ## Important tablet state to repair on resume
 
 The temperature fix is compiled, unit/schema checked, committed and pushed.

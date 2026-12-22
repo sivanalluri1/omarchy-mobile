@@ -1,0 +1,41 @@
+{
+  "mode": "Lineage Recovery",
+  "current_boot_matches_pre_fix_baseline": true,
+  "current_boot_is_fixed_candidate": false,
+  "critical_hashes_match_baseline": {
+    "boot": true,
+    "dtbo": true,
+    "recovery": true,
+    "vbmeta": true,
+    "vbmeta_system": true
+  },
+  "recovery_samples": [
+    {
+      "battery_deci_c": 299,
+      "adc_raw": 12837,
+      "gauge_deci_c": 430
+    },
+    {
+      "battery_deci_c": 299,
+      "adc_raw": 12837,
+      "gauge_deci_c": 430
+    },
+    {
+      "battery_deci_c": 299,
+      "adc_raw": 12837,
+      "gauge_deci_c": 430
+    },
+    {
+      "battery_deci_c": 299,
+      "adc_raw": 12837,
+      "gauge_deci_c": 430
+    },
+    {
+      "battery_deci_c": 299,
+      "adc_raw": 12837,
+      "gauge_deci_c": 430
+    }
+  ],
+  "flash_required_for_temperature_fix": true,
+  "tablet_partitions_written_this_preflight": false
+}

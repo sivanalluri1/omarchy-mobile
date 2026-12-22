@@ -765,9 +765,14 @@ smoke check, not an OCR/complex-screen accuracy benchmark. See
 - [x] Detect Samsung Download Mode through normal Heimdall detection; no write.
 - [x] Complete bounded local-model collector review, independently assess its
   suggestions and unload/stop local service afterward.
-- [ ] Read current BOOT and untouched critical partitions in Lineage Recovery.
+- [x] Read current BOOT and untouched critical partitions in Lineage Recovery: all five match pre-fix baseline; corrected candidate not yet installed.
 - [ ] Repair BOOT if needed, verify actual readback, finish ambient thermistor
   hardware comparison and return to recovery before desktop integration.
 
 Awaiting attended recovery entry/ADB. See
 `docs/build-records/temperature/resume-preflight.md`.
+
+Recovery verification milestone: all five critical partition digests match the
+saved pre-fix inventory; fresh paired battery/ADC/gauge samples captured. The
+corrected BOOT still needs installation. Software bootloader reboot selected a
+different USB mode; awaiting manual Samsung Download Mode. No write occurred.
