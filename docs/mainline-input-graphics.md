@@ -38,3 +38,21 @@ release20260221, pinned commit599764611a8ac213c6aa6dad17c941c2f46b53cb.
 The actual a630_gmu.bin is provided; vendor a618_gmu.bin is not substituted.
 Payloads remain private on SSD. This is an offline preparation pass, not a GPU
 runtime pass. Manifest: docs/build-records/input-graphics/gpu-firmware-preparation.json.
+
+## First actual corrected-frame trial failed
+
+The candidate flashed normally and booted with its board-specific80-byte profile,
+all five expected hashes,82 RO nodes and RAM-only mounts. However no valid idle
+input frames appeared;64 invalid80-byte reports were rejected. No finger trial,
+GPU firmware load or desktop followed. See touch-first-hardware-trial.json.
+The report-size mismatch is a confirmed source issue, but correcting it alone
+has not fixed the actual controller state.
+
+The old0x33a0 sum equals56*0xec. Samsung's driver treats all0xEC reports as an ESD
+state; this is a hypothesis pending raw capture, not a reason to accept the data.
+A second offline-built diagnostic uses separately allocated RX scratch (vendor
+SPI does this; the port used buffer+3), plus at most three invalid-packet dumps.
+Integrity/zero-frame rejection remains intact. The diagnostic image is not yet
+packaged/flashed; recovery ADB enable/reconnect is required first. GPIO read-only
+line-ownership inspection will help diagnose the deferred panel; no GPIO direction
+or value changes are added. Source/tests and DT/ABI evidence remain explicit.

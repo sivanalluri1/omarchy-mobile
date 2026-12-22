@@ -881,3 +881,17 @@ Keep touch and desktop unchecked. Next diagnostic must capture bounded raw frame
 contents and compare the actual SPI transport with the pinned vendor driver;
 do not suppress rejection or accept a guessed format as a pass. See
 `docs/build-records/input-graphics/touch-first-hardware-trial.json`.
+
+### Further touch diagnostic build milestone (not a hardware fix)
+
+- [x] Compare actual vendor SPI buffer organization; add separate aligned RX
+  buffer and at most three bounded invalid-stack dumps without accepting bad data.
+- [x] Incremental GCC/W=1 build passes; config/Module.symvers unchanged; six
+  production integrity tests still pass. DTB unchanged from full validation.
+- [x] Build read-only static GPIO line-ownership query helper for panel diagnosis.
+- [ ] Verify post-return recovery hashes, package/flashing diagnostic and inspect
+  actual raw packets. Await recovery ADB enable/reconnect; desktop remains paused.
+
+Source clue0x33a0=56*0xEC suggests the vendor's ESD notification pattern; raw data
+must confirm it before controller/panel recovery changes. Offline build record:
+`docs/build-records/input-graphics/touch-diagnostic-offline.json`.

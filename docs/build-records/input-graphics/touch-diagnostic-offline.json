@@ -1,0 +1,19 @@
+{
+  "kernel_build_passed": true,
+  "kernel_config_unchanged": true,
+  "module_symvers_unchanged": true,
+  "dtb_unchanged_from_schema_validated_first_candidate": true,
+  "touch_integrity_tests_passed": 6,
+  "changes": [
+    "Separate aligned RX scratch allocation, matching vendor SPI buffer organization",
+    "At most three raw rejected128-byte stack dumps; no invalid report is accepted"
+  ],
+  "kernel_image": {
+    "bytes": 16556220,
+    "sha256": "8191b4c5a5c8aaac6b1ea79c7322316b0930118811be6db51cb4ac451f42c343"
+  },
+  "hypothesis": "Old0x33a0 is exactly56*0xec, consistent with a vendor ESD notification rather than ordinary coordinate data; needs raw capture",
+  "gpio_tool": "Read-only GPIO_GET_LINEINFO metadata query, never requests/changes line state",
+  "hardware_tested": false,
+  "packaged_for_flash": false
+}

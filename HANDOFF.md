@@ -1,5 +1,30 @@
 # Current handoff
 
+## Newest offline diagnostic prepared (not packaged/flashed)
+
+Input patch0002 adds separate aligned SPI RX allocation and at most three rejected
+raw128-byte stack dumps; no integrity check is disabled. Applied after0001 in the
+Docker source; GCC/W=1 Image.gz build succeeded incrementally, config/Module.symvers
+unchanged, six integrity tests pass. Export /Volumes/OmarchyGate2/build/input-diagnostic,
+source snapshot build/input-diagnostic-source (0001 stage kept unchanged).
+Log /Volumes/OmarchyGate2/logs/input-diagnostic-build.log. DTB is unchanged from
+fully schema-validated0001. Record touch-diagnostic-offline.json holds Image hash.
+Read-only static GPIO metadata helper built under build/input-probes-mainline,
+SHA25609a8cd25e302a637c443710517e80ddc51bd059b3cf057a41016f344ebed128e.
+No live GPIO request/value/direction API is used by it.
+
+New source clue:0x33a0 ==56*0xEC. Vendor driver recognizes all0xEC ESD events.
+Actual raw capture is needed; do not mark this hypothesis proven or treat0xEC as
+a valid touch. Native panel GPIO8 is both inherited reset-gpios (active low) and
+board enable-gpios (active high); actual GPIO ownership still needs inspection.
+Only these two node properties refer to tlmm8 in the captured runtime FDT.
+
+Owner has a pending request to enable recovery ADB and reconnect after the bounded
+failed first trial. ADB currently unauthorized. Once ready, verify post-return
+critical hashes against bc5523b6… BOOT/current baseline, capture fresh current
+readbacks/relocation, package diagnostic0002 BOOT-only, commit/push, then attended
+Download Mode. No diagnostic0002 flash has started. All builds/model service idle.
+
 ## Latest actual hardware result — touch still FAILS
 
 The candidate bc5523b647096bc12d35f131b23acfe20e1fa25271d98d26b7012e24e92ec010

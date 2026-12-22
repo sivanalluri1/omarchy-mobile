@@ -1,0 +1,63 @@
+--- a/drivers/input/touchscreen/himax_hx83112b.c
++++ b/drivers/input/touchscreen/himax_hx83112b.c
+@@ -113,6 +113,7 @@
+ 	int irq;
+ 	struct regmap *regmap;
+ 	struct touchscreen_properties props;
++	unsigned int report_debug_count;
+ };
+ 
+ static const struct regmap_config himax_regmap_config = {
+@@ -332,6 +333,13 @@
+ 	}
+ 
+ 	if (!himax_event_valid(data, report_size)) {
++		/* Bounded bring-up evidence; never accept a rejected report. */
++		if (report_size == 80 && read_size == HIMAX_EVENT_STACK_SIZE &&
++		    ts->report_debug_count < 3) {
++			ts->report_debug_count++;
++			dev_info(ts->dev, "HIMAX_DIAG128 %64phN%64phN\n",
++				 data, data + 64);
++		}
+ 		dev_err_ratelimited(ts->dev, "Invalid touch report (%zu bytes)\n",
+ 				   report_size);
+ 		return 0;
+@@ -510,6 +518,7 @@
+ struct himax_spi_ctx {
+ 	struct spi_device *spi;
+ 	u8 *buf;
++	u8 *rx_buf;
+ };
+ 
+ static int himax_spi_read(void *context, const void *reg_buf, size_t reg_size,
+@@ -529,14 +538,14 @@
+ 
+ 	xfers[0].tx_buf = ctx->buf;
+ 	xfers[0].len = HIMAX_SPI_READ_HEADER_LEN;
+-	xfers[1].rx_buf = ctx->buf + HIMAX_SPI_READ_HEADER_LEN;
++	xfers[1].rx_buf = ctx->rx_buf;
+ 	xfers[1].len = val_size;
+ 
+ 	error = spi_sync_transfer(ctx->spi, xfers, ARRAY_SIZE(xfers));
+ 	if (error)
+ 		return error;
+ 
+-	memcpy(val_buf, ctx->buf + HIMAX_SPI_READ_HEADER_LEN, val_size);
++	memcpy(val_buf, ctx->rx_buf, val_size);
+ 	return 0;
+ }
+ 
+@@ -578,6 +587,13 @@
+ 
+ 	ctx->buf = devm_kzalloc(dev, HIMAX_SPI_BUF_SIZE, GFP_KERNEL);
+ 	if (!ctx->buf)
++		return -ENOMEM;
++
++	/* Separate DMA-safe allocations, matching the downstream SPI transport.
++	 * Do not offset an RX DMA address by the three-byte command header.
++	 */
++	ctx->rx_buf = devm_kzalloc(dev, HIMAX_EVENT_STACK_SIZE, GFP_KERNEL);
++	if (!ctx->rx_buf)
+ 		return -ENOMEM;
+ 
+ 	ctx->spi = spi;
