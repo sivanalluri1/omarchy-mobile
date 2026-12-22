@@ -44,6 +44,16 @@ No GPU runtime admission yet. Earlier native log has panel enable-GPIO deferred
 probe and GMU dependency pending: collect actual devices_deferred/DRM/GPIO state
 in next bounded native test instead of assuming firmware alone fixes graphics.
 
+Candidate SHA256 bc5523b647096bc12d35f131b23acfe20e1fa25271d98d26b7012e24e92ec010.
+Latest read-only PIT attempt timed out waiting for a matching device: Mac still
+reports old Lineage USB18d1:d001 although owner sees "Downloading". No session or
+flash began. Owner asked to unplug tablet at Mac end10seconds/reconnect, keeping
+Download screen/SSD. Await "reconnected" then inspect actual USB before query.
+A static detached180-second RAM-only recovery deadline helper is built at
+build/input-probes-mainline/mainline-recovery-deadline (SHA25679acb2d8a9d075e1655fbd3061cbb874cd89284491bdef96d3da3a7277e37ed9).
+Root/invalid argument checks were exercised without arming a timer. It has NOT
+been deployed/tested on tablet. Detailed trial plan docs/mainline-input-test-plan.md.
+
 Next: attended Download Mode for reviewed BOOT-only touch candidate; offline
 build/config/ABI/schema/packaging milestones are completed and pushed.
 Then attended normal Download Mode flash, actual idle/tap/drag/release checks
