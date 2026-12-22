@@ -1,0 +1,50 @@
+# Current handoff
+
+## Owner's current request
+
+Tablet work is explicitly PAUSED. Owner disconnected the tablet and wants a local
+model/Codex setup to continue coding when cloud usage is limited. Do not access,
+flash, restart or otherwise change the tablet until the owner resumes that task.
+
+## Important tablet state to repair on resume
+
+The temperature fix is compiled, unit/schema checked, committed and pushed.
+Recovery proved that battery28.9 C and gauge43.4–43.5 C are different sensor
+readings. Ten raw-ADC samples match the actual board's thermistor table exactly.
+The patch routes TBAT through PM6150 ADC5 channel0x4f and labels the gauge reading
+separately via hwmon; it does not change charging control. Desktop remains paused.
+
+**The new BOOT transfer failed at 54% with USB pipe-stall errors.** The device
+stayed in Download Mode and the owner reported no red security/error text. After
+cable reconnect, a retry was started, but its final outcome is NOT verified: both
+external SSD/APFS workspace and tablet were subsequently disconnected. Never
+assume BOOT is complete or advise a normal boot before repair/verification.
+No DTBO/recovery/vbmeta/userdata/super write was requested in this temperature test.
+
+On owner-requested hardware resume: reconnect SSD and tablet; inspect the stored
+retry log and actual device state; use the verified restoration/candidate files
+and normal supported recovery tools to complete/repair BOOT. Do not weaken boot
+verification, change vbmeta/rollback/locks or work around a security-policy refusal.
+Fresh backups exist on the SSD, including all 70 physical nondata partitions.
+
+SSD workspace: `/Volumes/Siva/Development/OmarchyGate2/OmarchyGate2.sparsebundle`
+mounted as `/Volumes/OmarchyGate2` when available. It is currently unmounted.
+Private temperature outputs/logs: `/Volumes/OmarchyGate2/private/temperature-audit`.
+Candidate: `partition-candidates/boot.img`; restoration: `pre-fix-readbacks/boot.img`.
+Inspect `flash.log`, `flash-exit.txt`, `flash-retry.log`, `flash-retry-exit.txt`.
+Client/host keys are private under `/Volumes/OmarchyGate2/private/recovery-keys`.
+Do not put private images, calibration/identity or keys in Git.
+
+Key commits: e81086d diagnosis; c8ffa0b compiled thermistor correction;
+9537e9b BOOT-only candidate validation/preparation. `scripts/collect-p613-temperature-test.sh`
+is prepared but has not completed a successful fixed-kernel hardware validation.
+
+## Local model setup boundary
+
+Mac: Apple M4, 10 CPU cores, 16 GiB unified RAM. Internal free space about19 GiB
+before model downloads. Docker VM maximum was about7.75 GiB; no containers running.
+Ollama0.40.25 and Codex CLI0.154.0 are already installed; Ollama initially had no
+models. Codex supports profile files at `~/.codex/<name>.config.toml`, not legacy
+nested profile tables. Keep cloud defaults/auth intact. Local work should use a
+bounded context, one loaded model and shared Git/docs; no implicit shared chat
+history or automatic cloud quota fallback should be claimed.

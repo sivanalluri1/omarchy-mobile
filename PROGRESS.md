@@ -709,3 +709,15 @@ Source/evidence: docs/temperature-investigation.md. Recovery ADB currently works
 - [x] Pass full DT schema/identity/reserved-memory checks and four invalid-binding fixtures. New missing/bad/out-of-table inputs return errors rather than gauge/cached/clamped substitutes.
 - [x] Capture fresh current BOOT/DTBO/recovery/vbmeta restoration inputs; generate and structurally/hash/policy validate a BOOT-only candidate. Existing validated DTBO overlay remains unchanged.
 - [ ] Short actual-device ambient sensor/ADC/lookup/hwmon comparison and return to recovery. Desktop remains paused and charging control is not modified.
+
+### Temperature hardware test paused; local-model setup requested
+
+The BOOT-only thermistor test upload failed at54% with Mac USB bulk pipe-stall
+errors. Tablet remained Download Mode; owner reported no red error text. A same-
+image normal-tool retry began after cable reconnect, but final write status has
+not been verified because the SSD/workspace and tablet were disconnected.
+**BOOT completeness is unknown and must be repaired/verified before normal boot.**
+No additional partition was targeted. The owner explicitly paused hardware work
+and requested local-model/Codex setup. See HANDOFF.md for exact private logs,
+backups/candidates, source commits and resume steps. Temperature source correction
+is offline-validated, not yet hardware-validated; desktop remains paused.
