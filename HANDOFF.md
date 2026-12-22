@@ -19,6 +19,13 @@ On resume: attachSSD/mount workspace/start Docker as needed; verify tablet state
 and post-return critical hashes first, then package/test diagnostic0002 using
 fresh current readbacks. Do not rerun old candidate as a claimed fixed desktop.
 
+Shutdown completion: owner confirmed tablet powered off. Docker Desktop and ADB
+server stopped; project Ollama service was already off and native Ollama app/server
+were stopped. /Volumes/OmarchyGate2 detached successfully; physical external disk4
+(/Volumes/Siva) ejected successfully. It is safe to unplug the external drive.
+Post-return recovery hashes remain unchecked because ADB was unauthorized before
+manual power off. Do not infer a successful touch fix from shutdown completion.
+
 ## Newest offline diagnostic prepared (not packaged/flashed)
 
 Input patch0002 adds separate aligned SPI RX allocation and at most three rejected

@@ -904,3 +904,8 @@ not packaged/flashed. All source/evidence through0db46a5 is pushed. Recovery ADB
 is unauthorized; manual Power off requested. Host project services are stopped,
 with workspace detach/external-drive ejection being completed. Preserve all
 artifacts and verify actual tablet/mount state on the next owner-requested resume.
+
+Pause cleanup complete: owner confirmed tablet powered off; Docker Desktop, ADB
+and Ollama services stopped. Sparsebundle detached and physical external drive
+ejected successfully. All artifacts preserved; input fix still unvalidated and
+next diagnostic only built. Post-return hashes await next authorized session.
