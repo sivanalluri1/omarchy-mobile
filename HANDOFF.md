@@ -33,7 +33,10 @@ source native/mainline-touch-probe.c, no actual input trial yet.
 Fresh current recovery capture completed under private/input-graphics-audit/
 pre-touch-readbacks (complete=true, all five three-way hashes). Recovery ADB
 subsequently stopped responding; owner asked to reconnect tablet cable and
-re-enable ADB. Final relocation observation/BOOT packaging still pending. GPU stage under
+re-enable ADB. Cable reconnect restored root ADB. Fresh relocation observation and BOOT-only
+packaging now PASSED: private/input-graphics-audit/touch-partition-candidates.
+Current temperature-tested BOOT backup is pre-touch-readbacks/boot.img. Existing
+DTBO payload matches new candidate overlay and remains unchanged. No flash yet. GPU stage under
 private/input-graphics-audit/gpu-firmware-stage contains exact upstream SQE/GMU,
 byte-identical own ZAP MDT under requested.mbn filename and original.bNN segments.
 Manifest records pinned upstream release/commit and ELF/split-loader checks.
@@ -41,8 +44,8 @@ No GPU runtime admission yet. Earlier native log has panel enable-GPIO deferred
 probe and GMU dependency pending: collect actual devices_deferred/DRM/GPIO state
 in next bounded native test instead of assuming firmware alone fixes graphics.
 
-Next: finish build/config/module/schema verification, prepare reviewed BOOT-only
-candidate with fresh backups and retained DTBO; commit/push offline success.
+Next: attended Download Mode for reviewed BOOT-only touch candidate; offline
+build/config/ABI/schema/packaging milestones are completed and pushed.
 Then attended normal Download Mode flash, actual idle/tap/drag/release checks
 with bounded RAM observer, firmware/DRM diagnostics and return to recovery.
 Keep storage guard, thermal monitoring, trusted recovery and private payload rules.

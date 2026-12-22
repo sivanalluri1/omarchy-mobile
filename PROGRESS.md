@@ -854,3 +854,15 @@ This commits tested source, not a hardware pass. Tablet remains in recovery.
 The generic pre-existing W=1 compiler/DTC warnings are recorded separately from
 zero schema diagnostics. No new image flashed yet; ADB recovery reconnect is
 needed for final current observation. See touch-offline-validation.json.
+
+### Touch BOOT-only candidate preparation milestone
+
+- [x] Restore recovery ADB after cable reconnect; capture fresh relocation
+  observation tied to the new current temperature-tested BOOT readback.
+- [x] Package corrected touch kernel/DTB with the unchanged RAM root; preserve
+  observed footer/header/trust fields and top-level vbmeta. No firmware in initramfs.
+- [x] Verify exact BOOT size/hash and prove unchanged retained DTBO overlay payload.
+- [ ] Attended normal BOOT-only flash and actual event/graphics checks.
+
+Candidate and rollback images remain private on SSD. Public evidence:
+`docs/build-records/input-graphics/touch-candidate-validation.json`. No flash yet.
