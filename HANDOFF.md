@@ -1,5 +1,24 @@
 # Current handoff
 
+## Owner pause and shutdown request
+
+Owner said stop now, shut down everything and eject drive. Development is PAUSED.
+No more builds, flashing, input/GPU trials or tablet commands until owner resumes.
+All source/evidence through0db46a5 was committed/pushed. Latest diagnostic0002 is
+built only, NOT packaged/flashed. Installed BOOT remains first failed-input
+candidate bc5523b647096bc12d35f131b23acfe20e1fa25271d98d26b7012e24e92ec010.
+Temperature measurement was previously validated, but input is still FAILED.
+
+Tablet returned to Lineage Recovery via the180-second native deadline worker.
+ADB is unauthorized, so remote shutdown/post-return hash checks could not run.
+Owner was asked to select recovery Power off manually. Host cleanup/ejection is
+being completed; confirm actual mount/service state when resuming. Source and
+all private backups/outputs remain intact. No userdata or touch firmware write.
+
+On resume: attachSSD/mount workspace/start Docker as needed; verify tablet state
+and post-return critical hashes first, then package/test diagnostic0002 using
+fresh current readbacks. Do not rerun old candidate as a claimed fixed desktop.
+
 ## Newest offline diagnostic prepared (not packaged/flashed)
 
 Input patch0002 adds separate aligned SPI RX allocation and at most three rejected

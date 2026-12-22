@@ -1,9 +1,11 @@
 # Project collaboration
 
-Read HANDOFF.md first, then the latest PROGRESS.md/PLAN.md entries. The owner
-has resumed tablet work: BOOT/temperature validation passed; qualify mainline
-graphics/input and fix touch report errors before desktop integration. Use both cloud and local models for bounded reviewed tasks.
-Only normal supported flashing/recovery is authorized; preserve boot trust policy.
+Read HANDOFF.md first, then the latest PROGRESS.md/PLAN.md entries. Owner has
+PAUSED development and requested tablet shutdown and drive ejection. Do not run
+ADB, Heimdall, tablet SSH, builds or diagnostics until the owner resumes work.
+Only requested shutdown/host cleanup remains authorized during this pause.
+Use both models for bounded reviewed work when development resumes; preserve
+normal boot trust and rollback policy.
 
 Keep source, tests and public evidence in Git; commit/push successful milestones
 as the owner requested. Private images, keys, firmware/calibration/identity data

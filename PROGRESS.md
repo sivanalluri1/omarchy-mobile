@@ -895,3 +895,12 @@ do not suppress rejection or accept a guessed format as a pass. See
 Source clue0x33a0=56*0xEC suggests the vendor's ESD notification pattern; raw data
 must confirm it before controller/panel recovery changes. Offline build record:
 `docs/build-records/input-graphics/touch-diagnostic-offline.json`.
+
+### Owner-requested pause/shutdown
+
+Development stopped at owner request. First touch candidate remains installed;
+input admission FAILED and no desktop was started. Diagnostic0002 is compiled,
+not packaged/flashed. All source/evidence through0db46a5 is pushed. Recovery ADB
+is unauthorized; manual Power off requested. Host project services are stopped,
+with workspace detach/external-drive ejection being completed. Preserve all
+artifacts and verify actual tablet/mount state on the next owner-requested resume.
