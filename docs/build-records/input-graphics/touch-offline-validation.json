@@ -1,0 +1,94 @@
+{
+  "kernel_build_passed": true,
+  "toolchain": "gcc14.2.0 / GNU ld, native arm64",
+  "build_arguments": "ARCH=arm64 W=1 -j4 Image.gz + board DTB",
+  "kernel_config_unchanged": true,
+  "module_symvers_unchanged": true,
+  "binding_meta_passed": true,
+  "full_schema_generation_passed": true,
+  "full_board_schema_diagnostics": 0,
+  "identity_reserved_memory_checks_passed": true,
+  "negative_dtb_regressions": {
+    "positive_schema_clean": true,
+    "negative_fixtures": [
+      {
+        "fixture": "cdsp-wrong-fallback",
+        "rejected": true,
+        "expected_diagnostic": "compatible"
+      },
+      {
+        "fixture": "cdsp-six-names",
+        "rejected": true,
+        "expected_diagnostic": "interrupt-names"
+      },
+      {
+        "fixture": "mpss-still-needs-six",
+        "rejected": true,
+        "expected_diagnostic": "too short"
+      },
+      {
+        "fixture": "cdsp-wrong-domains",
+        "rejected": true,
+        "expected_diagnostic": "power-domain-names"
+      },
+      {
+        "fixture": "lpass-wrong-prefix",
+        "rejected": true,
+        "expected_diagnostic": "compatible"
+      },
+      {
+        "fixture": "vmon-wrong-type",
+        "rejected": true,
+        "expected_diagnostic": "ti,vmon-slot-no"
+      },
+      {
+        "fixture": "unknown-amp-property",
+        "rejected": true,
+        "expected_diagnostic": "ti,invented-property"
+      },
+      {
+        "fixture": "unknown-bt-property",
+        "rejected": true,
+        "expected_diagnostic": "qcom,invented-property"
+      },
+      {
+        "fixture": "bt-too-many-gpios",
+        "rejected": true,
+        "expected_diagnostic": "swctrl-gpios"
+      }
+    ],
+    "hardware_admitted": false
+  },
+  "touch_helper_tests_passed": 6,
+  "thermistor_helper_tests_passed": 6,
+  "artifacts": [
+    {
+      "path": "kernel-export/Image.gz",
+      "bytes": 16556736,
+      "sha256": "a7a96c64e68b90bc5743539fc3b2416d8969b423cbb06ea906e555445ef251b7"
+    },
+    {
+      "path": "kernel-export/Module.symvers",
+      "bytes": 1084479,
+      "sha256": "f3d46b1bf0725246f5d91849fecb8ecfb360cf90845684a342bb9397f5974204"
+    },
+    {
+      "path": "kernel-export/kernel.config",
+      "bytes": 249366,
+      "sha256": "8ba92d36ea240fd7fe35203b18011270e3c1d54ea02d2793c2257430f783418f"
+    },
+    {
+      "path": "device-tree/board.dtb",
+      "bytes": 140329,
+      "sha256": "44f718a988eebac17d2ebd982a22a3005e8b80de89e0ca7768b2ae18783937c0"
+    },
+    {
+      "path": "device-tree/merged.dtb",
+      "bytes": 140341,
+      "sha256": "486fcca5bafcb3d253b0c4f1cbdb763b89ce73716abee0c1efb1bd8f7ad47ec8"
+    }
+  ],
+  "preexisting_build_warnings": "W=1 reports generic syscall override-initializer and duplicate unit-address warnings; no new touch-driver warning observed",
+  "hardware_tested": false,
+  "desktop_started": false
+}

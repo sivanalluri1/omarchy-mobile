@@ -15,8 +15,8 @@ Six production-helper tests passed (legacy/extended/bit corruption/zero/size/tai
 Board-specific compatible selects80 bytes; full128-byte stack consumed per read,
 checksum still covers exactly the report. Other generic formats remain56 bytes.
 New binding schema meta/full schema-generation checks passed after avoiding
-legacy compatibles already covered by trivial-touch.yaml. Full DT validation
-waits for build output. Runtime fix remains UNPROVEN.
+legacy compatibles already covered by trivial-touch.yaml. Full compiled DT validation now PASSED with zero schema diagnostics; config
+and Module.symvers unchanged. Runtime fix remains UNPROVEN.
 
 Patched build source is in Docker volume omarchy-p613-gate2-kernel-work at
 /work/src, build at /work/out. Current build container omarchy-p613-input-build
@@ -25,12 +25,15 @@ Earlier Clang and GCC-without-W=1 attempts were stopped, not counted as passes.
 Build log /Volumes/OmarchyGate2/logs/input-fix-build-gcc-w1.log. SSD source
 /Volumes/OmarchyGate2/source/linux-7.3.3 remains the baseline for diff generation;
 staged files /Volumes/OmarchyGate2/build/input-fix-source. Do not reapply patch
-blindly to Docker source (reverse-check first). Full compiler rebuild in progress.
+blindly to Docker source (reverse-check first). Full GCC/W=1 build completed successfully; source/header tests and compiled DT
+validation passed. Export is /Volumes/OmarchyGate2/build/input-fix.
 Static ARM64 read-only evdev probe built at build/input-probes-mainline on SSD;
 source native/mainline-touch-probe.c, no actual input trial yet.
 
-Fresh current recovery capture is running/written under private/input-graphics-audit/
-pre-touch-readbacks (check complete flag/log before packaging). GPU stage under
+Fresh current recovery capture completed under private/input-graphics-audit/
+pre-touch-readbacks (complete=true, all five three-way hashes). Recovery ADB
+subsequently stopped responding; owner asked to reconnect tablet cable and
+re-enable ADB. Final relocation observation/BOOT packaging still pending. GPU stage under
 private/input-graphics-audit/gpu-firmware-stage contains exact upstream SQE/GMU,
 byte-identical own ZAP MDT under requested.mbn filename and original.bNN segments.
 Manifest records pinned upstream release/commit and ELF/split-loader checks.

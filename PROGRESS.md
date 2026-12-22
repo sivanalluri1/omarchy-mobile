@@ -836,7 +836,21 @@ preparation. See docs/build-records/input-graphics/gpu-firmware-preparation.json
   all-zero input, size/null and diagnostic-tail cases; six thermistor tests still pass.
 - [x] Binding meta validation and full schema generation clean; patch source
   reverse-check passes. Compile static bounded ARM64 evdev observer.
-- [ ] Full GCC14.2/W=1 kernel build and compiled-board validation (in progress).
+- [x] Full GCC14.2/W=1 kernel build and compiled-board validation passed.
 - [ ] Actual fixed-kernel idle/press/move/release and GPU dependency checks.
 
 This commits tested source, not a hardware pass. Tablet remains in recovery.
+
+### Touch kernel offline validation milestone
+
+- [x] Full kernel build passed with matching native GCC14.2.0/W=1 flags.
+- [x] Kernel config and Module.symvers byte-identical to the temperature-tested baseline.
+- [x] New binding meta/full schema-generation checks and compiled board/overlay
+  schema validation passed with zero schema diagnostics; identity/memory checks
+  and existing negative DT regressions passed.
+- [x] Both six-test helper suites passed against actual patched build source.
+- [ ] Prepare fresh observed-recovery BOOT-only candidate, then hardware input trial.
+
+The generic pre-existing W=1 compiler/DTC warnings are recorded separately from
+zero schema diagnostics. No new image flashed yet; ADB recovery reconnect is
+needed for final current observation. See touch-offline-validation.json.

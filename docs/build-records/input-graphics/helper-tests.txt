@@ -1,0 +1,22 @@
+test_actual_recovery_samples (test_sm5714_temperature.Temperature.test_actual_recovery_samples) ... ok
+test_all_calibration_knots (test_sm5714_temperature.Temperature.test_all_calibration_knots) ... ok
+test_full_adc_domain_and_monotonicity (test_sm5714_temperature.Temperature.test_full_adc_domain_and_monotonicity) ... ok
+test_gauge_matches_vendor_for_every_register_word (test_sm5714_temperature.Temperature.test_gauge_matches_vendor_for_every_register_word) ... ok
+test_gauge_read_errors_do_not_become_temperatures (test_sm5714_temperature.Temperature.test_gauge_read_errors_do_not_become_temperatures) ... ok
+test_malformed_tables_and_null_output (test_sm5714_temperature.Temperature.test_malformed_tables_and_null_output) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.223s
+
+OK
+test_diagnostic_tail_is_not_part_of_report_checksum (test_himax_report.HimaxReport.test_diagnostic_tail_is_not_part_of_report_checksum) ... ok
+test_every_single_bit_corruption_is_rejected (test_himax_report.HimaxReport.test_every_single_bit_corruption_is_rejected) ... ok
+test_invalid_size_and_null (test_himax_report.HimaxReport.test_invalid_size_and_null) ... ok
+test_legacy_56 (test_himax_report.HimaxReport.test_legacy_56) ... ok
+test_samsung_80_not_legacy_56 (test_himax_report.HimaxReport.test_samsung_80_not_legacy_56) ... ok
+test_zero_data_is_not_a_release (test_himax_report.HimaxReport.test_zero_data_is_not_a_release) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.047s
+
+OK
