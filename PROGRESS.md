@@ -800,3 +800,17 @@ other peripherals and desktop integration remain open. The collector emitted a
 systemctl missing-bus warning during return; actual recovery was independently
 verified, not inferred from its marker. Tablet is left in Lineage Recovery.
 See docs/build-records/temperature/hardware-validation.json.
+
+### Mainline touch/graphics source audit milestone
+
+- [x] Confirm actual recovery HX83102E, ten points, firmware IC/bin version0A0853
+  match and80-byte report length. No new firmware flash is indicated by this evidence.
+- [x] Compare pinned Samsung source: SEC_PALM_FUNC adds24 bytes, byte-sum check
+  covers80; mainline reads/checks56. Coordinates/count retain their base offsets.
+- [x] Obtain bounded local-model parser review, independently assess against
+  source and stop/unload it before compilation.
+- [ ] Implement board-specific report selection and test without weakening checks.
+- [ ] Build/schema validate, then actual idle/press/drag/release/recovery checks.
+- [ ] Provision/validate mainline graphics firmware and DRM independently.
+
+See docs/mainline-input-graphics.md. Desktop integration remains paused.

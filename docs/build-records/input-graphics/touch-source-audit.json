@@ -1,0 +1,31 @@
+{
+  "vendor_revision": "21b136df15332dfc3569223a3b5784f778ae8b40",
+  "vendor_source_files": [
+    {
+      "path": "drivers/input/touchscreen/himax/hx831xx/himax_common.c",
+      "sha256": "3045857f8ee8a7d1b9c1cd0a7e34f466d769734c804e1cbc16095e7cdae6635f"
+    },
+    {
+      "path": "drivers/input/touchscreen/himax/hx831xx/himax_common.h",
+      "sha256": "442a158df75668ad4b8bf17212d8969355b991edd8f1c8af640c0d3f95d79086"
+    },
+    {
+      "path": "drivers/input/touchscreen/himax/hx831xx/himax_ic_HX83102.c",
+      "sha256": "d31c7e0b3c5a8f35fd1ca7194ca8217eb1c2226c9bc532b1fd435a0c211fc719"
+    }
+  ],
+  "actual_recovery_chip": "HX83102E",
+  "firmware_requested_by_recovery": "tsp_himax/hx83102e_gts6litereresh.bin",
+  "recovery_firmware_bin_and_ic_version": "0A0853",
+  "recovery_max_points": 10,
+  "recovery_touch_info_bytes": 80,
+  "base_frame_bytes": 56,
+  "samsung_extension_bytes": 24,
+  "vendor_extension_macro": "SEC_PALM_FUNC / SEC_FINGER_INFO_SZ",
+  "vendor_checksum_rule": "sum all 80 touch-info bytes modulo256 equals0; all-zero data is rejected",
+  "mainline_current_frame_bytes": 56,
+  "proposed_scope": "board-specific 80-byte report with legacy generic formats unchanged; preserve event integrity validation",
+  "new_touch_firmware_flash_needed_by_evidence": false,
+  "hardware_fix_tested": false,
+  "local_model_review": "Confirmed need to check layout/stack; rejected algorithm/compiler speculation because pinned vendor source and static_assert supply direct evidence."
+}
