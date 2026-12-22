@@ -689,7 +689,7 @@ Standing hardware authorization remains in force. The next manual action is ente
 - [x] Actual pinned-key Mac SSH works over USB NCM. systemd is PID1; diagnostic target, udev, recovery and storage guard are active, independent of a desktop.
 - [x] Verify 82 nonvolatile block nodes RO, no internal filesystem mounts and no unprovisioned modules loaded. All five critical native readback hashes match expected candidate/original values.
 - [x] Return to unchanged Lineage Recovery; a tablet-only cable reconnect cleared a stale Mac NCM identity and restored root ADB. Verify all five critical hashes again. Mainline runtime reconnect durability is not inferred from that transition.
-- [ ] Investigate temperature reporting before longer tests: mainline399 versus recovery284 pre-test/288 afterward. Do not call this managed charging, validated sensor calibration or a proven overheating event. Device is left in recovery; normal boot currently selects the new headless diagnostic.
+- [x] Investigate temperature reporting before longer tests (resolved by the hardware thermistor correction below): mainline399 versus recovery284 pre-test/288 afterward. Do not call this managed charging, validated sensor calibration or a proven overheating event. Device is left in recovery; normal boot currently selects the new headless diagnostic.
 
 Native proof/logs and all private images remain on SSD. Public summary: docs/build-records/gate3/first-mainline-diagnostic.json. Full new-kernel graphics/input/WLAN/audio/suspend/desktop qualification and repeated cold boots remain open. Earlier vendor-kernel feature passes remain historical, not transferred claims.
 
@@ -698,7 +698,7 @@ Native proof/logs and all private images remain on SSD. Public summary: docs/bui
 - [x] Compare pinned vendor gauge/battery/ADC paths and actual recovery DTB wiring.
 - [x] Capture ten simultaneous recovery samples: battery28.9 C, gauge43.4–43.5 C; all ten battery values match the board's raw-ADC lookup table exactly.
 - [x] Identify the fault as exporting the gauge SRAM sensor under the battery-temperature ABI. The gauge conversion agrees with Samsung; no offset correction is justified.
-- [ ] Implement correct PM6150 thermistor input and separately labelled gauge diagnostic, then compile/schema/unit/hardware validate before desktop work.
+- [x] Implement correct PM6150 thermistor input and separately labelled gauge diagnostic; compile/schema/unit checks and actual-device ambient comparison passed before desktop work.
 
 Source/evidence: docs/temperature-investigation.md. Recovery ADB currently works through the native Mac backend after the USB transport issue; mounting system was not used as a source modification or bypass.
 
@@ -708,7 +708,7 @@ Source/evidence: docs/temperature-investigation.md. Recovery ADB currently works
 - [x] Compile the new kernel/DTB; config and Module.symvers match baseline. Six production-helper tests cover all 65,536 ADC codes and all 65,536 gauge words, calibration knots, ten real samples and invalid/error cases.
 - [x] Pass full DT schema/identity/reserved-memory checks and four invalid-binding fixtures. New missing/bad/out-of-table inputs return errors rather than gauge/cached/clamped substitutes.
 - [x] Capture fresh current BOOT/DTBO/recovery/vbmeta restoration inputs; generate and structurally/hash/policy validate a BOOT-only candidate. Existing validated DTBO overlay remains unchanged.
-- [ ] Short actual-device ambient sensor/ADC/lookup/hwmon comparison and return to recovery. Desktop remains paused and charging control is not modified.
+- [x] Short actual-device ambient sensor/ADC/lookup/hwmon comparison and return to recovery: 20 exact ADC matches, native/post-recovery hashes verified. Charging control remains unchanged.
 
 ### Temperature hardware test paused; local-model setup requested
 
@@ -766,8 +766,8 @@ smoke check, not an OCR/complex-screen accuracy benchmark. See
 - [x] Complete bounded local-model collector review, independently assess its
   suggestions and unload/stop local service afterward.
 - [x] Read current BOOT and untouched critical partitions in Lineage Recovery: all five match pre-fix baseline; corrected candidate not yet installed.
-- [ ] Repair BOOT if needed, verify actual readback, finish ambient thermistor
-  hardware comparison and return to recovery before desktop integration.
+- [x] Install corrected BOOT, verify native/post-recovery readback, finish ambient
+  thermistor comparison and return to recovery before desktop integration.
 
 Awaiting attended recovery entry/ADB. See
 `docs/build-records/temperature/resume-preflight.md`.
@@ -781,3 +781,22 @@ BOOT installation currently blocked before USB session/upload: libusb-99,
 USBDeviceOpen0xe00002d8 (SDK kIOReturnNotReady). Read-only PIT queries fail the
 same way. No new write began. Await physical Download Mode restart/reconnect;
 resume with read-only USB check. Temperature test and desktop remain pending.
+
+### Corrected BOOT and ambient temperature hardware validation passed
+
+- [x] Fresh Download Mode restart cleared USB not-ready state; read-only PIT
+  matched baseline, followed by normal BOOT-only upload (exit0).
+- [x] Boot corrected7.3.3 kernel; verify pinned SSH, four services,82 RO block
+  nodes, RAM-only mounts and all five native critical partition digests.
+- [x] All20 battery samples exactly match the board ADC lookup:30.2C battery,
+  separately labelled gauge40.3–40.4C. No offset correction was applied.
+- [x] Return to Lineage Recovery/root ADB; verify corrected BOOT digest and
+  unchanged DTBO/recovery/vbmeta/vbmeta_system. Recovery TBAT29.9C before/30.1C after.
+- [x] Reject four altered evidence fixtures; preserve public summary/private logs.
+
+Temperature provenance blocker is resolved for this boot. Repeated boots, managed
+charging/thermal control, touch firmware (49 Himax checksum messages observed),
+other peripherals and desktop integration remain open. The collector emitted a
+systemctl missing-bus warning during return; actual recovery was independently
+verified, not inferred from its marker. Tablet is left in Lineage Recovery.
+See docs/build-records/temperature/hardware-validation.json.

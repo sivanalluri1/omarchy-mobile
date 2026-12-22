@@ -55,7 +55,9 @@ Exit criterion: reviewed artifacts, complete manifests, reproducible build resul
 - [x] Boot Linux 7.3.3 on actual SM-P613. Prove pinned-key USB SSH independent of UI; save kernel/service/storage/power logs and verify all five critical post-write/post-recovery hashes.
 - [x] Prove systemd PID1 and active udev/recovery/guard; all 82 nonvolatile block nodes RO and no internal filesystem mounts.
 - [ ] Qualify firmware/module loading, display and input. These are not established by the minimal RAM diagnostic.
-- [ ] Resolve gauge temperature/sensor mismatch before longer sessions: mainline reported399, Lineage Recovery284 before and288 afterward (tenths C). Verify conversion/sensor choice against vendor/source evidence; then qualify charging/thermal behavior. Percentage/status alone is not proof.
+- [x] Resolve gauge/battery sensor mismatch: corrected BOOT passed20 exact ADC-lookup comparisons, native/post-recovery hashes and intact recovery return. See docs/temperature-investigation.md.
+- [ ] Qualify managed charging and thermal behavior separately; correct temperature measurement alone does not establish it. Keep firmware/graphics/input experiments bounded and attended.
+- [ ] Investigate mainline Himax checksum messages and provision verified firmware before claiming touch support; old4.14 prototype results do not transfer.
 - [ ] Establish dependable USB reconnect and an explicit, bounded key-only WLAN fallback. Listener/service lifetime must be visible so a timeout is not mistaken for a new hardware failure.
 
 Exit criterion: repeatable cold boots and recovery, correct storage boundaries and safe power behavior. Keep internal userdata intact during initial proof where the chosen root strategy permits it.

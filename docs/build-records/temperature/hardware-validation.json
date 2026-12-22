@@ -1,0 +1,234 @@
+{
+  "kernel": "7.3.3-gta4xlve",
+  "samples": [
+    {
+      "sample": 1,
+      "battery_deci_c": 302,
+      "adc_raw": 12728,
+      "lookup_deci_c": 302,
+      "gauge_milli_c": 40300
+    },
+    {
+      "sample": 2,
+      "battery_deci_c": 302,
+      "adc_raw": 12730,
+      "lookup_deci_c": 302,
+      "gauge_milli_c": 40300
+    },
+    {
+      "sample": 3,
+      "battery_deci_c": 302,
+      "adc_raw": 12729,
+      "lookup_deci_c": 302,
+      "gauge_milli_c": 40400
+    },
+    {
+      "sample": 4,
+      "battery_deci_c": 302,
+      "adc_raw": 12730,
+      "lookup_deci_c": 302,
+      "gauge_milli_c": 40300
+    },
+    {
+      "sample": 5,
+      "battery_deci_c": 302,
+      "adc_raw": 12733,
+      "lookup_deci_c": 302,
+      "gauge_milli_c": 40300
+    },
+    {
+      "sample": 6,
+      "battery_deci_c": 302,
+      "adc_raw": 12734,
+      "lookup_deci_c": 302,
+      "gauge_milli_c": 40300
+    },
+    {
+      "sample": 7,
+      "battery_deci_c": 302,
+      "adc_raw": 12734,
+      "lookup_deci_c": 302,
+      "gauge_milli_c": 40300
+    },
+    {
+      "sample": 8,
+      "battery_deci_c": 302,
+      "adc_raw": 12731,
+      "lookup_deci_c": 302,
+      "gauge_milli_c": 40300
+    },
+    {
+      "sample": 9,
+      "battery_deci_c": 302,
+      "adc_raw": 12735,
+      "lookup_deci_c": 302,
+      "gauge_milli_c": 40300
+    },
+    {
+      "sample": 10,
+      "battery_deci_c": 302,
+      "adc_raw": 12734,
+      "lookup_deci_c": 302,
+      "gauge_milli_c": 40300
+    },
+    {
+      "sample": 11,
+      "battery_deci_c": 302,
+      "adc_raw": 12731,
+      "lookup_deci_c": 302,
+      "gauge_milli_c": 40300
+    },
+    {
+      "sample": 12,
+      "battery_deci_c": 302,
+      "adc_raw": 12736,
+      "lookup_deci_c": 302,
+      "gauge_milli_c": 40200
+    },
+    {
+      "sample": 13,
+      "battery_deci_c": 302,
+      "adc_raw": 12731,
+      "lookup_deci_c": 302,
+      "gauge_milli_c": 40300
+    },
+    {
+      "sample": 14,
+      "battery_deci_c": 302,
+      "adc_raw": 12737,
+      "lookup_deci_c": 302,
+      "gauge_milli_c": 40200
+    },
+    {
+      "sample": 15,
+      "battery_deci_c": 302,
+      "adc_raw": 12733,
+      "lookup_deci_c": 302,
+      "gauge_milli_c": 40300
+    },
+    {
+      "sample": 16,
+      "battery_deci_c": 302,
+      "adc_raw": 12734,
+      "lookup_deci_c": 302,
+      "gauge_milli_c": 40200
+    },
+    {
+      "sample": 17,
+      "battery_deci_c": 302,
+      "adc_raw": 12736,
+      "lookup_deci_c": 302,
+      "gauge_milli_c": 40300
+    },
+    {
+      "sample": 18,
+      "battery_deci_c": 302,
+      "adc_raw": 12739,
+      "lookup_deci_c": 302,
+      "gauge_milli_c": 40300
+    },
+    {
+      "sample": 19,
+      "battery_deci_c": 302,
+      "adc_raw": 12739,
+      "lookup_deci_c": 302,
+      "gauge_milli_c": 40200
+    },
+    {
+      "sample": 20,
+      "battery_deci_c": 302,
+      "adc_raw": 12740,
+      "lookup_deci_c": 302,
+      "gauge_milli_c": 40200
+    }
+  ],
+  "all_20_samples_exactly_match_board_lookup": true,
+  "nonvolatile_block_nodes_verified_ro": 82,
+  "internal_filesystems_mounted": false,
+  "gauge_label": "SM5714 SRAM sensor (not battery thermistor)",
+  "critical_native_hashes_match": {
+    "boot": true,
+    "dtbo": true,
+    "recovery": true,
+    "vbmeta": true,
+    "vbmeta_system": true
+  },
+  "managed_charging_qualified": false,
+  "desktop_tested": false,
+  "normal_boot_upload_exit": 0,
+  "post_recovery_critical_hashes_match": {
+    "boot": true,
+    "dtbo": true,
+    "recovery": true,
+    "vbmeta": true,
+    "vbmeta_system": true
+  },
+  "returned_to_lineage_recovery": true,
+  "recovery_before_samples": [
+    {
+      "battery_deci_c": 299,
+      "adc_raw": 12837,
+      "gauge_deci_c": 430
+    },
+    {
+      "battery_deci_c": 299,
+      "adc_raw": 12837,
+      "gauge_deci_c": 430
+    },
+    {
+      "battery_deci_c": 299,
+      "adc_raw": 12837,
+      "gauge_deci_c": 430
+    },
+    {
+      "battery_deci_c": 299,
+      "adc_raw": 12837,
+      "gauge_deci_c": 430
+    },
+    {
+      "battery_deci_c": 299,
+      "adc_raw": 12837,
+      "gauge_deci_c": 430
+    }
+  ],
+  "recovery_after_samples": [
+    {
+      "battery_deci_c": 301,
+      "adc_raw": 12766,
+      "gauge_deci_c": 431
+    },
+    {
+      "battery_deci_c": 301,
+      "adc_raw": 12766,
+      "gauge_deci_c": 431
+    },
+    {
+      "battery_deci_c": 301,
+      "adc_raw": 12766,
+      "gauge_deci_c": 431
+    },
+    {
+      "battery_deci_c": 301,
+      "adc_raw": 12766,
+      "gauge_deci_c": 431
+    },
+    {
+      "battery_deci_c": 301,
+      "adc_raw": 12766,
+      "gauge_deci_c": 432
+    }
+  ],
+  "negative_evidence_checks_passed": [
+    "temperature",
+    "hash",
+    "guard",
+    "incomplete"
+  ],
+  "collection_ssh_exit": 0,
+  "collection_stderr_warning": "systemctl reported missing system-scope bus during return; actual recovery independently verified; subsequent forced-reboot SSH did not connect",
+  "unrelated_native_observation": {
+    "himax_wrong_event_checksum_messages": 49,
+    "touch_input_qualified": false
+  },
+  "local_model_role": "bounded public collector review, independently assessed; no hardware tool access"
+}

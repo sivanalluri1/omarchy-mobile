@@ -22,8 +22,38 @@ whose ABI promises TBAT. That labels the gauge sensor as the battery thermistor.
 Do not subtract a measured offset, change the proven conversion, or infer an
 actual battery overheating event from the earlier comparison alone.
 
-Implementation/validation in progress: use the real ADC channel/table for TBAT,
-retain the gauge SRAM sensor separately with an explicit hwmon label, and return
-errors on missing/invalid measurements. Charging control remains unchanged and
-unqualified. Desktop integration is paused. Ambient comparisons will validate
-sensor selection; no intentional battery heating/cooling test is included.
+## Hardware correction validated
+
+The reviewed BOOT-only candidate uploaded successfully through normal Heimdall
+(exit0) after a read-only PIT query matched the saved table. The fixed kernel
+booted7.3.3-gta4xlve with pinned-key USB SSH, active diagnostic/udev/recovery/guard
+services, all82 nonvolatile block nodes read-only and no internal filesystems
+mounted. All five native critical hashes matched the expected candidate/baseline.
+
+Twenty samples report TBAT30.2C and gauge40.3–40.4C. Every TBAT value exactly
+matches signed integer interpolation of its own raw ADC code through the board's
+23-pair lookup table. The gauge is explicitly labelled
+`SM5714 SRAM sensor (not battery thermistor)` and uses milli-Celsius; TBAT uses
+deci-Celsius. Recovery before the boot reported29.9C; afterward30.1C, with its
+separate gauge43.1–43.2C. These are ambient observations, not deliberate heating
+or an independent thermometer calibration.
+
+The tablet returned to Lineage Recovery with root ADB. Post-test readback confirms
+the corrected BOOT digest and unchanged DTBO/recovery/vbmeta/vbmeta_system. The
+collection stderr contained a systemctl missing-bus warning during return, so
+recovery entry is established by the independent ADB/hash verification rather
+than the collection marker or exit status alone. A later forced-reboot SSH attempt
+did not connect and is not counted as an executed recovery operation.
+
+Public evidence: [hardware validation](build-records/temperature/hardware-validation.json).
+Reproduce offline checks using `scripts/validate-p613-temperature-log.py` with the
+private log and original recovery inventory. Four altered-evidence fixtures
+(temperature, hash, RO guard, completion marker) were rejected. Raw logs and images
+remain private on SSD. Cloud supervised the hardware checks; local Qwen reviewed
+only the public collector script, with its suggestions independently assessed.
+
+Measurement provenance is resolved for this boot. Managed charging, thermal
+cutoffs, repeated cold boots and peripheral/desktop qualification remain open.
+The native log also contains49 Himax wrong-event-checksum messages; touch firmware
+and input are not yet qualified on this kernel. Earlier vendor-kernel successes
+do not establish current mainline support. No desktop integration was performed.

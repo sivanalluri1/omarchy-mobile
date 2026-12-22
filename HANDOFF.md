@@ -1,90 +1,77 @@
 # Current handoff
 
-## Owner's current request
+## Current owner goal and verified state
 
-Owner resumed tablet development using cloud and local models. Verify the BOOT
-flash and complete the thermistor hardware test before desktop integration.
-Use the local model only for bounded reviewed analysis; actual-device evidence
-and supervising checks decide admission. The prior pause notes below are history.
+Owner resumed tablet development using cloud and local models. BOOT verification
+and the ambient thermistor test are now COMPLETE for one actual fixed-kernel boot.
+No desktop integration was performed. Tablet is left in Lineage Recovery with
+root ADB working after the test. Do not restore the old BOOT merely because older
+historical notes describe failed transfers.
 
-## Latest verified hardware state
+Corrected BOOT SHA256:
+`8024cf44169999f0465d7c776d31d44a19a4a9c03e291c03b1d5d298e8f0120b`.
+BOOT size100663296 bytes. DTBO/recovery/vbmeta/vbmeta_system hashes are unchanged
+from the private pre-fix inventory; all five were verified natively and again
+in Lineage Recovery. No userdata/super/firmware/calibration write occurred.
+Normal boot currently selects the headless mainline diagnostic, not Android.
 
-Recovery root ADB worked after tablet cable reconnect. Current BOOT SHA256 matches
-pre-fix baseline7cb368b2…, not the thermistor candidate8024cf44…. DTBO, recovery,
-vbmeta and vbmeta_system also match the original preflight inventory. Thus BOOT
-completeness is now verified for the old image; the corrected kernel is not yet
-installed. Five fresh recovery samples: battery299deciC, ADC12837, gauge430deciC.
-`adb reboot bootloader` selected a different USB bootloader mode (18d1:d00d), not
-Samsung Download Mode. Await owner entering Download Mode manually for the
-reviewed BOOT-only update. No tablet partition was written during this preflight.
-See docs/build-records/temperature/resume-recovery-verification.json.
+Twenty native TBAT samples30.2C exactly match each raw ADC value through the
+board's23-pair lookup. The independently labelled gauge reads40.3–40.4C.
+Recovery TBAT29.9C before/30.1C afterward. Kernel7.3.3-gta4xlve, systemd/udev/
+recovery/storage guard active,82 nonvolatile block nodes RO, no internal mounts.
+Public evidence: docs/build-records/temperature/hardware-validation.json.
+Reproducible host evidence validator: scripts/validate-p613-temperature-log.py.
+Four altered evidence cases were rejected. Sensor selection is resolved; safe
+managed charging, thermal cutoffs and repeated boots are NOT established.
 
-Latest installation attempt: tool failed at USB open before starting any session
-or BOOT upload. Read-only PIT queries fail likewise. Debug USBDeviceOpen error
-0xe00002d8 is kIOReturnNotReady in the installed macOS SDK; not a permission or
-signature rejection. No new partition write began. Owner has been asked to
-restart Samsung Download Mode and reconnect its cable. Await "ready", then
-confirm read-only access first. See resume-usb-blocker.json.
+Collection stderr had a systemctl missing-bus warning during return. Recovery
+was independently confirmed via root ADB and critical hashes. A subsequent
+forced-reboot SSH command did not connect; do not claim it executed. The native
+log has49 Himax checksum messages. Touch/firmware/input and all desktop behavior
+remain unqualified on mainline, regardless of old vendor-kernel successes.
 
-The older unknown/failed-flash notes below describe the state before this check.
+## Private workspace and normal recovery
 
-## Important tablet state to repair on resume
+External volume /Volumes/Siva; attached workspace /Volumes/OmarchyGate2 backed by
+/Volumes/Siva/Development/OmarchyGate2/OmarchyGate2.sparsebundle.
+Private evidence/images: /Volumes/OmarchyGate2/private/temperature-audit.
+`latest-native-thermistor.json` identifies the raw log/stderr;
+`post-thermistor-recovery-verification.json` records the final readback.
+`confirmed-flash-*-result.json` records successful normal BOOT-only upload.
+Candidate: partition-candidates/boot.img. Old restoration images and baseline
+inventory: pre-fix-readbacks/. Fresh full nondata backups also exist on SSD.
+Private pinned SSH config/keys: /Volumes/OmarchyGate2/private/recovery-keys.
+Never commit keys, private firmware, raw device identity/calibration or images.
 
-The temperature fix is compiled, unit/schema checked, committed and pushed.
-Recovery proved that battery28.9 C and gauge43.4–43.5 C are different sensor
-readings. Ten raw-ADC samples match the actual board's thermistor table exactly.
-The patch routes TBAT through PM6150 ADC5 channel0x4f and labels the gauge reading
-separately via hwmon; it does not change charging control. Desktop remains paused.
+Earlier failed uploads are historical. Current successful sequence: manual fresh
+Samsung Download Mode + cable reconnect; read-only PIT matched baseline using
+--no-reboot; normal BOOT-only Heimdall flash used --resume and exited0. Mac USB
+mode transitions sometimes need a tablet-only cable reconnect. USBDeviceOpen
+0xe00002d8 means kIOReturnNotReady, not a security rejection. Do not change boot
+trust/rollback/locks/vbmeta or seek a route around a security-policy refusal.
+`adb reboot bootloader` selected18d1:d00d rather than Samsung Download Mode in
+this session; use the attended Samsung button sequence when Download Mode is needed.
 
-**The new BOOT transfer failed at 54% with USB pipe-stall errors.** The device
-stayed in Download Mode and the owner reported no red security/error text. After
-cable reconnect, a retry was started, but its final outcome is NOT verified: both
-external SSD/APFS workspace and tablet were subsequently disconnected. Never
-assume BOOT is complete or advise a normal boot before repair/verification.
-No DTBO/recovery/vbmeta/userdata/super write was requested in this temperature test.
+## Next work
 
-On owner-requested hardware resume: reconnect SSD and tablet; inspect the stored
-retry log and actual device state; use the verified restoration/candidate files
-and normal supported recovery tools to complete/repair BOOT. Do not weaken boot
-verification, change vbmeta/rollback/locks or work around a security-policy refusal.
-Fresh backups exist on the SSD, including all 70 physical nondata partitions.
+Plan Gate3 still needs repeated boots/reconnects, firmware/module qualification,
+managed charging/thermal behavior and mainline graphics/input proof. Review the
+Himax firmware/checksum condition before claiming touch support. Stage only
+provenance-checked private firmware and bounded diagnostic services. Then proceed
+toward current Omamobile integration under PLAN.md; do not transfer old4.14 passes.
 
-SSD workspace: `/Volumes/Siva/Development/OmarchyGate2/OmarchyGate2.sparsebundle`
-mounted as `/Volumes/OmarchyGate2` when available. It is currently unmounted.
-Private temperature outputs/logs: `/Volumes/OmarchyGate2/private/temperature-audit`.
-Candidate: `partition-candidates/boot.img`; restoration: `pre-fix-readbacks/boot.img`.
-Inspect `flash.log`, `flash-exit.txt`, `flash-retry.log`, `flash-retry-exit.txt`.
-Client/host keys are private under `/Volumes/OmarchyGate2/private/recovery-keys`.
-Do not put private images, calibration/identity or keys in Git.
+## Both-model workflow
 
-Key commits: e81086d diagnosis; c8ffa0b compiled thermistor correction;
-9537e9b BOOT-only candidate validation/preparation. `scripts/collect-p613-temperature-test.sh`
-is prepared but has not completed a successful fixed-kernel hardware validation.
+Mac AppleM4/16GiB. Cloud supervises hardware/architecture/review. Local Qwen3.5-4B
+reviewed only the public temperature collector; no hardware tools/private inputs.
+Its comments were independently assessed, not treated as measured findings.
+Preferred launcher scripts/codex-local.sh uses ~/.codex-omarchy-local and starts
+SSD-backed loopback Ollama11435. One model/request,64K context,2-minute idle
+unload; Ollama cloud off. Text/tools and a simple image smoke test passed. No9B
+installed; desktop model-picker integration unconfigured. Original internal4B
+store remains fallback and global cloud defaults/auth are unchanged.
+Local model service is STOPPED after review. Unload before heavy builds; stop
+scripts/local-model-server.py before SSD ejection. See docs/local-models/README.md.
 
-## Local model setup boundary
-
-Mac: Apple M4, 10 CPU cores, 16 GiB unified RAM. Internal free space about19 GiB
-before model downloads. Docker VM maximum was about7.75 GiB; no containers running.
-Ollama0.40.25 and Codex CLI0.154.0 are already installed; Ollama initially had no
-models. Codex supports profile files at `~/.codex/<name>.config.toml`, not legacy
-nested profile tables. Keep cloud defaults/auth intact. Local work should use a
-bounded context, one loaded model and shared Git/docs; no implicit shared chat
-history or automatic cloud quota fallback should be claimed.
-
-Local setup completed: use `scripts/codex-local.sh` (isolated
-`~/.codex-omarchy-local`), not the cloud-default CLI. Qwen3.5-4B MLX tag
-`omarchy-local:4b`, 64K context, local Responses API; independent three-test
-smoke check passed. See docs/local-models for reproduction and limits. Desktop
-picker integration remains optional/unconfigured. Unload model before builds
-with `scripts/unload-local-model.sh`. Cloud default config hash was preserved.
-
-SSD-backed multimodal update: owner reconnected devices for model setup. Hardware
-work remains paused; no tablet commands were issued. Preferred launcher now
-starts the owned native SSD service at 127.0.0.1:11435, requires /Volumes/Siva,
-and uses /Volumes/Siva/Development/OmarchyModels/models. Cloud features off,
-one model/request, two-minute idle unload. Text+image Codex and direct image
-helper validated; source/usage/evidence in docs/local-models. Internal 4B store
-retained as fallback. Stop project service with
-`python3 scripts/local-model-server.py stop` before SSD removal. The service was
-stopped after tests; launcher starts it again. Desktop integration and 9B remain
-optional/unconfigured. The outstanding BOOT verification state above is unchanged.
+Key source commits: e81086d diagnosis; c8ffa0b thermistor correction;9537e9b
+BOOT-only candidate preparation. Latest progress/evidence commits follow these.
