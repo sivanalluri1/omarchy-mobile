@@ -55,3 +55,14 @@ Local setup completed: use `scripts/codex-local.sh` (isolated
 smoke check passed. See docs/local-models for reproduction and limits. Desktop
 picker integration remains optional/unconfigured. Unload model before builds
 with `scripts/unload-local-model.sh`. Cloud default config hash was preserved.
+
+SSD-backed multimodal update: owner reconnected devices for model setup. Hardware
+work remains paused; no tablet commands were issued. Preferred launcher now
+starts the owned native SSD service at 127.0.0.1:11435, requires /Volumes/Siva,
+and uses /Volumes/Siva/Development/OmarchyModels/models. Cloud features off,
+one model/request, two-minute idle unload. Text+image Codex and direct image
+helper validated; source/usage/evidence in docs/local-models. Internal 4B store
+retained as fallback. Stop project service with
+`python3 scripts/local-model-server.py stop` before SSD removal. The service was
+stopped after tests; launcher starts it again. Desktop integration and 9B remain
+optional/unconfigured. The outstanding BOOT verification state above is unchanged.

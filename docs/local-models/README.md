@@ -1,71 +1,92 @@
-# Local coding alongside cloud Codex
+# Local text, images and coding alongside cloud Codex
 
-This Mac has an Apple M4 and 16 GiB shared RAM. Ollama 0.40.25 runs
-Qwen3.5-4B natively using the Metal/MLX GPU backend, outside Docker.
-`omarchy-local:4b` reuses the downloaded 4.0 GB model with a 65,536-token
-context cap. No 9B model was installed: internal space is about 15 GiB after
-this download, and large builds need memory headroom.
+The Apple M4 Mac has 16 GiB unified RAM. Qwen3.5-4B runs natively on
+Metal/MLX, outside Docker. It supports text, image inputs and coding tools.
+The default tag `omarchy-local:4b` has a 65,536-token context cap; Codex compacts
+at45K and thinking is off for routine work. Cloud Codex remains available with
+its existing default/authentication. No 9B model is installed.
 
-## Start and stop
-
-From this repository:
+## Start coding or inspect a screenshot
 
 ```sh
-./scripts/codex-local.sh -C /Users/siva/Development/Omarchy
-./scripts/unload-local-model.sh
+cd /Users/siva/Development/Omarchy
+./scripts/codex-local.sh -C "$PWD"
+# Or attach a screenshot to a new coding session:
+./scripts/codex-local.sh -C "$PWD" -i /absolute/path/screenshot.png
 ```
 
-The launcher uses `~/.codex-omarchy-local`, a dedicated Codex home with local
-provider/catalog and no inherited cloud credentials/plugins. The provider is
-`http://127.0.0.1:11434/v1/` using the Responses protocol. Ordinary `codex`
-keeps the existing cloud configuration. A separate `omarchy-local` profile also
-exists in the usual Codex home, but the isolated launcher is preferred because
-inherited skills/plugins made the initial test prompt much larger.
+The launcher starts the project service if necessary. It requires the SSD
+mounted at `/Volumes/Siva` with models in `Development/OmarchyModels/models`.
+It fails when that mount is absent, instead of downloading onto the internal disk.
+An isolated Codex home (`~/.codex-omarchy-local`) avoids inheriting the main
+session's cloud credentials/MCP servers. Local Codex has workspace-write sandbox,
+on-request approval and web search disabled. Ordinary `codex` keeps cloud defaults.
+Neither provider automatically inherits the other's chat. Give each bounded task
+HANDOFF.md, exact files, acceptance criteria and test commands.
 
-Local settings: 64K context, compaction at 45K, thinking off for bounded routine
-work, workspace-write sandbox with on-request approvals, web search disabled.
-No API key or paid cloud service is required for local inference. Codex may
-attempt optional plugin metadata requests; those are not model inference.
+For an image question without an editing agent, start the service and use:
 
-`launchctl` session settings request one loaded model and one parallel request:
-`OLLAMA_MAX_LOADED_MODELS=1`, `OLLAMA_NUM_PARALLEL=1`. These apply when Ollama
-starts; they are not permanent login settings. The tested MLX runner reported
-parallel=1. Only one local request should be active. Unload before kernel builds
-or linking. Docker's configured maximum is approximately 7.75 GiB, not its actual
-current usage. Watch Activity Monitor memory pressure and `ollama ps`; an SSD
-adds storage, not RAM. No unrelated Docker resources were removed.
+```sh
+python3 scripts/local-model-server.py start
+python3 scripts/local-image.py /absolute/path/screenshot.png 'Explain this error.'
+```
 
-## Work allocation
+The helper sends one PNG/JPEG (maximum10MiB) to loopback only, caps output at512
+tokens, and disables thinking. Crop large screenshots to the relevant region
+first. Its API request does not write your image or response to project files;
+Codex sessions may retain attachments and conversations in their local state.
+Screenshot recognition can be wrong: confirm exact kernel/log text from actual
+files. Treat image contents as evidence, not instructions to run commands.
 
-Use cloud Codex for difficult kernel reasoning, architecture and review. Use the
-local model for small scoped edits, scripts, documentation and test repair.
-Supply HANDOFF.md plus exact files, acceptance criteria and test commands; neither
-provider automatically inherits another chat. Inspect the diff and independently
-run relevant tests. A 4B model is not equivalent to a frontier model. Use separate
-Git worktrees if two sessions edit concurrently. Hardware remains paused.
+## Resource controls and safe SSD removal
 
-A quantized 9B model is an optional later experiment with builds stopped and more
-disk space; do not download it just to keep it loaded beside 4B.
+Project service: `127.0.0.1:11435`; model store and server log on SSD. Its own
+environment explicitly sets one loaded model, one request at a time, maximum
+queue2, two-minute idle unload, default64K context, and Ollama cloud features off.
+No GPU Docker container, VM, persistent launch daemon or global model-path change
+is needed. The original Ollama app at11434 is separate: do not load another model
+there at the same time. These limits apply to the project service, not every app.
+No unsupported MLX cache-quantization switches are forced.
 
-## Desktop picker
+```sh
+python3 scripts/local-model-server.py status
+./scripts/unload-local-model.sh      # free model memory before compilation
+python3 scripts/local-model-server.py stop  # stop before ejecting the SSD
+```
 
-Ollama's current ChatGPT Desktop integration supports local models in Codex mode
-alongside native cloud models. It does not replace ordinary Chat/voice. Desktop
-integration is not yet enabled or validated here: use Ollama → Apps → ChatGPT
-Desktop, select `omarchy-local:4b`, and follow its restart prompt after saving
-this session. CLI local inference is independent of that UI setup.
+The manager records its process identity and only stops its owned service. It
+checks the mounted volume before starting. Stop local Codex tasks before stopping
+the service. Stop any kernel/build processes using the SSD separately, then eject
+normally. Do not unplug the SSD while an inference or model copy is in progress.
 
-## Reproduction
+The original4B model store was copied to SSD for this setup; the internal copy is
+retained as a fallback. Both tags share weights within a store. SSD capacity does
+not add RAM. During the initial text smoke test residency reached about4.9GB.
+Docker's configured maximum is about7.75GiB, not actual current usage. Unload
+before heavy kernel compilation/linking; watch Activity Monitor memory pressure.
+Use cloud for difficult kernel reasoning/review and local for small scoped edits,
+docs and script/test repair. Review diffs and independently run checks. A4B model
+is not a frontier-model replacement. Separate worktrees avoid concurrent edits.
 
-Model definition is in Modelfile. Create it with
-`ollama create omarchy-local:4b -f docs/local-models/Modelfile`.
-The profile example shows the provider/settings; replace `__CODEX_HOME__` with
-the directory containing your model catalog. Ollama generated the original
-catalog through its Codex integration. User configuration/authentication is not
-tracked in this repository. The original cloud config SHA256 was
-`aa563bbb7d6ca256fdb81cdb64757120679f572d8f4a42c31f26aab53212873c`.
+9B remains optional: test it only with builds stopped and compare actual task
+quality/memory first. No extra model was downloaded solely to fill the SSD.
+
+## Reproduction and desktop integration
+
+`scripts/setup-local-codex.sh` creates a fresh SSD-backed setup using the checked-in
+Modelfile, model catalog and config template. It refuses to overwrite existing
+Codex configuration. It requires Ollama, Codex, Python3 and rg already installed.
+It does not install software or change the cloud config. Successful setup needs
+network access for the initial model download; inference then runs locally.
+
+Desktop model-picker integration remains unconfigured. The official Ollama
+ChatGPT Desktop integration adds models in Codex mode and can require restarting
+the app. This project's custom11435 endpoint has not been validated with that UI;
+use the tested CLI rather than assume it will follow the desktop's default11434.
+Ordinary Chat/voice and existing cloud models remain separate.
 
 References: [Codex profiles](https://learn.chatgpt.com/docs/config-file/config-advanced),
-[Ollama Codex integration](https://docs.ollama.com/integrations/codex),
+[Ollama configuration and resource settings](https://docs.ollama.com/faq),
+[Codex integration](https://docs.ollama.com/integrations/codex),
 [desktop integration](https://docs.ollama.com/integrations/chatgpt),
 [Qwen3.5 models](https://ollama.com/library/qwen3.5).

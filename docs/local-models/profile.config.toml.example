@@ -11,7 +11,7 @@ model_catalog_json = "__CODEX_HOME__/models.json"
 
 [model_providers.ollama-launch]
 name = "Ollama"
-base_url = "http://127.0.0.1:11434/v1/"
+base_url = "http://127.0.0.1:11435/v1/"
 wire_api = "responses"
 
 [projects."/private/var/folders/tv/tdjkl6b95m7gfx22s3pc5npm0000gn/T/omarchy-local-smoke-0anogfmb"]

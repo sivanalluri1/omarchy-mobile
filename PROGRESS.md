@@ -735,3 +735,24 @@ is offline-validated, not yet hardware-validated; desktop remains paused.
 
 See docs/local-models/README.md and smoke-test.md. No hardware operation,
 Docker cleanup or kernel build occurred during this setup.
+
+### SSD-backed multimodal local model setup
+
+- [x] Confirm /Volumes/Siva is mounted (about 1 TB free); keep hardware work paused.
+- [x] Copy the existing 4B store to Development/OmarchyModels; SHA256-verify all
+  740 copied files. Retain the internal fallback; no unrelated data removed.
+- [x] Add an isolated loopback service on port 11435 with SSD model/log paths,
+  cloud features disabled, one loaded model/request, queue two and 2-minute idle
+  unload. No new VM/container or persistent launch service.
+- [x] Validate actual Codex image input and the standalone image helper with a
+  synthetic red-left/blue-right two-shape fixture. Observed 4.2 GB, GPU/MLX,
+  64K context and 40% system memory free during this small test.
+- [x] Check absent-store/stale-PID guards, launch, unload, stop and auto-start.
+- [x] Keep cloud defaults/auth unchanged; unload and stop project service after
+  tests. Tablet was not accessed, built for or flashed during this setup.
+
+Initial image attempts were stopped because the SSD copy was incomplete and a
+fixture path was incorrect; neither was counted as a pass. Final validation used
+the verified SSD store and the checked-in actual image. This is a limited visual
+smoke check, not an OCR/complex-screen accuracy benchmark. See
+`docs/local-models/multimodal-test.json` and the updated usage guide.

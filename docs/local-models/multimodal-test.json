@@ -1,0 +1,26 @@
+{
+  "model": "omarchy-local:4b",
+  "endpoint": "http://127.0.0.1:11435/v1/",
+  "store": "/Volumes/Siva/Development/OmarchyModels/models",
+  "copied_files_sha256_verified": 740,
+  "codex_image_response": "There are two colored shapes shown: a red square on the left and a blue square on the right.",
+  "direct_api_image_response": "2, red and blue",
+  "observed_loaded_gb": 4.2,
+  "processor": "100% GPU",
+  "runner": "mlx",
+  "context_cap": 65536,
+  "reported_system_memory_free_percent": 40,
+  "scope": "Synthetic two-shape recognition only; not OCR, complex UI, or kernel quality benchmark",
+  "checks": [
+    "Codex image input over local Responses API",
+    "standalone local image helper",
+    "SSD copy hashes",
+    "absent store guard",
+    "stale PID guard",
+    "unload empties model list",
+    "owned server stop",
+    "launcher auto-start and CLI version",
+    "cloud default hash unchanged"
+  ],
+  "hardware_access": false
+}

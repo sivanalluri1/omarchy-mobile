@@ -1,5 +1,4 @@
 #!/bin/sh
 set -eu
-ollama stop omarchy-local:4b
-ollama stop qwen3.5:4b
-ollama ps
+project_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+python3 "$project_root/scripts/local-model-server.py" unload
