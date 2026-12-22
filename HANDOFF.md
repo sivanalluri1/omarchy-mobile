@@ -1,5 +1,27 @@
 # Current handoff
 
+## Latest actual hardware result — touch still FAILS
+
+The candidate bc5523b647096bc12d35f131b23acfe20e1fa25271d98d26b7012e24e92ec010
+was successfully flashed BOOT-only through matched read-only PIT/normal Heimdall.
+Native SSH verified all five critical hashes, board-specific80-byte profile,
+82 RO nodes and RAM-only mounts. BUT no valid idle frames appeared;64 rejected
+80-byte reports were logged. No human touch trial or GPU firmware staging followed.
+The detached180-second recovery worker was observed, and USB returned to Lineage
+Recovery. ADB is currently unauthorized; owner asked to enable ADB and reconnect.
+Post-recovery readback is pending. Never mark the report fix or desktop passed.
+
+Raw native state is private/input-graphics-audit/native-touch-*.log/txt, runtime
+FDT native-touch-runtime.dtb, GPIO/DRM state native-graphics-baseline.txt. Runtime
+panel enable GPIO and inherited reset GPIO both reference tlmm8 (phandle0x3c).
+Panel deferred; no DRM nodes. Actual touch and panel issues need further evidence.
+Vendor SPI uses separately allocated RX buffer; port receives at scratch+3.
+Investigate alignment/transport and add only bounded raw-data diagnostics with
+full integrity validation. Do not change checksums or silently allow bad frames.
+Current installed BOOT is the failed-input candidate; safe thermal baseline for
+rollback remains pre-touch-readbacks/boot.img (8024cf44…). Root diagnostic itself
+booted and its temperature stayed29.6–29.7C; charging remains unqualified.
+
 ## In-progress mainline input/graphics task
 
 Owner requests graphics/input checks and fixing touch checksum errors using both

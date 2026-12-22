@@ -1,0 +1,25 @@
+{
+  "boot_flash_exit": 0,
+  "native_boot_candidate_sha256": "bc5523b647096bc12d35f131b23acfe20e1fa25271d98d26b7012e24e92ec010",
+  "board_80_byte_profile_selected": true,
+  "five_native_hashes_verified": true,
+  "nonvolatile_nodes_ro": 82,
+  "idle_observation": [
+    "READY name=Himax Touchscreen x=0..1199 y=0..1999 seconds=10",
+    "RESULT downs=0 ups=0 moves=0 frames=0 max_active=0 longest_active_frames=0 remaining=0 dropped=0 out_of_bounds=0 x_min=2147483647 x_max=-2147483648 y_min=2147483647 y_max=-2147483648"
+  ],
+  "invalid_report_messages_after_idle": 64,
+  "first_errors": [
+    "[    2.232028] Himax-hx83102e-TS spi6.0: Invalid touch report (80 bytes)",
+    "[    3.340068] Himax-hx83102e-TS spi6.0: Invalid touch report (80 bytes)",
+    "[    4.446164] Himax-hx83102e-TS spi6.0: Invalid touch report (80 bytes)"
+  ],
+  "touch_fix_validated": false,
+  "operator_interaction_trial_started": false,
+  "gpu_firmware_staged_on_tablet": false,
+  "graphics_runtime_state": "No DRM devices; panel enable GPIO deferred; firmware not yet loaded",
+  "recovery_deadline_worker_armed_and_observed": true,
+  "lineage_usb_seen_after_deadline": true,
+  "post_recovery_hashes_verified": false,
+  "next_step": "Raw report diagnostic / transport comparison; keep checksum and zero-frame rejection enabled"
+}

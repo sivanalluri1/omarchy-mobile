@@ -866,3 +866,18 @@ needed for final current observation. See touch-offline-validation.json.
 
 Candidate and rollback images remain private on SSD. Public evidence:
 `docs/build-records/input-graphics/touch-candidate-validation.json`. No flash yet.
+
+### First extended-report hardware trial: FAILED input admission
+
+BOOT-only flash exited0; corrected80-byte compatible and all five native hashes
+verified with82 RO nodes/RAM-only mounts. However the ten-second idle observer
+received no frames and the boot log contained64 invalid80-byte report rejections.
+No operator finger trial or GPU firmware load was started. The source mismatch
+was real, but extending the frame did NOT by itself resolve the runtime fault.
+The detached180-second recovery worker was observed and Lineage USB returned;
+post-return root ADB/hash verification awaits owner enable/reconnect.
+
+Keep touch and desktop unchecked. Next diagnostic must capture bounded raw frame
+contents and compare the actual SPI transport with the pinned vendor driver;
+do not suppress rejection or accept a guessed format as a pass. See
+`docs/build-records/input-graphics/touch-first-hardware-trial.json`.
