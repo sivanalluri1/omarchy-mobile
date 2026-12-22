@@ -16,7 +16,7 @@ in Lineage Recovery. No userdata/super/firmware/calibration write occurred.
 Normal boot currently selects the headless mainline diagnostic, not Android.
 
 Twenty native TBAT samples30.2C exactly match each raw ADC value through the
-board's23-pair lookup. The independently labelled gauge reads40.3–40.4C.
+board's23-pair lookup. The independently labelled gauge reads40.2–40.4C.
 Recovery TBAT29.9C before/30.1C afterward. Kernel7.3.3-gta4xlve, systemd/udev/
 recovery/storage guard active,82 nonvolatile block nodes RO, no internal mounts.
 Public evidence: docs/build-records/temperature/hardware-validation.json.

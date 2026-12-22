@@ -30,7 +30,7 @@ booted7.3.3-gta4xlve with pinned-key USB SSH, active diagnostic/udev/recovery/gu
 services, all82 nonvolatile block nodes read-only and no internal filesystems
 mounted. All five native critical hashes matched the expected candidate/baseline.
 
-Twenty samples report TBAT30.2C and gauge40.3–40.4C. Every TBAT value exactly
+Twenty samples report TBAT30.2C and gauge40.2–40.4C. Every TBAT value exactly
 matches signed integer interpolation of its own raw ADC code through the board's
 23-pair lookup table. The gauge is explicitly labelled
 `SM5714 SRAM sensor (not battery thermistor)` and uses milli-Celsius; TBAT uses

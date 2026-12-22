@@ -789,7 +789,7 @@ resume with read-only USB check. Temperature test and desktop remain pending.
 - [x] Boot corrected7.3.3 kernel; verify pinned SSH, four services,82 RO block
   nodes, RAM-only mounts and all five native critical partition digests.
 - [x] All20 battery samples exactly match the board ADC lookup:30.2C battery,
-  separately labelled gauge40.3–40.4C. No offset correction was applied.
+  separately labelled gauge40.2–40.4C. No offset correction was applied.
 - [x] Return to Lineage Recovery/root ADB; verify corrected BOOT digest and
   unchanged DTBO/recovery/vbmeta/vbmeta_system. Recovery TBAT29.9C before/30.1C after.
 - [x] Reject four altered evidence fixtures; preserve public summary/private logs.
