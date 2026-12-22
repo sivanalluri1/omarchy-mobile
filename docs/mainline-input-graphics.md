@@ -26,3 +26,15 @@ a630_gmu.bin and board a615_zap.mbn. Historical vendor a618_gmu.bin is not proof
 of equivalence to a630_gmu.bin. Own-device signed segments must stay unchanged;
 use format-checked established tooling and pinned provenance, with no security
 policy workaround. Mainline firmware/module/DRM checks precede desktop claims.
+
+GPU firmware preparation: the own-device apnhlos backup yielded a615_zap metadata
+and three segments. All four hashes match our historical inventory. ELF segment
+sizes and metadata layout were checked. The mainline MDT loader supports split
+payloads and derives .bNN names from the requested basename; the metadata is
+copied byte-for-byte to the requested a615_zap.mbn name, with unchanged segments.
+No signed contents or trust policy is altered; authentication has not yet been
+observed on hardware. a630 SQE/GMU and license were retrieved from linux-firmware
+release20260221, pinned commit599764611a8ac213c6aa6dad17c941c2f46b53cb.
+The actual a630_gmu.bin is provided; vendor a618_gmu.bin is not substituted.
+Payloads remain private on SSD. This is an offline preparation pass, not a GPU
+runtime pass. Manifest: docs/build-records/input-graphics/gpu-firmware-preparation.json.

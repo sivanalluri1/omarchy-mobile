@@ -814,3 +814,16 @@ See docs/build-records/temperature/hardware-validation.json.
 - [ ] Provision/validate mainline graphics firmware and DRM independently.
 
 See docs/mainline-input-graphics.md. Desktop integration remains paused.
+
+### Graphics firmware preparation milestone (offline only)
+
+- [x] Extract own a615_zap MDT/segments from read-only verified apnhlos backup;
+  all four digests match historical inventory. Check ELF segment sizes/layout.
+- [x] Confirm mainline split-loader naming and stage byte-identical MDT as the
+  requested .mbn with unchanged .bNN data. No re-signing, bypass or payload edits.
+- [x] Fetch exact a630 SQE/GMU from linux-firmware pinned release20260221/commit;
+  record hashes/license provenance, with no guessed a618-to-a630 substitution.
+- [ ] Verify loader acceptance/DRM/render behavior on actual mainline hardware.
+
+Private firmware stage remains on SSD. No tablet firmware/partition write in this
+preparation. See docs/build-records/input-graphics/gpu-firmware-preparation.json.

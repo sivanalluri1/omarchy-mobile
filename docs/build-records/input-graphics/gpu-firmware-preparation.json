@@ -1,0 +1,87 @@
+{
+  "upstream": {
+    "repository": "https://kernel.googlesource.com/pub/scm/linux/kernel/git/firmware/linux-firmware",
+    "reference": "refs/tags/20260221",
+    "commit": "599764611a8ac213c6aa6dad17c941c2f46b53cb",
+    "files": [
+      {
+        "source": "qcom/a630_sqe.fw",
+        "bytes": 34188,
+        "sha256": "1c21b527d9183487cc550dabbb3f43e555df5a977a461934fc61f0635a9aa90c"
+      },
+      {
+        "source": "qcom/a630_gmu.bin",
+        "bytes": 32768,
+        "sha256": "da8d9b1b1f5c1a0b311f32567093b4828f3c80031dd8435f91ac13c664e173a6"
+      },
+      {
+        "source": "LICENSE.qcom",
+        "bytes": 13962,
+        "sha256": "be904cd28cb292b80cdb6cf412ab0d9159d431671e987ad433c1f62e0988a9bc"
+      }
+    ]
+  },
+  "own_source": "fresh verified apnhlos partition backup",
+  "extraction_tool": "mtools4.0.48-1",
+  "signed_zap_byte_transform": "none; .mdt byte-identical copy under loader-requested .mbn name plus unchanged .bNN segments",
+  "mainline_split_loader_source": "drivers/soc/qcom/mdt_loader.c: qcom_mdt_bins_are_split / mdt_load_split_segment",
+  "elf_segments": [
+    {
+      "index": 0,
+      "file_bytes": 148,
+      "memory_bytes": 0,
+      "offset": 0,
+      "metadata_segment": false
+    },
+    {
+      "index": 1,
+      "file_bytes": 6712,
+      "memory_bytes": 8192,
+      "offset": 4096,
+      "metadata_segment": true
+    },
+    {
+      "index": 2,
+      "file_bytes": 1984,
+      "memory_bytes": 1984,
+      "offset": 12288,
+      "metadata_segment": false
+    }
+  ],
+  "staged_files": [
+    {
+      "target": "qcom/a630_gmu.bin",
+      "bytes": 32768,
+      "sha256": "da8d9b1b1f5c1a0b311f32567093b4828f3c80031dd8435f91ac13c664e173a6"
+    },
+    {
+      "target": "qcom/a630_sqe.fw",
+      "bytes": 34188,
+      "sha256": "1c21b527d9183487cc550dabbb3f43e555df5a977a461934fc61f0635a9aa90c"
+    },
+    {
+      "target": "qcom/sm7125/gta4xlve/a615_zap.b00",
+      "bytes": 148,
+      "sha256": "ee96dc28c5ff4259f50fbcd068389de56a8f233a1f150976a101fed5d1d279fe"
+    },
+    {
+      "target": "qcom/sm7125/gta4xlve/a615_zap.b01",
+      "bytes": 6712,
+      "sha256": "12741a1de0b1dab1e4a65ba4906966f1233d9ab9627255fa270f6e33c05827f4"
+    },
+    {
+      "target": "qcom/sm7125/gta4xlve/a615_zap.b02",
+      "bytes": 1984,
+      "sha256": "61be42f041eb6051eb9f56beb1f98ed97ab21faf2ef2df6b9151ba1a46aae878"
+    },
+    {
+      "target": "qcom/sm7125/gta4xlve/a615_zap.mbn",
+      "bytes": 6860,
+      "sha256": "6580bc90786aadfc0726410e47ec319a0e4ef562f68268ad3eb6396322ee67bd"
+    }
+  ],
+  "all_zap_payloads_byte_identical": true,
+  "firmware_authentication_verified": false,
+  "hardware_gpu_tested": false,
+  "tablet_firmware_written": false
+}
