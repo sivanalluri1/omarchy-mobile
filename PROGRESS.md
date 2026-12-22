@@ -721,3 +721,17 @@ No additional partition was targeted. The owner explicitly paused hardware work
 and requested local-model/Codex setup. See HANDOFF.md for exact private logs,
 backups/candidates, source commits and resume steps. Temperature source correction
 is offline-validated, not yet hardware-validated; desktop remains paused.
+
+### Local model environment ready; tablet work stays paused
+
+- [x] Verify Apple M4/16 GiB resources and existing Ollama/Codex installation.
+- [x] Download Qwen3.5-4B (4.0 GB MLX) and create a 64K-context project tag.
+- [x] Configure isolated local Codex home/launcher, preserving cloud default/auth.
+- [x] Exercise local shell/edit/test tools on an isolated conversion fixture;
+  independently verify all three tests pass. Record mistakes and practical limits.
+- [x] Add reproducible config/catalog, launch/unload scripts and operating guidance.
+- [ ] Optional desktop model-picker integration (requires app setup/restart).
+- [ ] Optional 9B comparison with sufficient disk/memory and builds stopped.
+
+See docs/local-models/README.md and smoke-test.md. No hardware operation,
+Docker cleanup or kernel build occurred during this setup.

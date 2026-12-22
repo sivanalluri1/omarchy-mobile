@@ -48,3 +48,10 @@ models. Codex supports profile files at `~/.codex/<name>.config.toml`, not legac
 nested profile tables. Keep cloud defaults/auth intact. Local work should use a
 bounded context, one loaded model and shared Git/docs; no implicit shared chat
 history or automatic cloud quota fallback should be claimed.
+
+Local setup completed: use `scripts/codex-local.sh` (isolated
+`~/.codex-omarchy-local`), not the cloud-default CLI. Qwen3.5-4B MLX tag
+`omarchy-local:4b`, 64K context, local Responses API; independent three-test
+smoke check passed. See docs/local-models for reproduction and limits. Desktop
+picker integration remains optional/unconfigured. Unload model before builds
+with `scripts/unload-local-model.sh`. Cloud default config hash was preserved.

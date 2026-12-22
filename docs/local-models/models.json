@@ -1,0 +1,38 @@
+{
+  "models": [
+    {
+      "base_instructions": "",
+      "context_window": 65536,
+      "default_reasoning_level": "none",
+      "default_verbosity": "low",
+      "display_name": "Omarchy local Qwen3.5 4B",
+      "experimental_supported_tools": [],
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "priority": 0,
+      "shell_type": "default",
+      "slug": "omarchy-local:4b",
+      "support_verbosity": true,
+      "supported_in_api": true,
+      "supported_reasoning_levels": [
+        {
+          "description": "Turn thinking off",
+          "effort": "none"
+        },
+        {
+          "description": "Greater thinking depth for complex tasks",
+          "effort": "high"
+        }
+      ],
+      "supports_parallel_tool_calls": false,
+      "supports_reasoning_summaries": false,
+      "truncation_policy": {
+        "limit": 10000,
+        "mode": "bytes"
+      },
+      "visibility": "list"
+    }
+  ]
+}
