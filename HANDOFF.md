@@ -19,6 +19,13 @@ Samsung Download Mode. Await owner entering Download Mode manually for the
 reviewed BOOT-only update. No tablet partition was written during this preflight.
 See docs/build-records/temperature/resume-recovery-verification.json.
 
+Latest installation attempt: tool failed at USB open before starting any session
+or BOOT upload. Read-only PIT queries fail likewise. Debug USBDeviceOpen error
+0xe00002d8 is kIOReturnNotReady in the installed macOS SDK; not a permission or
+signature rejection. No new partition write began. Owner has been asked to
+restart Samsung Download Mode and reconnect its cable. Await "ready", then
+confirm read-only access first. See resume-usb-blocker.json.
+
 The older unknown/failed-flash notes below describe the state before this check.
 
 ## Important tablet state to repair on resume

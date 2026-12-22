@@ -776,3 +776,8 @@ Recovery verification milestone: all five critical partition digests match the
 saved pre-fix inventory; fresh paired battery/ADC/gauge samples captured. The
 corrected BOOT still needs installation. Software bootloader reboot selected a
 different USB mode; awaiting manual Samsung Download Mode. No write occurred.
+
+BOOT installation currently blocked before USB session/upload: libusb-99,
+USBDeviceOpen0xe00002d8 (SDK kIOReturnNotReady). Read-only PIT queries fail the
+same way. No new write began. Await physical Download Mode restart/reconnect;
+resume with read-only USB check. Temperature test and desktop remain pending.

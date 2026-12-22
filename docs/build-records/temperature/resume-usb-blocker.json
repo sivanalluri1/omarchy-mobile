@@ -1,0 +1,16 @@
+{
+  "phase": "BOOT-only candidate installation",
+  "flash_exit": 1,
+  "failure_stage": "USB device open, before session or upload",
+  "libusb_error": -99,
+  "darwin_usb_device_open_error": "0xe00002d8",
+  "sdk_symbol": "kIOReturnNotReady",
+  "read_only_pit_query_succeeded": false,
+  "boot_upload_started": false,
+  "tablet_partition_write_started": false,
+  "security_rejection_observed": false,
+  "last_verified_boot": "pre-fix baseline, checked in Lineage Recovery",
+  "next_step": "Restart Samsung Download Mode and reconnect USB; confirm read-only access before flash",
+  "temperature_hardware_test_complete": false,
+  "desktop_integration_allowed": false
+}
