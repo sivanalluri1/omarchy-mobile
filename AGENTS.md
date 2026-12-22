@@ -1,8 +1,9 @@
 # Project collaboration
 
-Read HANDOFF.md first, then the latest PROGRESS.md/PLAN.md entries. Current owner
-instruction pauses tablet work and switches focus to local model setup. Do not
-invoke adb, heimdall, tablet SSH or flashing while hardware work is paused.
+Read HANDOFF.md first, then the latest PROGRESS.md/PLAN.md entries. The owner
+has resumed tablet work: verify BOOT and complete temperature validation before
+desktop integration. Use both cloud and local models for bounded reviewed tasks.
+Only normal supported flashing/recovery is authorized; preserve boot trust policy.
 
 Keep source, tests and public evidence in Git; commit/push successful milestones
 as the owner requested. Private images, keys, firmware/calibration/identity data

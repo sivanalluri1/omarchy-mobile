@@ -756,3 +756,18 @@ fixture path was incorrect; neither was counted as a pass. Final validation used
 the verified SSD store and the checked-in actual image. This is a limited visual
 smoke check, not an OCR/complex-screen accuracy benchmark. See
 `docs/local-models/multimodal-test.json` and the updated usage guide.
+
+### Tablet work resumed: BOOT verification before temperature test
+
+- [x] Owner explicitly resumed hardware work using both cloud and local models.
+- [x] Mount SSD workspace and inspect saved logs: both upload attempts exited1;
+  retry failed to begin USB session. Current BOOT remains unverified.
+- [x] Detect Samsung Download Mode through normal Heimdall detection; no write.
+- [x] Complete bounded local-model collector review, independently assess its
+  suggestions and unload/stop local service afterward.
+- [ ] Read current BOOT and untouched critical partitions in Lineage Recovery.
+- [ ] Repair BOOT if needed, verify actual readback, finish ambient thermistor
+  hardware comparison and return to recovery before desktop integration.
+
+Awaiting attended recovery entry/ADB. See
+`docs/build-records/temperature/resume-preflight.md`.

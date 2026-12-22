@@ -2,9 +2,10 @@
 
 ## Owner's current request
 
-Tablet work is explicitly PAUSED. Owner disconnected the tablet and wants a local
-model/Codex setup to continue coding when cloud usage is limited. Do not access,
-flash, restart or otherwise change the tablet until the owner resumes that task.
+Owner resumed tablet development using cloud and local models. Verify the BOOT
+flash and complete the thermistor hardware test before desktop integration.
+Use the local model only for bounded reviewed analysis; actual-device evidence
+and supervising checks decide admission. The prior pause notes below are history.
 
 ## Important tablet state to repair on resume
 
