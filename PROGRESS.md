@@ -827,3 +827,16 @@ See docs/mainline-input-graphics.md. Desktop integration remains paused.
 
 Private firmware stage remains on SSD. No tablet firmware/partition write in this
 preparation. See docs/build-records/input-graphics/gpu-firmware-preparation.json.
+
+### Touch protocol helper/schema milestone
+
+- [x] Implement explicit board-compatible80-byte report, preserve generic56-byte
+  report handling, consume whole128-byte stack including corrupt-frame tails.
+- [x] Six production-helper tests pass, including every single-bit corruption,
+  all-zero input, size/null and diagnostic-tail cases; six thermistor tests still pass.
+- [x] Binding meta validation and full schema generation clean; patch source
+  reverse-check passes. Compile static bounded ARM64 evdev observer.
+- [ ] Full GCC14.2/W=1 kernel build and compiled-board validation (in progress).
+- [ ] Actual fixed-kernel idle/press/move/release and GPU dependency checks.
+
+This commits tested source, not a hardware pass. Tablet remains in recovery.

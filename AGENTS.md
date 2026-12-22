@@ -1,8 +1,8 @@
 # Project collaboration
 
 Read HANDOFF.md first, then the latest PROGRESS.md/PLAN.md entries. The owner
-has resumed tablet work: verify BOOT and complete temperature validation before
-desktop integration. Use both cloud and local models for bounded reviewed tasks.
+has resumed tablet work: BOOT/temperature validation passed; qualify mainline
+graphics/input and fix touch report errors before desktop integration. Use both cloud and local models for bounded reviewed tasks.
 Only normal supported flashing/recovery is authorized; preserve boot trust policy.
 
 Keep source, tests and public evidence in Git; commit/push successful milestones

@@ -1,0 +1,17 @@
+{
+  "helper_tests_passed": 6,
+  "existing_thermistor_helper_tests_passed": 6,
+  "binding_meta_valid": true,
+  "full_schema_generation_clean": true,
+  "full_kernel_build_complete": false,
+  "full_board_dt_validation_complete": false,
+  "hardware_touch_fix_tested": false,
+  "source_application_reverse_check_passed": true,
+  "static_evdev_observer_built": true,
+  "observer_sha256": "35993aa65e5b6fdd4b3c4e4c67f08fb45e1683fc7f86971e51e8dfb56b974a1a",
+  "profile": "board-specific extended80, generic56",
+  "spi_read_bytes": 128,
+  "spi_scratch_bytes": 131,
+  "model_review_scope": "public parser excerpt, independently checked against pinned vendor source",
+  "tablet_current_state": "unchanged Lineage Recovery"
+}

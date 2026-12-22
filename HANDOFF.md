@@ -1,5 +1,49 @@
 # Current handoff
 
+## In-progress mainline input/graphics task
+
+Owner requests graphics/input checks and fixing touch checksum errors using both
+models, committing/pushing milestones. Tablet currently in Lineage Recovery; no
+new input-fix candidate has yet been flashed. Touch source audit0a47b54 and GPU
+firmware preparation4929977 are committed/pushed. Actual recovery HX83102E has
+80-byte Samsung reports (56+24 SEC_PALM_FUNC), max10 points, IC/bin firmware0A0853
+match; mainline was checking56 bytes. Local model bounded review completed and
+was independently assessed; model service stopped before building.
+
+Pending patch/tests are in patches/mainline/input/7.3.3 and tests/test_himax_report.py.
+Six production-helper tests passed (legacy/extended/bit corruption/zero/size/tail).
+Board-specific compatible selects80 bytes; full128-byte stack consumed per read,
+checksum still covers exactly the report. Other generic formats remain56 bytes.
+New binding schema meta/full schema-generation checks passed after avoiding
+legacy compatibles already covered by trivial-touch.yaml. Full DT validation
+waits for build output. Runtime fix remains UNPROVEN.
+
+Patched build source is in Docker volume omarchy-p613-gate2-kernel-work at
+/work/src, build at /work/out. Current build container omarchy-p613-input-build
+uses native GCC14.2.0 with ARCH=arm64 W=1 -j4, matching original toolchain/flags.
+Earlier Clang and GCC-without-W=1 attempts were stopped, not counted as passes.
+Build log /Volumes/OmarchyGate2/logs/input-fix-build-gcc-w1.log. SSD source
+/Volumes/OmarchyGate2/source/linux-7.3.3 remains the baseline for diff generation;
+staged files /Volumes/OmarchyGate2/build/input-fix-source. Do not reapply patch
+blindly to Docker source (reverse-check first). Full compiler rebuild in progress.
+Static ARM64 read-only evdev probe built at build/input-probes-mainline on SSD;
+source native/mainline-touch-probe.c, no actual input trial yet.
+
+Fresh current recovery capture is running/written under private/input-graphics-audit/
+pre-touch-readbacks (check complete flag/log before packaging). GPU stage under
+private/input-graphics-audit/gpu-firmware-stage contains exact upstream SQE/GMU,
+byte-identical own ZAP MDT under requested.mbn filename and original.bNN segments.
+Manifest records pinned upstream release/commit and ELF/split-loader checks.
+No GPU runtime admission yet. Earlier native log has panel enable-GPIO deferred
+probe and GMU dependency pending: collect actual devices_deferred/DRM/GPIO state
+in next bounded native test instead of assuming firmware alone fixes graphics.
+
+Next: finish build/config/module/schema verification, prepare reviewed BOOT-only
+candidate with fresh backups and retained DTBO; commit/push offline success.
+Then attended normal Download Mode flash, actual idle/tap/drag/release checks
+with bounded RAM observer, firmware/DRM diagnostics and return to recovery.
+Keep storage guard, thermal monitoring, trusted recovery and private payload rules.
+
 ## Current owner goal and verified state
 
 Owner resumed tablet development using cloud and local models. BOOT verification
