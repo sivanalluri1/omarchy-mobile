@@ -1,0 +1,59 @@
+#!/bin/bash
+# SPDX-License-Identifier: MIT
+# Offline checks: package layout, safety settings and the radio preflight.
+set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+die() { echo "not ok - $*" >&2; exit 1; }
+r=$tmp/root
+./install "$r"
+for s in install bin/* test/all PKGBUILD; do bash -n "$s"; done
+
+unit=$r/usr/lib/systemd/system/rmtfs.service.d/10-gta4xlveu.conf
+[[ $(grep '^ExecStart=.' "$unit") == "ExecStart=/usr/bin/rmtfs -r -P -s" ]] || die "rmtfs must run read-only"
+grep -qx 'ExecStart=' "$unit" || die "packaged ExecStart not reset"
+[[ -z $(find "$r" -name '*.wants') ]] || die "a service is enabled"
+grep -qx 'AllowSuspend=no' "$r/usr/lib/systemd/sleep.conf.d/10-gta4xlveu-no-suspend.conf" || die "suspend allowed"
+grep -qx 'BOOT_METHOD=ram-only' "$r/usr/share/omamobile/device.conf" || die "boot method"
+grep -qx 'UFS_RW=""' "$r/usr/share/omamobile/device.conf" || die "writable partitions listed"
+if grep -q 'cset.*Amp Gain' "$r/usr/share/alsa/ucm2/Samsung/gta4xlve/HiFi.conf"; then die "amp gain changed"; fi
+
+# Radio preflight against a fake root
+check=$r/usr/lib/omamobile/gta4xlveu-radio-check
+f=$tmp/fake
+wcn=$f/usr/lib/firmware/ath10k/WCN3990/hw1.0
+own=$f/usr/lib/firmware/qcom/sm7125/gta4xlve
+mkdir -p "$wcn" "$own" "$f/dev/disk/by-partlabel"
+i=0
+for n in modemst1 modemst2 fsg fsc; do
+  i=$((i + 1))
+  mkdir -p "$f/sys/class/block/sdx$i"
+  echo 1 >"$f/sys/class/block/sdx$i/ro"
+  : >"$f/dev/sdx$i"
+  ln -s "../../sdx$i" "$f/dev/disk/by-partlabel/$n"
+done
+for x in "$wcn/firmware-5.bin" "$own/modem.mbn" "$own/wlanmdsp.mbn" "$wcn/board.bin"; do echo x >"$x"; done
+reject() { # MESSAGE: the preflight must fail and say this
+  if out=$("$check" "$f" 2>&1); then die "preflight accepted: $1"; fi
+  [[ $out == *"$1"* ]] || die "expected '$1', got: $out"
+}
+reject "not this model's Samsung board file"
+# Same checks with the pinned digest swapped for the fixture's
+fixture=$(sha256sum <"$wcn/board.bin" | cut -d' ' -f1)
+sed "s/^want=.*/want=$fixture/" "$check" >"$tmp/check"
+chmod +x "$tmp/check"
+check=$tmp/check
+"$check" "$f" || die "preflight rejected a good tree"
+echo x >"$wcn/board-2.bin.zst"
+reject "would override board.bin"
+rm "$wcn/board-2.bin.zst"
+echo 0 >"$f/sys/class/block/sdx3/ro"
+reject "partition fsg is not read-only"
+echo 1 >"$f/sys/class/block/sdx3/ro"
+mv "$own/wlanmdsp.mbn" "$wcn/"
+reject "wlanmdsp.mbn (WLAN firmware read by the modem)"
+mv "$wcn/wlanmdsp.mbn" "$own/"
+rm "$wcn/firmware-5.bin"
+reject "ath10k feature list"
+echo "ok - omamobile-device-gta4xlveu"

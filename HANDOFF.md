@@ -50,9 +50,9 @@ recovery or Download Mode.
 | Touch | PASSED on mainline 7.3.3 (`8e67440d…`): 10s idle clean (0 events, 0 invalid reports); 70s gesture trial passed (`downs=16 ups=16 moves=774 frames=559 max_active=2 longest_active_frames=238 remaining=0 dropped=0 out_of_bounds=0`, 622 clean `spi6.0` IRQs, 0 invalid reports) |
 | Graphics | Display + Adreno 618 GPU + Hyprland PASSED on mainline 7.3.3 (`8e67440d…`): `panel-himax-hx83102` bound, `OpenGL ES 3.2 Mesa 26.3.2-arch1.1`, `Vendor: freedreno`, `Renderer: FD618`, `5000000.gpu` `active` with `1592` hardware `gpu-irq`s, 0 auth rejections, non-root `Hyprland 0.57.2` live on `DSI-1 1200x2000@60Hz` (RAM-only Arch rootfs, zero KGSL/Zink bridges) |
 | Recovery deadline | Detached recovery deadline verified across all trials; 5 critical partition hashes match (`boot` `8e67440d…`, `dtbo` `12146918…`, `recovery` `26aacf89…`, `vbmeta` `4f79fd04…`, `vbmeta_system` `55ed5925…`) |
-| Remoteprocs / Audio | `modem` (MPSS), `cdsp`, and `adsp` all authenticated and `running` from own-device firmware on mainline `7.3.3`; ALSA `card0: Galaxy Tab S6 Lite` + `wcd938x` + Headset Jack bound; `tas2562` speaker amps need `CONFIG_GPIO_SHARED_PROXY=y` (for shared GPIO94); `wlan0` (`ath10k_snoc`) needs `board-2.bin` + `rmtfs` |
-| Next milestone | Gate 4: assemble `gta4xlveu` Omamobile device package (Omamobile shell, `CONFIG_GPIO_SHARED_PROXY=y` for `tas2562`, `board-2.bin` + `rmtfs` for Wi-Fi, udev rules) and qualify daily-use peripherals |
-| Desktop | Never started on this mainline kernel; historical 4.14 passes do not transfer |
+| Remoteprocs / Audio | `modem` (MPSS), `cdsp`, and `adsp` all authenticated and `running` from own-device firmware on mainline `7.3.3`; ALSA `card0: Galaxy Tab S6 Lite` + `wcd938x` + Headset Jack bound; speaker amps and `wlan0` not working yet; corrected causes and fixes in [Gate 4 device package](docs/gate4-device-package.md) (do NOT add `board-2.bin`) |
+| Next milestone | Google: rebuild kernel with `patches/mainline/audio/7.3.3/0001` + `configs/mainline/gate4.config`, package BOOT-only candidate, Codex review; read Samsung `bdwlan.bin` (`a3b0033a…`) read-only from the tablet; then RAM-only speaker and Wi-Fi trial per the trial order in docs/gate4-device-package.md |
+| Desktop | Hyprland + foot ran from RAM on 7.3.3; the Omamobile shell has not been started on it |
 
 Installed MDSS-reset + panel-GPIO8 + diagnostic 0002 BOOT (100663296 bytes):
 `8e67440d5325b37d4c61ac34abccf102006429cd963d0ef1b2b67320aceaf9e9`.
@@ -78,7 +78,9 @@ Evidence: [temperature pass](docs/build-records/temperature/hardware-validation.
 [first touch failure](docs/build-records/input-graphics/touch-first-hardware-trial.json),
 [offline touch build](docs/build-records/input-graphics/touch-offline-validation.json).
 
-## Immediate task: recovery verification, then diagnostic 0002
+## Completed earlier task (history): diagnostic 0002
+
+Superseded by the Next milestone row above.
 
 1. Inspect mounted storage and tablet mode. Attach/mount the SSD workspace and
    start Docker only as needed. Restore normal recovery ADB through owner enable/

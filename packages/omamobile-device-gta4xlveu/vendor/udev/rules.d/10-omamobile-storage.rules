@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Second line behind the initramfs read-only guard (which sets the kernel's ro
+# flag): no non-root access to whole UFS LUNs, and nothing except userdata is
+# offered to desktop automounters.
+SUBSYSTEM=="block", KERNEL=="sd[a-z]", MODE="0000", ENV{UDISKS_IGNORE}="1"
+SUBSYSTEM=="block", KERNEL=="sd[a-z][0-9]*", ENV{ID_PART_ENTRY_NAME}!="userdata", ENV{UDISKS_IGNORE}="1"
+SUBSYSTEM=="bsg", MODE="0000"
+SUBSYSTEM=="scsi_generic", MODE="0000"

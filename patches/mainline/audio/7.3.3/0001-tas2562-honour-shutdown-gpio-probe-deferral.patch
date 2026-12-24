@@ -1,0 +1,24 @@
+Subject: [PATCH] ASoC: tas2562: honour probe deferral of the shutdown GPIO
+
+tas2562_parse_dt() returns -EPROBE_DEFER when the shutdown GPIO is not ready,
+but probe ignores it. The error pointer stays in sdz_gpio, the driver binds
+anyway and never releases the amplifier from shutdown, so every register
+access fails with -ENXIO. On gta4xlve both amplifiers share TLMM GPIO94
+through the shared-GPIO proxy, which makes the deferral routine.
+
+Only deferral is propagated: parse_dt also returns errors for optional slot
+properties it has already replaced with defaults, and boards rely on that.
+---
+--- a/sound/soc/codecs/tas2562.c	2026-12-24 15:35:28
++++ b/sound/soc/codecs/tas2562.c	2026-12-24 15:35:28
+@@ -751,7 +751,9 @@
+ 	/* Register default is 0x40400000, this is closest */
+ 	data->volume_lvl = (ARRAY_SIZE(float_vol_db_lookup) - 1) * 2;
+ 
+-	tas2562_parse_dt(data);
++	ret = tas2562_parse_dt(data);
++	if (ret == -EPROBE_DEFER)
++		return ret;
+ 
+ 	data->regmap = devm_regmap_init_i2c(client, &tas2562_regmap_config);
+ 	if (IS_ERR(data->regmap)) {

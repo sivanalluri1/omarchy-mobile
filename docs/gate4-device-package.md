@@ -1,0 +1,75 @@
+# Gate 4 device package: Wi-Fi, speakers and storage
+
+Status: offline source and tests only. Nothing here has run on the tablet.
+
+## Wi-Fi: corrected requirements
+
+The 2026-12-24 remoteproc record says Wi-Fi needs `board-2.bin` and `rmtfs`.
+Reading ath10k 7.3.3, rmtfs 1.3 and tqftpserv 1.3 changes that list:
+
+| Need | Why | State |
+| --- | --- | --- |
+| `ath10k/WCN3990/hw1.0/firmware-5.bin` | ath10k will not probe without it | Pinned linux-firmware copy in `downloads/ath10k-wcn3990/` on the SSD |
+| `qcom/sm7125/gta4xlve/wlanmdsp.mbn` | The modem fetches it through tqftpserv, which searches only the remoteproc firmware directory | Was staged in the ath10k directory; the staging tool moves it |
+| `tqftpserv` | Serves that file | Upstream package |
+| `rmtfs -r -P -s` | MPSS does not boot by itself; `-s` starts it, `-r` keeps modem writes in RAM | Upstream package plus our drop-in |
+| `ath10k/WCN3990/hw1.0/board.bin` | This model's calibration | **Missing**, see below |
+| No `board-2.bin` | ath10k tries it first. linux-firmware's copy has generic `qmi-board-id=ff` and `=67` entries that could replace our calibration | Preflight refuses it |
+
+The kernel's `qcom_pd_mapper` already covers sm7125 including `wlan_pd`, so the
+userspace pd-mapper is not used.
+
+`board.bin` is Samsung's `wlan/qca_cld/bdwlan.bin`, SHA256 `a3b0033a…`, the file
+the 4.14 prototype used. It lives in the vendor image inside `super`, which the
+saved readbacks do not include. The `bdwlan.*` files in the saved `apnhlos`
+image are different files (`bdwlan.bin` there is `902d380c…`); do not
+substitute them. Read it from the tablet, read-only, in Lineage Recovery and
+match the hash. If vendor has since changed, stop and review; do not edit the pin.
+
+    python3 scripts/stage-gate4-wifi-firmware.py --base <old stage> \
+      --firmware5 <firmware-5.bin> --board <bdwlan.bin> --out <new stage>
+
+`rmtfs.service` runs `gta4xlveu-radio-check` first and does not start the modem
+if any file is wrong or a modem partition is writable.
+
+## Speakers
+
+`tas2562_probe()` ignores the return value of `tas2562_parse_dt()`. When the
+shared reset GPIO94 was not ready, the deferral was lost and both amplifiers
+bound with an error pointer as their reset line. Loading `gpio-shared-proxy`
+later cannot repair that. The fix is both:
+
+- `patches/mainline/audio/7.3.3/0001-*`: retry the probe on deferral.
+- `configs/mainline/gate4.config`: build the proxy in, so a retry succeeds.
+
+The patched file compiles without warnings using the recorded build command, and
+`olddefconfig` changes only that one option. The full kernel was not rebuilt.
+
+The UCM profile covers speakers only, limited to -36 dB with amplifier gain
+untouched. Control names come from driver source and are unconfirmed on hardware.
+Separate open fault: the ADSP rejected AFE clock votes (`-22`, then `-110`) for
+`va_macro`. It may affect microphones and headset; its cause is not known.
+
+## Trial order
+
+1. Rebuild with the patch and config, check module ABI, package BOOT only, review.
+2. In recovery, read `bdwlan.bin` and stage firmware.
+3. RAM-only trial: both amplifiers probe with no `-ENXIO`; list the mixer
+   controls and compare with UCM; then a quiet left/right tone.
+4. Same boot: start `rmtfs`. Expect the `qmi chip_id … board_id …` line, then
+   `wlan0`, then a scan. Keep USB SSH and the recovery deadline throughout.
+
+## Proposed persistent root (not implemented)
+
+Recommend ext4 on `userdata`, with the installed kernel still in BOOT:
+
+- Writes: BOOT and `userdata` only. This erases all Android user data.
+- The initramfs guard keeps every other partition, and all whole-disk nodes,
+  read-only, selecting `userdata` by exact GPT name on the expected LUN.
+  Any mismatch means no writable device and a USB SSH rescue.
+- Calibration and identity partitions are never mounted.
+- Way back: unchanged Lineage Recovery, saved BOOT, then format data.
+
+Do this after Wi-Fi and speakers pass from RAM. It needs its own initramfs,
+VM test and review; the diagnostic guard stays as it is, and
+`device.conf` keeps `ram-only` with an empty write list until then.
