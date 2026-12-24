@@ -47,7 +47,7 @@ later cannot repair that. The fix is both:
 The patched file compiles without warnings using the recorded build command, and
 `olddefconfig` changes only that one option. The full kernel was not rebuilt.
 
-The UCM profile covers speakers only, set to -18 dB (tones were tested up to -12 dB) with amplifier gain
+The UCM profile covers speakers only, set to -12 dB (the loudest level tested) with amplifier gain
 untouched. Control names come from driver source and are unconfirmed on hardware.
 Separate open fault: the ADSP rejected AFE clock votes (`-22`, then `-110`) for
 `va_macro`. It may affect microphones and headset; its cause is not known.
@@ -76,7 +76,7 @@ Do this after Wi-Fi and speakers pass from RAM. It needs its own initramfs,
 VM test and review; the diagnostic guard stays as it is, and
 `device.conf` keeps `ram-only` with an empty write list until then.
 
-## Omamobile shell in RAM (built, not yet booted)
+## Omamobile shell in RAM (passed on the tablet 2026-12-24)
 
 Omamobile's published, signed packages plus our device package, run entirely
 from tablet RAM. Working files: `build/gate4-shell-root` on the SSD; prepared
@@ -98,5 +98,6 @@ root: Docker volume `omarchy-p613-gate4-shell-root`.
   libdisplay-info than the repositories now have.
 - `mise` and `updatedb` are not installed, so first boot reported those two steps.
 - The trial hands over with `systemctl --force soft-reboot`. The recovery timer
-  runs as `@deadline` so it survives; the storage guard restarts in the new root
-  and reboots to recovery if it fails. Both need checking on the tablet.
+  does not survive that, so the image starts its own 900 s timer. The storage
+  guard restarts in the new root and reboots to recovery if it fails.
+  `p613-deadline.service` must be removed for a persistent install.

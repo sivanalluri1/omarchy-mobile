@@ -1,0 +1,52 @@
+{
+  "result": "OMAMOBILE_SHELL_FROM_RAM_PASS",
+  "date": "2026-12-24",
+  "performed_by": "Claude Opus 5.6; no separate review was run",
+  "boot_sha256": "da4116e8c26fcbeda32fbb90f8f0f97ebcb57b22fe38cb03148fb05506ab83ce",
+  "image": {
+    "file": "shell.squashfs",
+    "bytes": 881979392,
+    "sha256": "84974c335d776e800cf3b395fa012135899cfb0cd3d0f73a0564ec2305878a8c",
+    "packages": 614,
+    "omarchy": "4.5.0-3",
+    "omamobile_shell": "0.2.181-1",
+    "hyprland": "0.57.0-3.7",
+    "mesa": "26.3.3 (Arch)"
+  },
+  "handover": "diagnostic systemd 262, systemctl --force soft-reboot to an overlay on squashfs in tmpfs; SSH back within about 10 s",
+  "storage": "82 UFS nodes, 0 writable before, after and during; guard service active in the new root",
+  "owner_reported": {
+    "home_screen_and_touch": true,
+    "opening_apps": true,
+    "swipe_gestures": true,
+    "on_screen_keyboard": true,
+    "smooth_movement": true,
+    "scale_1.6": "about right",
+    "sound": "heard, quiet, at full desktop volume with a -18 dB ceiling; not heard at 60%"
+  },
+  "wifi": "NetworkManager joined with the tablet's own MAC; verified HTTPS",
+  "battery_pct": 100,
+  "memory_mib": {
+    "total": 3433,
+    "available": 345,
+    "note": "root image and changes are held in RAM"
+  },
+  "faults_found": [
+    "recovery timer started as @deadline did not survive the switch; restarted by hand about 40 s after the new root came up. The image now starts its own (not yet booted)",
+    "PipeWire showed only Dummy Output: the DSP front end returns EINVAL until a backend is routed. Route moved into the UCM verb; fixed live",
+    "ufw failed on its IPv6 rules: the kernel lacks the ip6t rt match (CONFIG_IP6_NF_MATCH_RT); hl and limit matches are absent too",
+    "Bluetooth firmware qca/crbtfw32.tlv is missing",
+    "speaker ceiling raised to -12 dB after the trial; loudness not yet judged by owner"
+  ],
+  "not_tested": [
+    "suspend",
+    "headset",
+    "microphones",
+    "camera",
+    "Bluetooth",
+    "S Pen",
+    "unlock with PIN",
+    "long sessions"
+  ],
+  "post_return_hashes": "pending recovery ADB; the 11 partitions checked before this trial were unchanged after the earlier Wi-Fi trial"
+}

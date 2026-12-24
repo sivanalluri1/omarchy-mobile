@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: MIT
  * Explicit bounded diagnostic recovery deadline, RAM-root-only deployment.
- * 30-1800 s; start it as "@name" to survive a switch to a new root.
+ * 30-1800 s. It does not survive a switch to a new root, even as "@name".
  * Does not flash, mount or change persistent storage. Requires root on tablet.
  */
 #define _GNU_SOURCE

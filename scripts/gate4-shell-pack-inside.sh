@@ -21,7 +21,22 @@ ExecStart=/usr/lib/p613/storage-guard watch
 [Install]
 WantedBy=sysinit.target
 N
-systemctl --root=$T enable p613-storage-guard.service >/dev/null 2>&1
+install -Dm755 /w/deadline $T/usr/lib/p613/deadline
+install -Dm644 /dev/stdin $T/etc/systemd/system/p613-deadline.service <<'N'
+[Unit]
+Description=Return to recovery after 15 minutes (RAM trial only)
+DefaultDependencies=no
+Before=sysinit.target
+FailureAction=reboot-force
+RebootArgument=recovery
+[Service]
+Type=forking
+ExecStart=/usr/lib/p613/deadline 900
+[Install]
+WantedBy=sysinit.target
+N
+install -m644 /ucm/HiFi.conf $T/usr/share/alsa/ucm2/Samsung/gta4xlve/HiFi.conf
+systemctl --root=$T enable p613-deadline.service p613-storage-guard.service >/dev/null 2>&1
 chroot $T ufw allow in on usb0 to any port 67 proto udp >/dev/null 2>&1 || true  # saved; there is no live firewall here
 grep -q 'usb0 -p udp --dport 67 -j ACCEPT' $T/etc/ufw/user.rules
 rm -f /w/shell.squashfs

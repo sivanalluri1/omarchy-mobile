@@ -1,7 +1,8 @@
 #!/bin/bash
 # Attended RAM-only Omamobile shell trial. Run against the mainline diagnostic
 # boot; nothing is written to tablet storage. The recovery deadline (default
-# 900 s) returns the tablet to Lineage Recovery.
+# 900 s) returns the tablet to Lineage Recovery. It does not survive the root
+# switch, so the image starts its own 900 s one.
 # Optional: SSID_FILE and PSK_FILE; the values go over stdin into tablet RAM.
 set -euo pipefail
 G=/Volumes/OmarchyGate2 W=/Volumes/OmarchyGate2/build/gate4-shell-root K=/Volumes/OmarchyGate2/private/recovery-keys
@@ -40,4 +41,4 @@ fi
 echo '== switch'
 T 'sync; (sleep 1; systemctl --force soft-reboot >/run/p613/switch.log 2>&1) >/dev/null 2>&1 </dev/null &' || true
 for i in $(seq 1 60); do sleep 1; N true 2>/dev/null && { echo "shell root up after ${i} tries"; break; }; done
-N 'uname -r; systemctl is-system-running; ps -eo pid,args | grep "[@]deadline"; n=0; w=0; for r in /sys/class/block/sd*/ro; do n=$((n+1)); [ "$(cat $r)" = 1 ] || w=$((w+1)); done; echo "ufs_nodes=$n writable=$w"; systemctl is-active p613-storage-guard sddm; systemctl --failed --no-legend'
+N 'uname -r; systemctl is-system-running; pgrep -a deadline; n=0; w=0; for r in /sys/class/block/sd*/ro; do n=$((n+1)); [ "$(cat $r)" = 1 ] || w=$((w+1)); done; echo "ufs_nodes=$n writable=$w"; systemctl is-active p613-storage-guard p613-deadline sddm; systemctl --failed --no-legend'
