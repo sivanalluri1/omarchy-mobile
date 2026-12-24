@@ -18,11 +18,12 @@ live availability/state before continuing.
 
 Open `/Users/siva/Development/Omarchy`, select Google/Antigravity as the primary
 provider, and follow [the step-by-step guide and prompts](docs/T3-CODE-WORKFLOW.md).
-OpenCode handles bounded offline tasks; Codex reviews consequential milestones.
+OpenCode handles small offline tasks, Anthropic Claude scoped implementation or
+independent review, and Codex consequential milestone reviews.
 The owner removed the local model; Ollama is not part of the active workflow.
 Provider roles in documentation do not automatically change T3's model selection.
 
-- [Shared agent instructions](AGENTS.md) and [Google entry point](GEMINI.md)
+- [Shared agent instructions](AGENTS.md) and [Google entry point](GEMINI.md) and [Claude entry point](CLAUDE.md)
 - [Current handoff](HANDOFF.md), [plan](PLAN.md), [architecture](ARCHITECTURE.md), [progress](PROGRESS.md)
 - [Mainline input/graphics investigation](docs/mainline-input-graphics.md)
 - [Bounded input trial](docs/mainline-input-test-plan.md)

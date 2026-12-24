@@ -39,7 +39,7 @@ bounded RAM diagnostics do not require a wipe or a boot-trust policy change.
 Independent thermal monitoring stays bounded and attended. This is not charging,
 suspend, S Pen or a usable desktop qualification. No old4.14 successes transfer.
 
-Use Google as the hardware-session owner, bounded OpenCode offline workers and
-focused Codex review per docs/T3-CODE-WORKFLOW.md. Basic panel/DRM diagnostics can
+Use Google as the hardware-session owner, bounded OpenCode offline workers,
+Claude for assigned offline implementation/independent analysis, and focused Codex review per docs/T3-CODE-WORKFLOW.md. Basic panel/DRM diagnostics can
 be needed to resolve the touch-controller state; they do not establish a working
 GPU or authorize claiming desktop success without actual tests.

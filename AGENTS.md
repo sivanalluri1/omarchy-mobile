@@ -46,6 +46,10 @@ things. Preserve failed and incomplete trials as such.
   log parsers, focused tests, documentation and utilities with explicit files and
   acceptance checks. It does not run tablet commands, flash, format, control the
   shared kernel build, or inspect private keys/proprietary payload contents.
+- Anthropic Claude takes scoped offline implementation, deeper source analysis,
+  test work or an explicitly requested independent review. Use a separate
+  worktree for edits; return the diff, checks and uncertainties to Google. It
+  does not control the tablet, flashing, formatting or shared build outputs.
 - Codex reviews significant kernel/DT changes, candidate packaging, hardware test
   plans and milestone evidence. Default to a read-only review, with concise
   findings, required checks and remaining uncertainty. Do not send every command
@@ -53,7 +57,7 @@ things. Preserve failed and incomplete trials as such.
   for owner authorization already granted.
 
 These are operating instructions, not a provider-routing configuration. Select
-Google for the primary T3 thread. Use an explicitly selected OpenCode/Codex thread
+Google for the primary T3 thread. Use an explicitly selected OpenCode/Claude/Codex thread
 or supported cross-provider delegation for its assigned task. If unavailable,
 report that fact; do not silently route all work to Codex or claim another model
 was used. Do not reinstall or start Ollama/local models; the owner removed them.
@@ -66,7 +70,9 @@ a worktree alone does not isolate the SSD or Docker volumes. One kernel build at
 a time on this Apple M4 / 16 GiB host. Match recorded GCC/ARCH/W flags to avoid
 unnecessary full rebuilds; verify config and module ABI after changes.
 
-Give each worker an objective, exact files, constraints and acceptance commands.
+Use only the providers needed for the milestone; do not run duplicate reviews
+through every provider just to claim participation. Give each worker an
+objective, exact files, constraints and acceptance commands.
 The primary inspects the diff and verifies results before integration. Require
 reviews at consequential milestones, not after every tool call. Start short
 threads from a compact handoff instead of importing the entire old conversation.

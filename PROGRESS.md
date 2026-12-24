@@ -2,7 +2,8 @@
 
 ## Current status — T3 Code continuation
 
-Google/Antigravity is primary; OpenCode handles small offline tasks; Codex reviews
+Google/Antigravity is primary; OpenCode handles small offline tasks; Anthropic
+Claude takes scoped implementation/analysis or independent review; Codex reviews
 consequential milestones. Owner removed the local model and authorizes continued
 use of the dedicated tablet, including necessary previous OS/userdata replacement.
 The earlier pause is superseded. Read HANDOFF.md for the authoritative snapshot
@@ -951,3 +952,13 @@ Provider record for this documentation milestone: Codex performed the owner's
 explicit handoff-edit request. Google/OpenCode were not invoked; the changes
 establish their roles for the next explicitly selected T3 threads. No automatic
 provider routing or account configuration change is claimed.
+
+## Anthropic Claude provider added
+
+- [x] Add Claude to shared roles, current handoff, plan/architecture and T3 prompts.
+- [x] Add CLAUDE.md as a pointer to the shared project instructions.
+- [x] Keep Google as the sole primary/hardware owner; avoid redundant provider reviews.
+
+Documentation-only change performed by Codex at the owner's request. Claude was
+not invoked or configured by this change; select its connected provider in T3.
+Installed images, hardware state and unresolved diagnostic work are unchanged.

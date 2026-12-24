@@ -10,7 +10,8 @@ already granted permission. Preserve unique device material, normal boot trust
 and a recovery path. Full working rules are in [AGENTS.md](AGENTS.md).
 
 Select Google/Antigravity as the PRIMARY T3 thread. Use OpenCode's selected free
-model for bounded offline tasks and Codex for consequential reviews. No local
+model for small offline tasks, Anthropic Claude for scoped implementation/source
+analysis or independent review, and Codex for consequential reviews. No local
 model is required: owner removed it. These files do not configure T3's provider
 picker or promise automatic routing. See [workflow and prompts](docs/T3-CODE-WORKFLOW.md).
 

@@ -7,8 +7,8 @@ Open `/Users/siva/Development/Omarchy` in T3 Code. Use the existing checkout and
 project. Read AGENTS.md and HANDOFF.md first.
 
 Select your Google-connected provider (normally **Antigravity**) for the primary
-thread and choose a model your signed-in account actually exposes. OpenCode and
-Codex can remain connected. Do not start the work in a Codex thread and expect
+thread and choose a model your signed-in account actually exposes. OpenCode,
+Anthropic Claude and Codex can remain connected. Do not start the work in a Codex thread and expect
 these documents to move its requests to Google automatically.
 
 T3 is the interface to the agents. Each request uses the selected provider's
@@ -33,7 +33,8 @@ for this scope; ask only for missing information or required physical actions.
 Preserve unique device material, boot trust and recovery as AGENTS.md requires.
 
 Own the implementation, builds and hardware session. Use OpenCode for small
-bounded offline tasks and Codex for consequential reviews. Select their actual
+bounded offline tasks, Claude for scoped implementation/analysis or independent
+review, and Codex for consequential reviews. Select their actual
 provider/model explicitly; if T3 cannot delegate, prepare a separate thread task
 for that provider. Do not route routine work through Codex or claim unused models.
 
@@ -104,7 +105,34 @@ byte counts and identify uniform0xEC data. Preserve actual captured bytes; do no
 invent missing packets or infer functioning touch from a successful parser test.
 The primary must inspect/integrate the diff and verify the checks.
 
-## 5. Use Codex for focused milestone reviews
+## 5. Use Anthropic Claude for scoped implementation or independent review
+
+Select the **Claude** provider explicitly in T3, using the model available to your
+connected Anthropic account. Google remains primary; Claude is not automatically
+started by adding its name to these files. Use this role when it adds a useful
+second implementation/analysis perspective, not as a compulsory duplicate review.
+
+```text
+You are the Anthropic Claude worker/reviewer for this SM-P613 milestone.
+Read AGENTS.md, CLAUDE.md and the relevant HANDOFF.md/evidence sections.
+
+Assigned role: [offline implementation / source analysis / independent review].
+Task and allowed files: [one objective and explicit paths].
+Evidence: [specific public source, diff, manifests or sanitized log fixtures].
+Acceptance checks: [exact expected behavior and relevant commands].
+
+Use a separate worktree for edits. For review-only assignments, do not edit.
+Do not run ADB, Heimdall, tablet SSH, flashing, formats or shared kernel builds.
+Do not inspect private keys/proprietary binary contents or weaken integrity checks.
+Return the diff/commit reference, validation results, evidence-backed findings
+and unresolved questions to the Google primary. Do not claim a hardware pass.
+```
+
+The primary verifies and integrates implementation results. Choose a focused
+Claude or Codex review as the task needs; do not automatically send every change
+to both and consume two allowances for identical work.
+
+## 6. Use Codex for focused milestone reviews
 
 Open a **Codex** review thread with the specific diff/commit range, sanitized
 artifact manifests and concrete trial plan. A reviewer does not need this entire
@@ -131,7 +159,7 @@ owner authorization is already recorded in AGENTS.md.
 Google resolves findings and verifies the resulting milestone. Do not repeatedly
 ask Codex to approve unchanged facts or every individual tool command.
 
-## 6. Run one bounded milestone at a time
+## 7. Run one bounded milestone at a time
 
 The immediate sequence is:
 
@@ -168,7 +196,7 @@ Installed image versus built candidates:
 Next action / current tablet, services and mounts:
 ```
 
-## 7. Resume, switch providers or stop
+## 8. Resume, switch providers or stop
 
 For a fresh thread, paste this compact resume prompt:
 
@@ -176,7 +204,7 @@ For a fresh thread, paste this compact resume prompt:
 Read AGENTS.md and the latest HANDOFF.md, then only the relevant current progress
 and evidence. Summarize the installed image, last actual test, pending check and
 next action in a few lines. Inspect live devices/resources before acting, then
-continue the next authorized milestone. Follow the Google/OpenCode/Codex roles;
+continue the next authorized milestone. Follow the Google/OpenCode/Claude/Codex roles;
 no local model is required. Do not transfer historical4.14 passes to mainline.
 ```
 

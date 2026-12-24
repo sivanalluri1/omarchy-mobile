@@ -1,7 +1,8 @@
 # SM-P613 plan: evaluate a modern-kernel Omamobile port
 
 Current continuation uses T3 Code: Google/Antigravity is primary, OpenCode takes
-bounded offline tasks, and Codex reviews consequential milestones. Read AGENTS.md,
+small offline tasks, Claude takes scoped implementation/analysis or independent
+review, and Codex reviews consequential milestones. Read AGENTS.md,
 HANDOFF.md and docs/T3-CODE-WORKFLOW.md first. The owner authorizes continued tablet
 development, including necessary old OS/userdata replacement; the earlier pause
 and source-only restriction are superseded. Preserve unique device material,
@@ -110,7 +111,8 @@ prerequisite. Do not remove unrelated Docker volumes/files or recreate missing
 external mounts on the internal disk.
 
 Google owns implementation and hardware sessions, OpenCode small offline tasks,
-and Codex consequential reviews. Use explicitly selected providers, short scoped
+Claude scoped implementation/analysis or independent review, and Codex
+consequential reviews. Use explicitly selected providers, short scoped
 threads, sanitized context and actual usage records. Commit/push successful
 milestones and factual blockers. The current handoff supersedes historical pause
 and source-only statements; historical hardware results remain historical.

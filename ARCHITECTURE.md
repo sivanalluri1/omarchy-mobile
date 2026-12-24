@@ -42,7 +42,8 @@ poweroff and drive ejection; post-return critical hashes remain pending. See
 ## T3 Code development control
 
 Google/Antigravity owns the implementation/build/hardware loop. OpenCode handles
-bounded offline tasks in isolated worktrees; Codex performs focused milestone
+small offline tasks in isolated worktrees; Anthropic Claude takes scoped
+implementation/analysis or independent review; Codex performs focused milestone
 reviews. Only the primary controls tablet commands and shared Docker outputs.
 These instructions do not route models automatically; provider selection and
 actual usage must be explicit. Ollama/local-model infrastructure is retired.
