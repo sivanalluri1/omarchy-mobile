@@ -1,0 +1,74 @@
+# Sourced by the persistent init as PID 1. boot_root starts the installed
+# system on userdata, or returns 1 with every device read-only again so the
+# diagnostic rescue starts instead. It never touches another partition.
+#
+# /etc/p613-root.conf names the one writable partition:
+#   ROOT_DISK=sda ROOT_PARTN=31 ROOT_SECTORS=102829816
+# The kernel refuses writes to a partition while its whole disk is read-only,
+# so the disk is opened too and its whole-disk node is removed; every other
+# partition and disk keeps its own read-only flag.
+ROOT_LABEL=omamobile-root
+ROOT_TRIES=3
+MARK=var/lib/omamobile/root-boot-pending
+SYSB=/sys/class/block
+rlog() { echo "p613-root: $*" >/dev/kmsg; }
+
+root_find() {
+    ROOT_DEV=
+    [ -r /etc/p613-root.conf ] || return 1
+    . /etc/p613-root.conf
+    for u in $SYSB/"$ROOT_DISK"*/uevent; do
+        [ -r "$u" ] && grep -qx 'PARTNAME=userdata' "$u" || continue
+        [ -z "$ROOT_DEV" ] || { rlog 'two userdata partitions'; return 1; }
+        ROOT_DEV=${u%/uevent}; ROOT_DEV=${ROOT_DEV##*/}
+    done
+    [ -n "$ROOT_DEV" ] && grep -qx "PARTN=$ROOT_PARTN" "$SYSB/$ROOT_DEV/uevent" &&
+        [ "$(cat "$SYSB/$ROOT_DEV/size")" = "$ROOT_SECTORS" ] || { rlog 'userdata is not where it is expected'; return 1; }
+    [ "$(dd if="/dev/$ROOT_DEV" bs=1 skip=1080 count=2 2>/dev/null | od -An -tx1 | tr -d ' \n')" = 53ef ] &&
+        [ "$(dd if="/dev/$ROOT_DEV" bs=1 skip=1144 count=16 2>/dev/null | tr -d '\0')" = "$ROOT_LABEL" ] ||
+        { rlog "userdata is not an ext4 file system labelled $ROOT_LABEL"; return 1; }
+}
+
+# Anything writable other than the root partition and its disk?
+root_unguarded() {
+    for r in $SYSB/*/ro; do
+        n=${r%/ro}; n=${n##*/}
+        case "$n" in loop*|ram*|zram*|"$ROOT_DEV"|"$ROOT_DISK") continue;; esac
+        [ "$(cat "$r")" = 1 ] || echo "$n"
+    done
+}
+
+root_close() {
+    umount /newroot 2>/dev/null
+    blockdev --setro "/dev/$ROOT_DEV"; blockdev --setro "/dev/$ROOT_DISK"
+    [ "$(cat "$SYSB/$ROOT_DEV/ro")$(cat "$SYSB/$ROOT_DISK/ro")" = 11 ] || rlog 'could not make userdata read-only again'
+}
+
+boot_root() {
+    root_find || return 1
+    mkdir -p /newroot
+    mount -t ext4 -o ro,noload "/dev/$ROOT_DEV" /newroot || { rlog 'cannot read the root'; return 1; }
+    [ -x /newroot/usr/lib/systemd/systemd ] || { rlog 'no systemd in the root'; umount /newroot; return 1; }
+    umount /newroot
+    blockdev --setrw "/dev/$ROOT_DISK" && blockdev --setrw "/dev/$ROOT_DEV" || { root_close; return 1; }
+    [ -z "$(root_unguarded)" ] || { rlog "writable outside userdata: $(root_unguarded | tr '\n' ' ')"; root_close; return 1; }
+    mount -t ext4 -o rw,relatime "/dev/$ROOT_DEV" /newroot || { rlog 'cannot mount the root'; root_close; return 1; }
+    tries=$(cat "/newroot/$MARK" 2>/dev/null)
+    case "$tries" in ''|*[!0-9]*) tries=0;; esac
+    mkdir -p "/newroot/${MARK%/*}"
+    if [ "$tries" -ge "$ROOT_TRIES" ]; then
+        # Rescue once; the next power-on tries the installed system again.
+        rm -f "/newroot/$MARK"; sync
+        rlog "$tries starts did not finish: rescue"
+        root_close
+        return 1
+    fi
+    echo $((tries + 1)) >"/newroot/$MARK" && sync && mount -o remount,ro /newroot || { root_close; return 1; }
+    rlog "starting $ROOT_DEV, attempt $((tries + 1))"
+    rm -f "/dev/$ROOT_DISK" /run/p613-storage-guard
+    umount /tmp
+    for m in /dev /proc /sys /run; do
+        mount -o move "$m" "/newroot$m" || { echo 'P613_CHAIN_STOP: move' >/dev/console; reboot -f; }
+    done
+    exec switch_root /newroot /usr/lib/systemd/systemd
+}

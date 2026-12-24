@@ -11,6 +11,11 @@ put() { # MODE SOURCE TARGET
 }
 
 put 755 bin/omamobile-gta4xlveu-radio-check usr/lib/omamobile/gta4xlveu-radio-check
+for t in usb storage-guard boot-ok; do
+  put 755 bin/omamobile-gta4xlveu-$t usr/lib/omamobile/gta4xlveu-$t
+  put 644 vendor/systemd/system/omamobile-gta4xlveu-$t.service usr/lib/systemd/system/omamobile-gta4xlveu-$t.service
+done
+put 644 vendor/systemd/network/10-gta4xlveu-usb.network usr/lib/systemd/network/10-gta4xlveu-usb.network
 put 644 device.conf usr/share/omamobile/device.conf
 put 644 hypr/device.lua usr/share/omamobile/hypr/device.lua
 put 644 vendor/udev/rules.d/10-omamobile-storage.rules usr/lib/udev/rules.d/10-omamobile-storage.rules
@@ -21,4 +26,4 @@ put 644 vendor/systemd/system/rmtfs.service.d/10-gta4xlveu.conf usr/lib/systemd/
 put 644 "ucm2/conf.d/sm8250/Galaxy Tab S6 Lite.conf" "usr/share/alsa/ucm2/conf.d/sm8250/Galaxy Tab S6 Lite.conf"
 put 644 ucm2/Samsung/gta4xlve/HiFi.conf usr/share/alsa/ucm2/Samsung/gta4xlve/HiFi.conf
 put 644 LICENSE usr/share/licenses/omamobile-device-gta4xlveu/LICENSE
-# rmtfs and tqftpserv stay disabled until Wi-Fi passes an attended trial.
+# Installing enables nothing; the root image build enables the services.

@@ -16,7 +16,7 @@ grep -qx 'ExecStart=' "$unit" || die "packaged ExecStart not reset"
 [[ -z $(find "$r" -name '*.wants') ]] || die "a service is enabled"
 grep -qx 'AllowSuspend=no' "$r/usr/lib/systemd/sleep.conf.d/10-gta4xlveu-no-suspend.conf" || die "suspend allowed"
 grep -qx 'BOOT_METHOD=ram-only' "$r/usr/share/omamobile/device.conf" || die "boot method"
-grep -qx 'UFS_RW=""' "$r/usr/share/omamobile/device.conf" || die "writable partitions listed"
+grep -qx 'UFS_RW="userdata"' "$r/usr/share/omamobile/device.conf" || die "only userdata may be writable"
 if grep -q 'cset.*Amp Gain' "$r/usr/share/alsa/ucm2/Samsung/gta4xlve/HiFi.conf"; then die "amp gain changed"; fi
 
 # Radio preflight against a fake root
@@ -56,4 +56,20 @@ reject "wlanmdsp.mbn (WLAN firmware read by the modem)"
 mv "$wcn/wlanmdsp.mbn" "$own/"
 rm "$wcn/firmware-5.bin"
 reject "ath10k feature list"
+# Storage guard against a fake sysfs (blockdev replaced by one that works)
+guard=$r/usr/lib/omamobile/gta4xlveu-storage-guard
+b=$tmp/g; mkdir -p "$b/dev" "$tmp/bin"
+part() { mkdir -p "$b/sys/class/block/$1"; echo "$3" >"$b/sys/class/block/$1/ro"; : >"$b/dev/$1"; echo "PARTNAME=$2" >"$b/sys/class/block/$1/uevent"; }
+part sda "" 0; : >"$b/sys/class/block/sda/uevent"; part sda1 efs 1; part sda31 userdata 0; part sdb "" 1
+printf '#!/bin/sh\n[ -n "$NOFIX" ] || echo 1 >"%s/sys/class/block/${2##*/}/ro"\n' "$b" >"$tmp/bin/blockdev"; chmod +x "$tmp/bin/blockdev"
+g() { NOFIX=${1:-} PATH="$tmp/bin:$PATH" "$guard" check "$b" 2>&1; }
+g >/dev/null || die "guard rejected a good layout"
+[[ ! -e $b/dev/sda ]] || die "whole-disk node kept"
+[[ -e $b/dev/sda31 && $(cat "$b/sys/class/block/sda31/ro") == 0 ]] || die "userdata closed"
+echo 0 >"$b/sys/class/block/sda1/ro"
+if out=$(g 1); then die "guard accepted a writable efs"; fi
+[[ $out == *"sda1 (efs) is writable"* ]] || die "guard message: $out"
+g >/dev/null && [[ $(cat "$b/sys/class/block/sda1/ro") == 1 ]] || die "guard did not close efs"
+: >"$b/sys/class/block/sda31/uevent"
+if g >/dev/null; then die "guard accepted a layout without userdata"; fi
 echo "ok - omamobile-device-gta4xlveu"
