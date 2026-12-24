@@ -50,7 +50,8 @@ recovery or Download Mode.
 | Touch | PASSED on mainline 7.3.3 (`8e67440d…`): 10s idle clean (0 events, 0 invalid reports); 70s gesture trial passed (`downs=16 ups=16 moves=774 frames=559 max_active=2 longest_active_frames=238 remaining=0 dropped=0 out_of_bounds=0`, 622 clean `spi6.0` IRQs, 0 invalid reports) |
 | Graphics | Display + Adreno 618 GPU + Hyprland PASSED on mainline 7.3.3 (`8e67440d…`): `panel-himax-hx83102` bound, `OpenGL ES 3.2 Mesa 26.3.2-arch1.1`, `Vendor: freedreno`, `Renderer: FD618`, `5000000.gpu` `active` with `1592` hardware `gpu-irq`s, 0 auth rejections, non-root `Hyprland 0.57.2` live on `DSI-1 1200x2000@60Hz` (RAM-only Arch rootfs, zero KGSL/Zink bridges) |
 | Recovery deadline | Detached recovery deadline verified across all trials; 5 critical partition hashes match (`boot` `8e67440d…`, `dtbo` `12146918…`, `recovery` `26aacf89…`, `vbmeta` `4f79fd04…`, `vbmeta_system` `55ed5925…`) |
-| Next milestone | Gate 4: assemble `gta4xlveu` Omamobile device package (Omamobile shell, Wi-Fi/MPSS firmware, audio/ADSP/tas2562, udev permissions) and qualify daily-use peripherals |
+| Remoteprocs / Audio | `modem` (MPSS), `cdsp`, and `adsp` all authenticated and `running` from own-device firmware on mainline `7.3.3`; ALSA `card0: Galaxy Tab S6 Lite` + `wcd938x` + Headset Jack bound; `tas2562` speaker amps need `CONFIG_GPIO_SHARED_PROXY=y` (for shared GPIO94); `wlan0` (`ath10k_snoc`) needs `board-2.bin` + `rmtfs` |
+| Next milestone | Gate 4: assemble `gta4xlveu` Omamobile device package (Omamobile shell, `CONFIG_GPIO_SHARED_PROXY=y` for `tas2562`, `board-2.bin` + `rmtfs` for Wi-Fi, udev rules) and qualify daily-use peripherals |
 | Desktop | Never started on this mainline kernel; historical 4.14 passes do not transfer |
 
 Installed MDSS-reset + panel-GPIO8 + diagnostic 0002 BOOT (100663296 bytes):

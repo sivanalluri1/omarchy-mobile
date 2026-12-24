@@ -1,0 +1,23 @@
+{
+  "result": "HARDWARE_PASS_REMOTEPROCS_AND_AUDIO_CARD",
+  "boot_sha256": "8e67440d5325b37d4c61ac34abccf102006429cd963d0ef1b2b67320aceaf9e9",
+  "storage_boundary": "RAM-only /mnt/fw + /lib/modules; zero internal partition writes",
+  "staged_firmware_count": 99,
+  "remoteprocs": {
+    "remoteproc0_modem": "running (qcom/sm7125/gta4xlve/modem.mbn authenticated and up)",
+    "remoteproc1_cdsp": "running (qcom/sm7125/gta4xlve/cdsp.mbn authenticated and up, 8 FastRPC CBs)",
+    "remoteproc2_adsp": "running (qcom/sm7125/gta4xlve/adsp.mbn authenticated and up, audio_pd + APR services 4:3/4:4/4:7/4:8)"
+  },
+  "audio_state": {
+    "alsa_card": "0 [Lite]: sm8250 - Galaxy Tab S6 Lite",
+    "wcd938x_codec_bound": true,
+    "headset_jack_input": "/devices/platform/sound/sound/card0/input5",
+    "tas2562_finding": "Both tas2562@4c and tas2562@4d hit -EPROBE_DEFER on shared shutdown-gpios (TLMM GPIO94) because CONFIG_GPIO_SHARED_PROXY=m was not loaded before built-in tas2562 probed; fix by setting CONFIG_GPIO_SHARED_PROXY=y or loading gpio-shared-proxy before tas2562"
+  },
+  "wifi_state": {
+    "modem_mpss_up": true,
+    "wlan0_present": false,
+    "next_requirement": "Provision ath10k/WCN3990/hw1.0/board-2.bin + rmtfs service in Gate 4 rootfs so ath10k_snoc brings up wlan0"
+  },
+  "battery_native": { "capacity_pct": 100, "temp_deci_c": 285, "voltage_uv": 4366000 }
+}
