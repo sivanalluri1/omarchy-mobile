@@ -1,0 +1,17 @@
+{
+  "boot_sha256": "8e67440d5325b37d4c61ac34abccf102006429cd963d0ef1b2b67320aceaf9e9",
+  "firmware_staged_in_ram": "/run/fw",
+  "staged_files_sha256_verified": true,
+  "adreno_fw_loaded": [
+    "qcom/a630_sqe.fw",
+    "qcom/a630_gmu.bin"
+  ],
+  "devfreq_initialized": true,
+  "devfreq_frequencies_hz": [180000000, 267000000, 355000000, 430000000, 565000000, 650000000, 750000000],
+  "irqs_registered": ["gpu-irq (GICv3 332)", "gmu (GICv3 337)"],
+  "gpu_runtime_status_after_open": "suspended",
+  "zap_shader_tz_auth_tested": false,
+  "render_submission_tested": false,
+  "note": "Opening /dev/dri/renderD128 triggered adreno_request_fw for a630_sqe.fw and a630_gmu.bin and initialized 5000000.gpu devfreq with 0 errors; actual GMU wake, ZAP shader TrustZone authentication (a615_zap.mbn), and GPU command submission require a userspace DRM/Mesa render client in Gate 4.",
+  "battery_native": { "capacity_pct": 100, "temp_deci_c": 270, "voltage_uv": 4367000 }
+}
