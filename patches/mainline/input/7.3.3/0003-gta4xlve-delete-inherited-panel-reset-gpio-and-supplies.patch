@@ -1,0 +1,19 @@
+--- a/arch/arm64/boot/dts/qcom/sm7125-samsung-gta4xlve.dts
++++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-gta4xlve.dts
+@@ -102,6 +102,16 @@
+ &display_panel {
+ 	compatible = "boe,tv104wum";
+ 
++	/*
++	 * sm7125-samsung-common.dtsi defines AMOLED supplies and an active-low
++	 * reset-gpios on TLMM GPIO8. Keeping reset-gpios alongside enable-gpios
++	 * on the same pin triggers gpiolib-shared (consumer=shared) and defers
++	 * panel-himax-hx83102 indefinitely.
++	 */
++	/delete-property/ reset-gpios;
++	/delete-property/ vddio-supply;
++	/delete-property/ vci-supply;
++
+ 	pp1800-supply = <&vreg_l13a_1p8>;
+ 	avdd-supply = <&lcd_bias_vp>;
+ 	avee-supply = <&lcd_bias_vn>;

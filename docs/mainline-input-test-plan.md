@@ -1,13 +1,13 @@
 # Bounded actual-device input trial
 
 Apply this procedure to a freshly verified, explicitly identified diagnostic
-candidate and matched retained DTBO. The earlier bc5523… candidate FAILED input;
-do not reuse it as the supposed fix. Diagnostic 0002 is packaged as BOOT-only
-candidate 97f5bad0e2c3473b1a512522d93363f7f86cd01aa1676cca4fb045ecf65ef300
+candidate and matched retained DTBO. The earlier bc5523… candidate FAILED input,
+and diagnostic 0002 (97f5bad0…) captured 56x0xEC ESD/reset-required reports plus
+TLMM GPIO8 consumer=shared blocking panel-himax-hx83102. The current panel-GPIO8
+BOOT-only candidate is 15001a169bf26d220fba809648bd648db8a42653c0606c755edd4dc4d12cb254
 (100,663,296 bytes, Codex-reviewed); retain installed DTBO 12146918… and do not
-flash generated DTBO 96437f19…. Post-first-trial recovery readbacks verified all
-five critical hashes. Saved thermal-baseline rollback is
-private/input-graphics-audit/pre-touch-readbacks.
+flash generated DTBO 299f9cf1…. Saved thermal-baseline rollback is
+private/input-graphics-audit/pre-touch-readbacks (BOOT 8024cf44…).
 No touch-controller firmware update is currently justified. Standing development
 and necessary OS/userdata replacement authority is recorded in AGENTS.md; these
 bounded RAM diagnostics do not require a wipe or a boot-trust policy change.
