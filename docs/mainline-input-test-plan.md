@@ -1,12 +1,13 @@
 # Bounded actual-device input trial
 
 Apply this procedure to a freshly verified, explicitly identified diagnostic
-candidate and matched retained DTBO. The earlier bc5523… candidate FAILED input,
-and diagnostic 0002 (97f5bad0…) captured 56x0xEC ESD/reset-required reports plus
-TLMM GPIO8 consumer=shared blocking panel-himax-hx83102. The current panel-GPIO8
-BOOT-only candidate is 15001a169bf26d220fba809648bd648db8a42653c0606c755edd4dc4d12cb254
-(100,663,296 bytes, Codex-reviewed); retain installed DTBO 12146918… and do not
-flash generated DTBO 299f9cf1…. Saved thermal-baseline rollback is
+candidate and matched retained DTBO. Panel-GPIO8 (15001a16…) bound the panel and
+DRM nodes but hit disp_cc_mdss_pclk0_clk_src RCG failure and DSI video-done
+timeouts (-110); missing MDSS core reset on splash handoff is the leading
+hypothesis. The current MDSS-reset BOOT-only candidate is
+8e67440d5325b37d4c61ac34abccf102006429cd963d0ef1b2b67320aceaf9e9 (100,663,296
+bytes); retain installed DTBO 12146918… and do not flash generated DTBO 42ef9e16….
+Saved thermal-baseline rollback is
 private/input-graphics-audit/pre-touch-readbacks (BOOT 8024cf44…).
 No touch-controller firmware update is currently justified. Standing development
 and necessary OS/userdata replacement authority is recorded in AGENTS.md; these

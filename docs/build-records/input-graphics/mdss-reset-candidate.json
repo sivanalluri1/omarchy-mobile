@@ -1,0 +1,76 @@
+{
+  "candidate": {
+    "result": "POLICY_MATCHED_PARTITION_CANDIDATES_NOT_HARDWARE_ADMITTED",
+    "flash_ready": false,
+    "hardware_admitted": false,
+    "authentication_verified": false,
+    "footer_integrity_verified": true,
+    "top_level_vbmeta_modified": false,
+    "existing_footer_policy_changed": false,
+    "trusted_signed_chain_verified": false,
+    "source_template_sha256": "bc5523b647096bc12d35f131b23acfe20e1fa25271d98d26b7012e24e92ec010",
+    "top_level_vbmeta_sha256": "4f79fd04727c6ac30619acb1fad20ae8e18e2ec908198021a195eb83cd398138",
+    "tools": {
+      "avb": {
+        "commit": "0008bdd99e5fb385dfdc1d94c84e065eed271fc9",
+        "relative_path": "avbtool.py",
+        "sha256": "de48b076dd000a8d43df80808be4ac454fdddf186248e6dd85a6dc25e74b8fb4"
+      },
+      "libufdt": {
+        "commit": "9b70f594cf149c7c73989c78f03d210f8aa1c1f6",
+        "relative_path": "utils/src/mkdtboimg.py",
+        "sha256": "04011264802cc566cb994b71344fd20e6f58363293e4ce80757b8176a165d7be"
+      }
+    },
+    "outputs": {
+      "boot": {
+        "bytes": 100663296,
+        "sha256": "8e67440d5325b37d4c61ac34abccf102006429cd963d0ef1b2b67320aceaf9e9",
+        "footer_policy": {
+          "algorithm": "NONE",
+          "rollback_index": 0,
+          "rollback_index_location": 0,
+          "flags": 3
+        },
+        "hash_integrity_verified": true
+      },
+      "dtbo": {
+        "bytes": 25165824,
+        "sha256": "42ef9e16e1c409db7f0e3be81e1a1933e7c3ade9dae0431d93d32d85586de18b",
+        "footer_policy": {
+          "algorithm": "NONE",
+          "rollback_index": 0,
+          "rollback_index_location": 0,
+          "flags": 0
+        },
+        "hash_integrity_verified": true
+      }
+    },
+    "candidate_physical_placement_verified": false,
+    "requirements": [
+      "Attended Samsung boot/USB/power qualification and restoration review",
+      "No vbmeta, verification flag, lock state or rollback change is authorized by this artifact",
+      "Unsigned checksums are integrity checks, not cryptographic authentication"
+    ]
+  },
+  "write_scope": [
+    "boot"
+  ],
+  "dt_patches": [
+    "patches/mainline/input/7.3.3/0003-gta4xlve-delete-inherited-panel-reset-gpio-and-supplies.patch",
+    "patches/mainline/input/7.3.3/0004-gta4xlve-add-mdss-core-reset-for-clean-splash-handoff.patch"
+  ],
+  "kernel_image_unchanged_from_diag0002": true,
+  "kernel_image_sha256": "8191b4c5a5c8aaac6b1ea79c7322316b0930118811be6db51cb4ac451f42c343",
+  "ramdisk_sha256": "0e5ac4b5e246b094ff4d705963339e3e97721bb223bad204c43df7f12300d238",
+  "dtb_sha256": "4a29425a24358282d52f086ba172dd239d93ba4e02d03bb9b17d582e1abc96ab",
+  "merged_dtb_sha256": "28059ba27dd56f7b1c5b0490025b9976328eeefb3e6fa9518ff4cce5c7efebc5",
+  "dt_validation_sha256": "80fa30b00b26bd5a0e5ddb579707446901e8e3cab25323468b3722378b76ff36",
+  "dt_schema_diagnostics": 0,
+  "negative_dtb_regressions_passed": true,
+  "retained_dtbo_sha256": "12146918e6a365868fcf362a0989d6d430a64a52c330f21f24894caf815565e3",
+  "unchanged_overlay_payload_verified": true,
+  "hardware_tested": false,
+  "rollback": "temperature-tested BOOT (8024cf44169999f0465d7c776d31d44a19a4a9c03e291c03b1d5d298e8f0120b) in pre-touch-readbacks",
+  "firmware_in_initramfs": false
+}

@@ -1,0 +1,18 @@
+--- a/arch/arm64/boot/dts/qcom/sm7125-samsung-gta4xlve.dts
++++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-gta4xlve.dts
+@@ -120,6 +120,15 @@
+ 	status = "okay";
+ };
+ 
++&mdss {
++	/*
++	 * Reset MDSS on probe so bootloader continuous-splash state does not
++	 * leave disp_cc_mdss_pclk0_clk_src wedged or DSI_CTRL_ENABLE stuck in
++	 * video-busy mode during panel-himax-hx83102 DCS initialization.
++	 */
++	resets = <&dispcc DISP_CC_MDSS_CORE_BCR>;
++};
++
+ &gpu_zap_shader {
+ 	firmware-name = "qcom/sm7125/gta4xlve/a615_zap.mbn";
+ };
