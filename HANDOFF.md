@@ -49,8 +49,8 @@ recovery or Download Mode.
 | Temperature | Earlier thermistor correction passed 20 exact ADC/lookup comparisons; managed charging remains unqualified |
 | Touch | FAILED: 80-byte profile selected but 64 invalid reports and no valid idle frames; no human gesture test started |
 | Graphics | No DRM nodes; panel enable-GPIO deferred; GPU firmware prepared offline, not loaded/tested on tablet |
-| Recovery deadline | Detached 180-second worker observed; Lineage USB returned; root post-return hashes were not captured because ADB was unauthorized |
-| Diagnostic 0002 | Kernel built/tested offline only; NOT packaged or flashed |
+| Recovery deadline | Detached 180-second worker observed; Lineage USB returned; post-return root recovery verified all 5 critical hashes (boot bc5523…, dtbo 121469…, recovery 26aacf…, vbmeta 4f79fd…, vbmeta_system 55ed59…) |
+| Diagnostic 0002 | Packaged as BOOT-only candidate 97f5bad0… (100,663,296 bytes), Codex-reviewed (conditional GO); NOT yet flashed |
 | Desktop | Never started on this mainline kernel; historical 4.14 passes do not transfer |
 
 Installed first-trial BOOT (100663296 bytes):

@@ -2,9 +2,12 @@
 
 Apply this procedure to a freshly verified, explicitly identified diagnostic
 candidate and matched retained DTBO. The earlier bc5523… candidate FAILED input;
-do not reuse it as the supposed fix. Diagnostic0002 is built but not yet packaged
-or flashed; follow HANDOFF.md for current readbacks and pending verification.
-Saved thermal-baseline rollback is private/input-graphics-audit/pre-touch-readbacks.
+do not reuse it as the supposed fix. Diagnostic 0002 is packaged as BOOT-only
+candidate 97f5bad0e2c3473b1a512522d93363f7f86cd01aa1676cca4fb045ecf65ef300
+(100,663,296 bytes, Codex-reviewed); retain installed DTBO 12146918… and do not
+flash generated DTBO 96437f19…. Post-first-trial recovery readbacks verified all
+five critical hashes. Saved thermal-baseline rollback is
+private/input-graphics-audit/pre-touch-readbacks.
 No touch-controller firmware update is currently justified. Standing development
 and necessary OS/userdata replacement authority is recorded in AGENTS.md; these
 bounded RAM diagnostics do not require a wipe or a boot-trust policy change.
@@ -19,7 +22,8 @@ bounded RAM diagnostics do not require a wipe or a boot-trust policy change.
    syscall with the existing recovery argument; no disk write/mount or lock change.
    The deadline source is separate from the read-only event observer and is not a
    persistent service. Its worker was observed and Lineage USB returned in the
-   first trial; root post-return hashes and repeatability still need verification.
+   first trial; post-return recovery hashes were subsequently verified after
+   reconnecting recovery ADB, and repeatability remains under test.
 4. Observe ten seconds idle without touch: no press/release/motion activity.
    Stop and diagnose rejected reports before asking for gestures. Once reports
    are valid, allow a70-second interaction window for taps, a continuous drag, two-finger

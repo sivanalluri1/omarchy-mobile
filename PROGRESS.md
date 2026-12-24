@@ -12,8 +12,8 @@ and docs/T3-CODE-WORKFLOW.md for setup, prompts and task boundaries.
 - [x] Actual mainline boot/USB/systemd/RO RAM-root proof and thermistor correction.
 - [x] Touch source audit, helper tests, compiled schema/ABI checks and diagnostic0002 build.
 - [x] First 80-byte touch candidate flashed and observed; FAILED input, not a fix.
-- [ ] Post-return recovery critical-hash check (last ADB state was unauthorized).
-- [ ] Package/test diagnostic0002 and resolve controller/panel/raw-frame fault.
+- [x] Post-return recovery critical-hash check (all 5 critical partitions verified via three-way readback).
+- [ ] Flash/test packaged diagnostic 0002 BOOT candidate (`97f5bad0…`, Codex-reviewed) and resolve controller/panel/raw-frame fault.
 - [ ] Qualify input, GPU firmware/DRM/render and then mainline desktop.
 
 Last session ended with tablet poweroff and drive ejection. No hardware/build
