@@ -11,3 +11,7 @@ scope and acceptance checks; return results and limitations to the primary.
 Do not run tablet commands or control shared build outputs. The owner's standing
 authorization and all recovery/evidence rules are defined in AGENTS.md.
 This is an entry point, not a separate policy or automatic T3 provider selection.
+
+If launched as the native quota-fallback primary, coordinate OFFLINE work under
+the AGENTS.md routing rules. Preserve a handoff for Google; do not take hardware
+or shared-build ownership. Assigned workers do not recursively delegate.

@@ -64,11 +64,35 @@ things. Preserve failed and incomplete trials as such.
   or routine edit through Codex. Review is a technical check, not another request
   for owner authorization already granted.
 
-These are operating instructions, not a provider-routing configuration. Select
-Google for the primary T3 thread. Use an explicitly selected OpenCode/Claude/Codex thread
-or supported cross-provider delegation for its assigned task. If unavailable,
-report that fact; do not silently route all work to Codex or claim another model
-was used. Do not reinstall or start Ollama/local models; the owner removed them.
+## Automatic task routing in this T3 project
+
+Google is saved as this project's native default; Claude is the local T3 server's
+native new-thread quota fallback. At the start of a primary milestone, classify
+the task as small, implementation, analysis, review or hardware and run
+`node scripts/t3-router.mjs <type> --refresh`. Use its live model selection and
+reserve result; do not ask the owner to choose a worker. For small independent
+work or a consequential review, use T3 `delegate_task` with that selection, an
+explicit brief/checks and a separate worktree for edits. Exclude the implementer
+for independent reviews (`--exclude=<key>`); exclude a failed free candidate
+before selecting the next eligible route. For implementation or
+analysis already on the selected primary, work in place without another agent.
+For hard analysis, increase reasoning to high only when justified and supported.
+A bounded worker must not recursively delegate or repeatedly poll quota.
+
+At most one worker at a time. A free-model failure gets at most one attempt before
+using the next eligible candidate; never replace it with a paid API model. If no
+selection is eligible, preserve the handoff and report the blocker. Unknown/stale
+paid quotas require a refresh, not an assumption of unlimited capacity. Stop on
+provider access/security restrictions; do not rotate identities or alter limits.
+
+Only Google owns hardware/shared builds. A Claude fallback primary coordinates
+OFFLINE work and reviews, then leaves a precise handoff for Google. Never hand off
+an in-flight device write, duplicate work or silently retry it. Native fallback
+only selects new threads at reported exhaustion; it does not migrate a running
+turn. Read docs/T3-AUTOMATIC-ROUTING.md for setup, failure limits and recovery.
+Report actual provider use, not inferred participation. If native delegation is
+absent, say so; the helper recommends but does not itself run another model.
+Do not reinstall or start Ollama/local models; the owner removed them.
 
 ## Coordination and usage
 

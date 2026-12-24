@@ -21,7 +21,8 @@ provider, and follow [the step-by-step guide and prompts](docs/T3-CODE-WORKFLOW.
 OpenCode handles small offline tasks, Anthropic Claude scoped implementation or
 independent review, and Codex consequential milestone reviews.
 The owner removed the local model; Ollama is not part of the active workflow.
-Provider roles in documentation do not automatically change T3's model selection.
+The local T3 project now has a saved Google default, native quota fallback and
+agent-managed task routing: [setup and limits](docs/T3-AUTOMATIC-ROUTING.md).
 
 - [Shared on-demand skills](.agents/SKILLS.md) and [selection/usage guide](docs/WORKSPACE-SKILLS.md)
 - [Shared agent instructions](AGENTS.md) and [Google entry point](GEMINI.md) and [Claude entry point](CLAUDE.md)

@@ -1,22 +1,18 @@
 # Continue SM-P613 development in T3 Code
 
-## 1. Open the existing project and choose the primary provider
+## 1. Open the configured project
 
-Open `/Users/siva/Development/Omarchy` in T3 Code. Use the existing checkout and
-`origin/main`; do not initialize a new repository or rebuild the archived4.14
-project. Read AGENTS.md and HANDOFF.md first.
+Open `/Users/siva/Development/Omarchy` as Omarchy in T3 Code and start a NEW
+thread with its saved default. Enter a task such as `Continue the next milestone
+from HANDOFF.md.` The local default is Google/Antigravity Gemini Neon (medium).
+Native new-thread quota fallback and bounded task delegation are now configured;
+see [automatic routing, exact models and limits](T3-AUTOMATIC-ROUTING.md).
 
-Select your Google-connected provider (normally **Antigravity**) for the primary
-thread and choose a model your signed-in account actually exposes. OpenCode,
-Anthropic Claude and Codex can remain connected. Do not start the work in a Codex thread and expect
-these documents to move its requests to Google automatically.
-
-T3 is the interface to the agents. Each request uses the selected provider's
-allowance; connecting the same Codex account does not create another allowance.
-Check **Usage → Limits** and provider/model selection. OpenCode is an agent, not
-the name of its free model; inspect the actual model selected. No local model or
-Ollama startup is needed. These instructions change project policy, not your T3
-account settings or provider-routing configuration.
+Existing threads keep their provider. There is no transparent migration of a
+failed turn, extra subscription allowance or automatic replay of tablet commands.
+Use the existing checkout and origin/main; do not initialize a new repository.
+No local model or Ollama startup is needed. The longer prompts below remain useful
+for explicit worker briefs or recovery, but are unnecessary for routine startup.
 
 ## 2. Start a fresh Google primary thread with this prompt
 

@@ -976,3 +976,22 @@ Skill effectiveness and billed-token savings remain unmeasured; do not invent
 percentages. Skill schemas, word budgets, aliases, links and pinned source/license
 hashes passed offline checks; live provider catalog discovery was not exercised.
 This setup is a Codex documentation/skill task, not work attributed to other models.
+
+
+## T3 routing setup — 2026-12-24
+
+- [x] Inspect installed T3 v0.1.17, live model catalog and authenticated providers.
+- [x] Add Omarchy to T3; save Gemini Neon/medium as its project default.
+- [x] Save Claude Sonnet 5.6/medium as the native local-server fallback; record its
+  environment-wide scope and private pre-change backup.
+- [x] Add an on-demand quota/status helper and routing policy; no daemon or proxy.
+- [x] Verify seven routing tests and the installed native fallback resolver offline.
+- [x] Run a bounded real default Google thread and native OpenCode-free delegation;
+  independently verify completed child metadata/model and actual result 42.
+- [x] Document one-prompt startup, provider ownership and active-turn limitations.
+
+Codex implemented this setup. Google and OpenCode participated only in the stated
+smoke test; Claude was authenticated/catalog-checked and its native fallback path
+was checked with offline fixtures, not by exhausting live quota. No new separate
+Codex review session, tablet trial, Docker build or SSD operation was performed.
+See docs/evidence/t3-routing-setup-2026-12-24.md. Token savings remain unmeasured.

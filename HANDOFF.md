@@ -9,11 +9,15 @@ and tablet development when devices are available, without repeatedly asking for
 already granted permission. Preserve unique device material, normal boot trust
 and a recovery path. Full working rules are in [AGENTS.md](AGENTS.md).
 
-Select Google/Antigravity as the PRIMARY T3 thread. Use OpenCode's selected free
-model for small offline tasks, Anthropic Claude for scoped implementation/source
-analysis or independent review, and Codex for consequential reviews. No local
-model is required: owner removed it. These files do not configure T3's provider
-picker or promise automatic routing. See [workflow and prompts](docs/T3-CODE-WORKFLOW.md).
+The local T3 Omarchy project now defaults to Google/Antigravity Gemini Neon
+(medium). Claude Sonnet is configured as the local server's native new-thread
+quota fallback. AGENTS.md and config/t3-routing.json define quota-aware bounded
+delegation: OpenCode free for small offline work, Claude for offline fallback,
+Codex for consequential independent reviews. No local model is required.
+See [automatic routing and limitations](docs/T3-AUTOMATIC-ROUTING.md).
+Start a NEW default thread and enter the task; existing threads keep their model.
+Native fallback does not migrate an already failed/running turn. A Claude fallback
+primary remains offline; Google exclusively owns hardware/shared builds.
 
 ## Shared on-demand skills
 
@@ -21,18 +25,22 @@ Project skills: systematic-debugging, verification-before-completion and
 compact-milestone, indexed in .agents/SKILLS.md. Two are compact MIT-attributed
 Superpowers adaptations; one is project-authored. Source pins/license are in
 .agents/skills.lock.json and the vendor archive. Claude aliases share the same
-bodies; no hooks, proxy, memory daemon or global provider configuration changed.
+bodies. That skill installation added no hooks, proxy or memory daemon and did
+not change global provider configuration.
 Use current task sections/selected evidence; do not preload all skills or long
-history into each worker. See docs/WORKSPACE-SKILLS.md. This setup was performed
-by Codex at owner request; no other provider or hardware session was run.
+history into each worker. See docs/WORKSPACE-SKILLS.md. The earlier skill
+installation was performed by Codex without other provider
+sessions. The later routing setup ran a bounded Google-to-OpenCode smoke test;
+see the routing evidence. Neither setup resumed tablet development.
 
 ## Authoritative hardware snapshot
 
 This section supersedes earlier pause/milestone narratives in the history.
 Last session ended with owner-confirmed tablet poweroff; Docker, ADB and Ollama
-were stopped, APFS workspace detached and external drive safely ejected. At this
-handoff update only Macintosh HD is mounted. Current live tablet state has not
-been inspected; determine it on resume rather than assume recovery or Download Mode.
+were stopped, APFS workspace detached and external drive safely ejected. At that
+hardware pause only Macintosh HD was mounted. This routing setup did not inspect
+the current tablet or SSD state; determine it on resume rather than assume
+recovery or Download Mode.
 
 | Item | Last verified state |
 | --- | --- |
