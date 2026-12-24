@@ -1,7 +1,10 @@
 # Shared project instructions for Claude
 
-Read and follow AGENTS.md, then HANDOFF.md and the relevant current progress and
-evidence. Google/Antigravity remains the primary implementation/hardware owner.
+Read and follow AGENTS.md. Use the assigned brief and relevant current handoff/
+evidence sections; avoid loading the entire historical progress log. Shared skills
+are indexed in .agents/SKILLS.md and exposed through .claude/skills aliases. Load
+only an applicable skill body when needed. Google/Antigravity remains the primary
+implementation/hardware owner.
 Claude handles assigned offline implementation, source analysis, tests or an
 independent review in a separate worktree when editing. Follow the assigned file
 scope and acceptance checks; return results and limitations to the primary.

@@ -962,3 +962,17 @@ provider routing or account configuration change is claimed.
 Documentation-only change performed by Codex at the owner's request. Claude was
 not invoked or configured by this change; select its connected provider in T3.
 Installed images, hardware state and unresolved diagnostic work are unchanged.
+
+## Shared skill and context-efficiency milestone
+
+- [x] Review/pin Superpowers debugging and verification entrypoints and MIT license.
+- [x] Install compact project adaptations plus a focused context/handoff skill.
+- [x] Keep canonical bodies in .agents/skills and Claude aliases pointing to them.
+- [x] Update shared read order/prompts for task-specific context and on-demand loading.
+- [x] Record source/license/hash provenance and deferred candidates; no full plugin,
+  hooks, background services, global config, hardware or provider session changes.
+
+Skill effectiveness and billed-token savings remain unmeasured; do not invent
+percentages. Skill schemas, word budgets, aliases, links and pinned source/license
+hashes passed offline checks; live provider catalog discovery was not exercised.
+This setup is a Codex documentation/skill task, not work attributed to other models.

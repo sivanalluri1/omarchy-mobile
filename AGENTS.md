@@ -27,10 +27,18 @@ help diagnose touch or display faults.
 
 ## Read order and current truth
 
-1. HANDOFF.md: authoritative latest state and immediate next task.
-2. PLAN.md and the current-status block in PROGRESS.md.
-3. docs/T3-CODE-WORKFLOW.md and the task-specific evidence linked by HANDOFF.md.
-4. ARCHITECTURE.md; historical documents only when relevant.
+1. The primary reads HANDOFF.md's authoritative snapshot and immediate task;
+   load its artifact/workspace details when that operation needs them.
+2. A bounded offline worker uses its supplied task brief and selected evidence.
+   Read a relevant HANDOFF.md section if context is missing, not the whole history.
+3. Open PLAN.md at the relevant gate and PROGRESS.md at the current-status block.
+   Read docs/T3-CODE-WORKFLOW.md for initial setup/provider routing, not every task.
+4. Shared skills are indexed in .agents/SKILLS.md. Load only an applicable SKILL.md
+   on demand; do not preload the vendor archive or every skill body. Native paths
+   and licenses are documented in docs/WORKSPACE-SKILLS.md.
+
+Keep these instructions as the shared authority rather than copying them into
+all worker prompts. Read additional architecture/history only for a concrete need.
 
 The old 4.14/BusyBox/KGSL desktop prototype is historical. Its touch/S Pen,
 graphics/audio and suspend passes do not transfer to mainline 7.3.3. A successful

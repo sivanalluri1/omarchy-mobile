@@ -15,6 +15,17 @@ analysis or independent review, and Codex for consequential reviews. No local
 model is required: owner removed it. These files do not configure T3's provider
 picker or promise automatic routing. See [workflow and prompts](docs/T3-CODE-WORKFLOW.md).
 
+## Shared on-demand skills
+
+Project skills: systematic-debugging, verification-before-completion and
+compact-milestone, indexed in .agents/SKILLS.md. Two are compact MIT-attributed
+Superpowers adaptations; one is project-authored. Source pins/license are in
+.agents/skills.lock.json and the vendor archive. Claude aliases share the same
+bodies; no hooks, proxy, memory daemon or global provider configuration changed.
+Use current task sections/selected evidence; do not preload all skills or long
+history into each worker. See docs/WORKSPACE-SKILLS.md. This setup was performed
+by Codex at owner request; no other provider or hardware session was run.
+
 ## Authoritative hardware snapshot
 
 This section supersedes earlier pause/milestone narratives in the history.

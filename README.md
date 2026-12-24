@@ -23,6 +23,7 @@ independent review, and Codex consequential milestone reviews.
 The owner removed the local model; Ollama is not part of the active workflow.
 Provider roles in documentation do not automatically change T3's model selection.
 
+- [Shared on-demand skills](.agents/SKILLS.md) and [selection/usage guide](docs/WORKSPACE-SKILLS.md)
 - [Shared agent instructions](AGENTS.md) and [Google entry point](GEMINI.md) and [Claude entry point](CLAUDE.md)
 - [Current handoff](HANDOFF.md), [plan](PLAN.md), [architecture](ARCHITECTURE.md), [progress](PROGRESS.md)
 - [Mainline input/graphics investigation](docs/mainline-input-graphics.md)

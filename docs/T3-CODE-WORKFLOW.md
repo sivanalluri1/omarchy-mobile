@@ -21,35 +21,25 @@ account settings or provider-routing configuration.
 ## 2. Start a fresh Google primary thread with this prompt
 
 ```text
-You are the Google/Antigravity primary worker for the SM-P613 project.
-Read AGENTS.md, HANDOFF.md, PLAN.md, the current-status block in PROGRESS.md,
-and docs/T3-CODE-WORKFLOW.md. Follow the evidence links needed for the next task;
-do not import the old chat transcript or reread all historical logs.
+You are the Google/Antigravity primary worker for SM-P613. Read AGENTS.md and
+HANDOFF.md's current hardware snapshot and immediate task. Load only the evidence
+and plan gate needed for this milestone; do not import the old conversation or
+read the entire progress history. Use an applicable shared skill from
+.agents/SKILLS.md on demand, not all bodies at startup.
 
-Goal: boot usable native Arch Linux ARM / Omamobile (Omarchy mobile) on this
-dedicated SM-P613. The owner authorizes continued builds, normal supported
-flashing and necessary replacement of the old OS/userdata. Do not ask again
-for this scope; ask only for missing information or required physical actions.
-Preserve unique device material, boot trust and recovery as AGENTS.md requires.
+Follow the standing authorization, provider roles and recovery rules in AGENTS.md.
+Use OpenCode/Claude only for separable scoped tasks and Codex for consequential
+reviews. Select providers explicitly and record actual work; avoid duplicate
+reviews or silently making Codex primary.
 
-Own the implementation, builds and hardware session. Use OpenCode for small
-bounded offline tasks, Claude for scoped implementation/analysis or independent
-review, and Codex for consequential reviews. Select their actual
-provider/model explicitly; if T3 cannot delegate, prepare a separate thread task
-for that provider. Do not route routine work through Codex or claim unused models.
+Inspect live resources and begin with the pending post-return critical-hash check.
+The installed touch candidate failed; diagnostic0002 is built but not packaged/
+flashed. Continue one bounded, evidence-backed milestone at a time. Do not claim
+input/graphics or desktop success from an offline build. Ask only for missing
+information or required physical actions, not scope already authorized.
 
-First inspect actual device/storage/service state. The last installed BOOT is
-bc5523b647096bc12d35f131b23acfe20e1fa25271d98d26b7012e24e92ec010 and its touch
-trial FAILED. Diagnostic0002 is built, not packaged/flashed. Post-return critical
-hashes are pending. Verify recovery and those hashes before another candidate.
-Then continue the next diagnostic, raw packet/GPIO/panel investigation and
-bounded hardware checks. Never disable integrity rejection to claim touch works.
-Basic panel/DRM diagnostics can help resolve touch, but keep desktop integration
-behind actual input/graphics qualification.
-
-Proceed autonomously within that scope. Record actual provider/model work,
-commands/tests and observations. Update progress and replace stale handoff state;
-commit and push each successful milestone. Preserve failures and stop requests.
+Update HANDOFF.md/PROGRESS.md, commit and push verified milestones. Keep exact
+artifact state, failures, remaining checks and next action clear.
 ```
 
 ## 3. Prepare the tablet and SSD when the primary needs them
@@ -84,7 +74,8 @@ One primary still owns shared build outputs and all tablet commands.
 
 ```text
 You are an OpenCode worker on a bounded OFFLINE task for SM-P613.
-Read AGENTS.md and the relevant HANDOFF.md section.
+Read AGENTS.md; use this assigned brief and selected evidence. Load a relevant
+HANDOFF.md section only if needed, and an applicable shared skill on demand.
 
 Task: [one concrete parser, focused test, documentation or utility change].
 Files you may edit: [explicit paths in this worker's separate worktree].
@@ -114,7 +105,8 @@ second implementation/analysis perspective, not as a compulsory duplicate review
 
 ```text
 You are the Anthropic Claude worker/reviewer for this SM-P613 milestone.
-Read AGENTS.md, CLAUDE.md and the relevant HANDOFF.md/evidence sections.
+Read AGENTS.md/CLAUDE.md and only the relevant handoff/evidence sections.
+Use the shared skill index when needed; do not preload every body.
 
 Assigned role: [offline implementation / source analysis / independent review].
 Task and allowed files: [one objective and explicit paths].
@@ -201,8 +193,8 @@ Next action / current tablet, services and mounts:
 For a fresh thread, paste this compact resume prompt:
 
 ```text
-Read AGENTS.md and the latest HANDOFF.md, then only the relevant current progress
-and evidence. Summarize the installed image, last actual test, pending check and
+Read AGENTS.md and the latest HANDOFF.md state/task sections, then only the
+relevant current progress/evidence. Load shared skills on demand from .agents/SKILLS.md. Summarize the installed image, last actual test, pending check and
 next action in a few lines. Inspect live devices/resources before acting, then
 continue the next authorized milestone. Follow the Google/OpenCode/Claude/Codex roles;
 no local model is required. Do not transfer historical4.14 passes to mainline.
@@ -227,3 +219,7 @@ References: [T3 provider overview](https://t3.codes/docs/faq),
 [OpenCode](https://t3.codes/docs/providers-opencode),
 [usage and limits](https://t3.codes/docs/usage),
 [portable handoffs](https://t3.codes/docs/portable-handoffs).
+
+Shared skills: [index](../.agents/SKILLS.md) and
+[selection, discovery and usage notes](WORKSPACE-SKILLS.md). Their project scope
+adds no hooks, proxy, daemon or automatic four-provider invocation.

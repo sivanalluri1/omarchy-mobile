@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "purpose": "Project provenance record; not runtime provider configuration",
+  "source": {
+    "repository": "https://github.com/obra/superpowers",
+    "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "license": "MIT",
+    "copyright": "2025 Jesse Vincent",
+    "license_path": ".agents/vendor/superpowers/LICENSE",
+    "license_sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400"
+  },
+  "scope": "Selected entrypoint snapshots and license only; no upstream hooks or supporting scripts installed or executed",
+  "skills": [
+    {
+      "name": "systematic-debugging",
+      "path": ".agents/skills/systematic-debugging/SKILL.md",
+      "sha256": "785efce678e6ae841d4fdf6b751d5537200fd6f945c9dfd40f14aef9b64eb909",
+      "mode": "adapted",
+      "upstream": {
+        "path": "skills/systematic-debugging/SKILL.md",
+        "archive": ".agents/vendor/superpowers/systematic-debugging.md",
+        "sha256": "4dde5f76c1be1fa303299b7396dfe628ea91ed46e77287886894192647ef7ea8"
+      }
+    },
+    {
+      "name": "verification-before-completion",
+      "path": ".agents/skills/verification-before-completion/SKILL.md",
+      "sha256": "323fc52b0db5009f9847ba8257a3c7f7d17adf8a7cbe43e86265d2a2671837f0",
+      "mode": "adapted",
+      "upstream": {
+        "path": "skills/verification-before-completion/SKILL.md",
+        "archive": ".agents/vendor/superpowers/verification-before-completion.md",
+        "sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3"
+      }
+    },
+    {
+      "name": "compact-milestone",
+      "path": ".agents/skills/compact-milestone/SKILL.md",
+      "sha256": "51f150b7afec61bce3beaba36327c5a826e203573d1985ccc8c5ef615e7f57c4",
+      "mode": "project-authored"
+    }
+  ]
+}
