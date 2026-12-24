@@ -44,16 +44,19 @@ recovery or Download Mode.
 
 | Item | Last verified state |
 | --- | --- |
-| Installed BOOT | First extended-report touch candidate, SHA256 below |
-| Native boot/storage | Booted 7.3.3-gta4xlve, systemd/udev/recovery active, pinned USB SSH, 82 nonvolatile nodes RO, RAM-only mounts |
+| Installed BOOT | Diagnostic 0002 touch candidate (`97f5bad0…`), 100,663,296 bytes |
+| Native boot/storage | Booted 7.3.3-gta4xlve #5, systemd/udev/recovery active, pinned USB SSH, 82 nonvolatile nodes RO, RAM-only mounts |
 | Temperature | Earlier thermistor correction passed 20 exact ADC/lookup comparisons; managed charging remains unqualified |
-| Touch | FAILED: 80-byte profile selected but 64 invalid reports and no valid idle frames; no human gesture test started |
-| Graphics | No DRM nodes; panel enable-GPIO deferred; GPU firmware prepared offline, not loaded/tested on tablet |
-| Recovery deadline | Detached 180-second worker observed; Lineage USB returned; post-return root recovery verified all 5 critical hashes (boot bc5523…, dtbo 121469…, recovery 26aacf…, vbmeta 4f79fd…, vbmeta_system 55ed59…) |
-| Diagnostic 0002 | Packaged as BOOT-only candidate 97f5bad0… (100,663,296 bytes), Codex-reviewed (conditional GO); NOT yet flashed |
+| Touch | Diagnostic 0002 idle check passed with 0 invalid reports, 0 `HIMAX_DIAG128` dumps, and 0 `spi6.0` IRQs (down from 64 invalid reports in Trial 1); physical touch gesture test NOT yet performed (operator did not touch screen during 70s window) |
+| Graphics | No DRM nodes; `panel-himax-hx83102` deferred (`Cannot get enable GPIO`); TLMM GPIO8 (`gpiochip2`, `3500000.pinctrl`, offset 8) reports `consumer=shared flags=0x3`; `lcd_avdd` and `lcd_avee` are `disabled (users=0)`; GPU firmware prepared offline, not loaded/tested on tablet |
+| Recovery deadline | Detached 180-second worker armed (`PID 15736`) and cleanly returned to Lineage Recovery; root ADB post-return verified all 5 critical hashes (`boot` `97f5bad0…`, `dtbo` `12146918…`, `recovery` `26aacf89…`, `vbmeta` `4f79fd04…`, `vbmeta_system` `55ed5925…`) |
+| Diagnostic 0002 | Flashed BOOT-only (`97f5bad0…`), booted, idle/GPIO8/regulator evidence collected, returned to Lineage Recovery; physical touch gesture test still pending |
 | Desktop | Never started on this mainline kernel; historical 4.14 passes do not transfer |
 
-Installed first-trial BOOT (100663296 bytes):
+Installed diagnostic 0002 BOOT (100663296 bytes):
+`97f5bad0e2c3473b1a512522d93363f7f86cd01aa1676cca4fb045ecf65ef300`.
+
+Previous first-trial BOOT (100663296 bytes, failed input):
 `bc5523b647096bc12d35f131b23acfe20e1fa25271d98d26b7012e24e92ec010`.
 
 Temperature-tested BOOT preserved for rollback:
