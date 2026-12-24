@@ -40,7 +40,8 @@ wifi() {
      chroot /mnt/t /usr/bin/tqftpserv -d >/run/tqftp.log 2>&1 </dev/null &
      sleep 1
      chroot /mnt/t /usr/bin/rmtfs -r -P -s -v >/run/rmtfs.log 2>&1 </dev/null &
-     sleep 15; ps | grep -E "[r]mtfs|[t]qftp"
+     # The modem can stall once and be restarted by the kernel (about 45 s).
+     for i in $(seq 1 60); do [ -e /sys/class/net/wlan0 ] && break; sleep 1; done; echo "wlan0_wait_s=$i"; ps | grep -E "[r]mtfs|[t]qftp"
      for r in /sys/class/remoteproc/*; do echo "$(cat $r/name) $(cat $r/state)"; done
      echo == dmesg; dmesg | grep -iE "ath10k|remoteproc0|q6v5|mpss|wlan|cfg80211|regulatory|pdr" | tail -40
      echo == tqftp; tail -30 /run/tqftp.log; echo == rmtfs; tail -15 /run/rmtfs.log

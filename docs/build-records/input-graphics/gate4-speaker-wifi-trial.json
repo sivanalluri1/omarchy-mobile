@@ -1,5 +1,5 @@
 {
-  "result": "WIFI_SCAN_PASS_SPEAKERS_PASS_ASSOCIATION_UNTESTED",
+  "result": "WIFI_ASSOCIATION_PASS_SPEAKERS_PASS",
   "date": "2026-12-24",
   "performed_by": "Claude Opus 5.6 (owner reassigned hardware/build work); no separate Codex review was run",
   "boot": {
@@ -42,15 +42,26 @@
       "band_2_4_ghz": 28,
       "band_5_ghz": 32
     },
-    "association_tested": false
+    "association_tested": true,
+    "association": {
+      "boot": "third",
+      "band": "5 GHz, 80 MHz, 2 streams",
+      "security": "WPA2-PSK CCMP",
+      "own_mac_from_efs_readonly": "applied",
+      "dhcp": "ok",
+      "https": "200, certificate verified",
+      "download_Bps": 14449468,
+      "signal_dbm": -52
+    },
+    "modem_first_start": "third boot only: fatal error dog_hal_common.c:173 stalled initialization 40 s after start, after \"failed to announce new service\"; the kernel restarted the modem and wlan0 appeared at 95.8 s. Cause not established"
   },
   "open": [
-    "ath10k reports an invalid MAC and picks a random one; own address must be provisioned privately",
+    "own MAC is read from EFS and applied by the trial script; the installed system still needs a private provisioning step",
     "regulatory.db must be available before cfg80211 initialises, or be reloaded",
     "modem_pr/mcfg files requested over tqftp are absent; Wi-Fi came up without them",
     "earlier va_macro AFE clock errors did not recur in this boot; cause not established"
   ],
-  "post_return_hashes": "first boot: boot, dtbo, recovery, vbmeta, vbmeta_system as expected; modemst1, modemst2, fsg, fsc, persist, efs match pre-test backups. Second boot: pending recovery ADB",
+  "post_return_hashes": "first and second boots: all five boot-chain partitions as expected; modemst1, modemst2, fsg, fsc, persist, efs unchanged. Third boot: pending recovery ADB",
   "in_trial_hashes": "boot da4116e8, dtbo 12146918, recovery 26aacf89, vbmeta 4f79fd04, vbmeta_system 55ed5925",
   "battery": {
     "capacity_pct": 100,
