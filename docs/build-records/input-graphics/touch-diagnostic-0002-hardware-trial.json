@@ -13,12 +13,24 @@
     "READY name=Himax Touchscreen x=0..1199 y=0..1999 seconds=10",
     "RESULT downs=0 ups=0 moves=0 frames=0 max_active=0 longest_active_frames=0 remaining=0 dropped=0 out_of_bounds=0 x_min=2147483647 x_max=-2147483648 y_min=2147483647 y_max=-2147483648"
   ],
-  "invalid_report_messages_after_idle": 0,
-  "himax_diag128_dumps_captured": 0,
-  "spi6_irq_count_after_idle": 0,
-  "spi_controller_irq_count": 4,
+  "invalid_report_messages_after_idle": 56,
+  "himax_diag128_dumps_captured": 3,
+  "himax_diag128_decoded": {
+    "dumps_count": 3,
+    "hex_chars_each": 256,
+    "bytes_each": 128,
+    "bytes_0_to_55": "all 0xEC (56 bytes, sum=0x33a0)",
+    "bytes_56_to_127": "all 0x00 (72 bytes)",
+    "sum56_hex": "0x33a0",
+    "sum80_hex": "0x33a0",
+    "period_seconds": 1.107,
+    "interpretation": "Confirmed Samsung/Himax all-0xEC ESD/reset-required notification, not coordinate data or SPI byte displacement"
+  },
+  "spi6_irq_count_after_idle": 56,
+  "spi_controller_irq_count": 116,
+  "first_boot_note": "On the earlier boot (11 min uptime after Download Mode), spi6.0 fired 0 IRQs; on the fresh reboot from Lineage Recovery, spi6.0 fired 56 IRQs (~1.107 s period) producing all three bounded HIMAX_DIAG128 dumps.",
   "operator_interaction_trial_completed": false,
-  "operator_interaction_note": "Operator did not touch screen during the 70-second probe window; physical touch response on diagnostic 0002 remains untested",
+  "operator_interaction_note": "Stopped before operator gestures per test plan after raw HIMAX_DIAG128 capture confirmed all-0xEC ESD/reset-required reports.",
   "touch_fix_validated": false,
   "gpio8_tlmm_metadata": {
     "device": "/dev/gpiochip2",
@@ -48,5 +60,5 @@
     "vbmeta_system": "55ed5925b5fa9fd354180f3a6c261ef0e553e03b830e5e3d4db31b12f5ef3b85"
   },
   "gpu_firmware_staged_on_tablet": false,
-  "next_step": "Either run an attended physical touch test on already-installed diagnostic 0002 BOOT (no reflash needed) and/or resolve the TLMM GPIO8 reset-gpios vs enable-gpios conflict blocking panel-himax-hx83102 and lcd_avdd/lcd_avee."
+  "next_step": "Resolve the TLMM GPIO8 reset-gpios (active-low) vs enable-gpios (active-high) DT conflict blocking panel-himax-hx83102 and lcd_avdd/lcd_avee, then re-test TDDI panel + touch bring-up."
 }

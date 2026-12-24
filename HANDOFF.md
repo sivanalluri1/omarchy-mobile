@@ -47,7 +47,7 @@ recovery or Download Mode.
 | Installed BOOT | Diagnostic 0002 touch candidate (`97f5bad0…`), 100,663,296 bytes |
 | Native boot/storage | Booted 7.3.3-gta4xlve #5, systemd/udev/recovery active, pinned USB SSH, 82 nonvolatile nodes RO, RAM-only mounts |
 | Temperature | Earlier thermistor correction passed 20 exact ADC/lookup comparisons; managed charging remains unqualified |
-| Touch | Diagnostic 0002 idle check passed with 0 invalid reports, 0 `HIMAX_DIAG128` dumps, and 0 `spi6.0` IRQs (down from 64 invalid reports in Trial 1); physical touch gesture test NOT yet performed (operator did not touch screen during 70s window) |
+| Touch | Diagnostic 0002 captured all 3 bounded `HIMAX_DIAG128` dumps (256 hex chars / 128 bytes each): bytes `0..55` are all `0xEC` (`56 × 0xEC = 0x33A0`) and bytes `56..127` are all `0x00`, firing every ~1.107 s (56 invalid reports). This confirms the Samsung/Himax all-`0xEC` ESD / display-reset-required notification (not SPI displacement); stopped before gestures |
 | Graphics | No DRM nodes; `panel-himax-hx83102` deferred (`Cannot get enable GPIO`); TLMM GPIO8 (`gpiochip2`, `3500000.pinctrl`, offset 8) reports `consumer=shared flags=0x3`; `lcd_avdd` and `lcd_avee` are `disabled (users=0)`; GPU firmware prepared offline, not loaded/tested on tablet |
 | Recovery deadline | Detached 180-second worker armed (`PID 15736`) and cleanly returned to Lineage Recovery; root ADB post-return verified all 5 critical hashes (`boot` `97f5bad0…`, `dtbo` `12146918…`, `recovery` `26aacf89…`, `vbmeta` `4f79fd04…`, `vbmeta_system` `55ed5925…`) |
 | Diagnostic 0002 | Flashed BOOT-only (`97f5bad0…`), booted, idle/GPIO8/regulator evidence collected, returned to Lineage Recovery; physical touch gesture test still pending |

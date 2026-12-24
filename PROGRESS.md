@@ -13,8 +13,8 @@ and docs/T3-CODE-WORKFLOW.md for setup, prompts and task boundaries.
 - [x] Touch source audit, helper tests, compiled schema/ABI checks and diagnostic0002 build.
 - [x] First 80-byte touch candidate flashed and observed; FAILED input, not a fix.
 - [x] Post-return recovery critical-hash check (all 5 critical partitions verified via three-way readback).
-- [x] Diagnostic 0002 BOOT candidate (`97f5bad0…`, Codex-reviewed) flashed, booted, idle/GPIO8/regulator diagnostics collected, and 180s recovery deadline + all 5 post-return recovery hashes verified.
-- [ ] Run attended physical touch gesture test on diagnostic 0002 BOOT and resolve TLMM GPIO8 (`reset-gpios` vs `enable-gpios`) conflict blocking `panel-himax-hx83102` and `lcd_avdd`/`lcd_avee`.
+- [x] Diagnostic 0002 BOOT candidate (`97f5bad0…`, Codex-reviewed) flashed, booted, captured all 3 bounded `HIMAX_DIAG128` raw dumps confirming 56×`0xEC` + 72×`0x00` ESD/reset-required reports (`0x33A0`), collected TLMM GPIO8 (`consumer=shared flags=0x3`) and regulator (`lcd_avdd`/`lcd_avee` disabled) evidence, and verified 180s recovery deadline + all 5 post-return recovery hashes.
+- [ ] Resolve TLMM GPIO8 (`reset-gpios` vs `enable-gpios`) DT conflict blocking `panel-himax-hx83102` and `lcd_avdd`/`lcd_avee`, then re-qualify TDDI display + touch.
 - [ ] Qualify input, GPU firmware/DRM/render and then mainline desktop.
 
 Last session ended with tablet poweroff and drive ejection. No hardware/build
