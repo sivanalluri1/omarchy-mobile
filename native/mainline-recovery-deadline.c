@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT
  * Explicit bounded diagnostic recovery deadline, RAM-root-only deployment.
+ * 30-1800 s; start it as "@name" to survive a switch to a new root.
  * Does not flash, mount or change persistent storage. Requires root on tablet.
  */
 #define _GNU_SOURCE
@@ -15,7 +16,7 @@ int main(int argc, char **argv) {
     if (argc != 2 || geteuid() != 0) return 2;
     char *end;
     long seconds = strtol(argv[1], &end, 10);
-    if (*end || seconds < 30 || seconds > 300) return 2;
+    if (*end || seconds < 30 || seconds > 1800) return 2;
     pid_t pid = fork();
     if (pid < 0) return 1;
     if (pid > 0) { printf("%ld\n", (long)pid); return 0; }

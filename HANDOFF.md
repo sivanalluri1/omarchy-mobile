@@ -51,7 +51,7 @@ recovery or Download Mode.
 | Graphics | Display + Adreno 618 GPU + Hyprland PASSED on mainline 7.3.3 (`8e67440d…`): `panel-himax-hx83102` bound, `OpenGL ES 3.2 Mesa 26.3.2-arch1.1`, `Vendor: freedreno`, `Renderer: FD618`, `5000000.gpu` `active` with `1592` hardware `gpu-irq`s, 0 auth rejections, non-root `Hyprland 0.57.2` live on `DSI-1 1200x2000@60Hz` (RAM-only Arch rootfs, zero KGSL/Zink bridges) |
 | Recovery deadline | Detached recovery deadline verified across all trials; 5 critical partition hashes match (`boot` `8e67440d…`, `dtbo` `12146918…`, `recovery` `26aacf89…`, `vbmeta` `4f79fd04…`, `vbmeta_system` `55ed5925…`) |
 | Remoteprocs / Audio / Wi-Fi | 2026-12-24 RAM trial: MPSS/CDSP/ADSP running; both speaker amps probe cleanly and the owner heard both sides; `wlan0` up with own board file, joined the owner's 5 GHz network with its own MAC, DHCP and verified HTTPS at about 14 MB/s. The modem stalled on first start once in three boots and was restarted by the kernel. Not yet: headset, microphones. [Record](docs/build-records/input-graphics/gate4-speaker-wifi-trial.json) |
-| Next milestone | The Omamobile shell from a RAM root, then the persistent root. Trial recipe: `scripts/gate4-radio-audio-trial.sh` |
+| Next milestone | Omamobile shell from RAM: image built, first boot pending (`scripts/gate4-shell-trial.sh`, see docs/gate4-device-package.md). Then the persistent root |
 | Desktop | Hyprland + foot ran from RAM on 7.3.3; the Omamobile shell has not been started on it |
 
 Installed Gate 4 BOOT (100663296 bytes):

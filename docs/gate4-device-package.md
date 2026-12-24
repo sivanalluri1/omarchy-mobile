@@ -75,3 +75,28 @@ Recommend ext4 on `userdata`, with the installed kernel still in BOOT:
 Do this after Wi-Fi and speakers pass from RAM. It needs its own initramfs,
 VM test and review; the diagnostic guard stays as it is, and
 `device.conf` keeps `ram-only` with an empty write list until then.
+
+## Omamobile shell in RAM (built, not yet booted)
+
+Omamobile's published, signed packages plus our device package, run entirely
+from tablet RAM. Working files: `build/gate4-shell-root` on the SSD; prepared
+root: Docker volume `omarchy-p613-gate4-shell-root`.
+
+| Step | Script |
+| --- | --- |
+| Check the Arch ARM tarball and keyrings against upstream's pinned keys | `scripts/gate4-shell-verify-keys.sh` |
+| Build container | `scripts/gate4-shell-container-setup.sh` |
+| Device packages (qrtr, rmtfs, tqftpserv, ours) | `scripts/gate4-shell-device-packages.sh` |
+| Install 614 packages from `configs/mainline/gate4-shell-packages.txt` | `scripts/gate4-shell-root-inside.sh` |
+| Modules, firmware, USB link, SSH | `scripts/gate4-shell-finish-inside.sh` |
+| Omamobile's own first boot, in a container | `scripts/gate4-shell-firstboot-inside.sh` |
+| Tablet scale 1.6, storage guard, squashfs | `scripts/gate4-shell-pack-inside.sh` |
+| Hardware trial | `scripts/gate4-shell-trial.sh` |
+
+- Mesa and vulkan-freedreno come from Arch: Omamobile's Mesa has no freedreno.
+- aquamarine comes from Arch too: the pinned 0.16.0-1 needs an older
+  libdisplay-info than the repositories now have.
+- `mise` and `updatedb` are not installed, so first boot reported those two steps.
+- The trial hands over with `systemctl --force soft-reboot`. The recovery timer
+  runs as `@deadline` so it survives; the storage guard restarts in the new root
+  and reboots to recovery if it fails. Both need checking on the tablet.
