@@ -1,6 +1,8 @@
 # Gate 4 device package: Wi-Fi, speakers and storage
 
-Status: offline source and tests only. Nothing here has run on the tablet.
+Status: the kernel fix, firmware layout and rmtfs/tqftpserv commands passed a RAM
+trial on 2026-12-24 (`build-records/input-graphics/gate4-speaker-wifi-trial.json`).
+The installed package itself and its units have not run on the tablet.
 
 ## Wi-Fi: corrected requirements
 
@@ -13,7 +15,7 @@ Reading ath10k 7.3.3, rmtfs 1.3 and tqftpserv 1.3 changes that list:
 | `qcom/sm7125/gta4xlve/wlanmdsp.mbn` | The modem fetches it through tqftpserv, which searches only the remoteproc firmware directory | Was staged in the ath10k directory; the staging tool moves it |
 | `tqftpserv` | Serves that file | Upstream package |
 | `rmtfs -r -P -s` | MPSS does not boot by itself; `-s` starts it, `-r` keeps modem writes in RAM | Upstream package plus our drop-in |
-| `ath10k/WCN3990/hw1.0/board.bin` | This model's calibration | **Missing**, see below |
+| `ath10k/WCN3990/hw1.0/board.bin` | This model's calibration | Read from the tablet's vendor image, hash matches |
 | No `board-2.bin` | ath10k tries it first. linux-firmware's copy has generic `qmi-board-id=ff` and `=67` entries that could replace our calibration | Preflight refuses it |
 
 The kernel's `qcom_pd_mapper` already covers sm7125 including `wlan_pd`, so the

@@ -10,6 +10,8 @@ independent review in a separate worktree when editing. Follow the assigned file
 scope and acceptance checks; return results and limitations to the primary.
 Do not run tablet commands or control shared build outputs. The owner's standing
 authorization and all recovery/evidence rules are defined in AGENTS.md.
+When the owner makes Claude the primary, it may also do builds and tablet work
+(see the owner clarification in AGENTS.md).
 This is an entry point, not a separate policy or automatic T3 provider selection.
 
 If launched as the native quota-fallback primary, coordinate OFFLINE work under

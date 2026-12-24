@@ -1,0 +1,40 @@
+{
+  "result": "WIFI_SCAN_PASS_SPEAKER_DRIVER_PASS_AUDIBILITY_UNCONFIRMED",
+  "date": "2026-12-24",
+  "performed_by": "Claude Opus 5.6 (owner reassigned hardware/build work); no separate Codex review was run",
+  "boot": {
+    "sha256": "da4116e8c26fcbeda32fbb90f8f0f97ebcb57b22fe38cb03148fb05506ab83ce",
+    "bytes": 100663296,
+    "kernel": "7.3.3-gta4xlve #6",
+    "image_gz_sha256": "18063196b9261de692333b71d162b35e0914b8d1d89b5efbac12ce92d59228d9",
+    "changes_from_previous_boot": ["patches/mainline/audio/7.3.3/0001", "configs/mainline/gate4.config"],
+    "ramdisk_and_dtb_unchanged": true,
+    "module_symvers_unchanged": true,
+    "write_scope": ["boot"],
+    "rollback_boot_sha256": "8e67440d5325b37d4c61ac34abccf102006429cd963d0ef1b2b67320aceaf9e9"
+  },
+  "storage_boundary": "82 UFS nodes read-only; firmware, modules and tools in tmpfs; rmtfs -r",
+  "speakers": {
+    "both_tas2562_probed_without_register_errors": true,
+    "ucm_control_names_present": true,
+    "playback": "two 4 s alternating L/R tones at about -37 dBFS through hw:0,0, aplay exit 0",
+    "heard_by_owner": null
+  },
+  "wifi": {
+    "interface": "wlan0",
+    "firmware": "WLAN.HL.3.2.2-00715-QCAHLSWMTPLZ-1",
+    "qmi": "chip_id 0x320 board_id 0xff",
+    "board_file": "own Samsung board.bin, a3b0033a (board id 0xff would have matched a generic board-2.bin entry)",
+    "scan": {"networks": 60, "band_2_4_ghz": 28, "band_5_ghz": 32},
+    "association_tested": false
+  },
+  "open": [
+    "ath10k reports an invalid MAC and picks a random one; own address must be provisioned privately",
+    "regulatory.db must be available before cfg80211 initialises, or be reloaded",
+    "modem_pr/mcfg files requested over tqftp are absent; Wi-Fi came up without them",
+    "earlier va_macro AFE clock errors did not recur in this boot; cause not established"
+  ],
+  "post_return_hashes": "pending: recovery ADB must be re-enabled by the owner",
+  "in_trial_hashes": "boot da4116e8, dtbo 12146918, recovery 26aacf89, vbmeta 4f79fd04, vbmeta_system 55ed5925",
+  "battery": {"capacity_pct": 100, "temp_deci_c": 267}
+}

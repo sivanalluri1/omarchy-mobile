@@ -47,6 +47,11 @@ things. Preserve failed and incomplete trials as such.
 
 ## Provider responsibilities
 
+Owner clarification, 2026-12-24: the roles below are guidelines. Any provider may
+do any work, including builds, flashing and tablet sessions, depending on usage
+limits. Where text below or in CLAUDE.md reserves work for Google, this wins. The
+technical rules stand: one primary owns hardware and shared builds at a time.
+
 - Google through the connected Antigravity provider is the primary worker in T3:
   owns planning, investigation, implementation, builds, integration and hardware
   sessions. Use the actual model exposed by the connected account; record it.

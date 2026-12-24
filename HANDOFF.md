@@ -44,17 +44,20 @@ recovery or Download Mode.
 
 | Item | Last verified state |
 | --- | --- |
-| Installed BOOT | MDSS-reset + panel-GPIO8 + diagnostic 0002 candidate (`8e67440d…`), 100,663,296 bytes |
+| Installed BOOT | Gate 4 candidate `da4116e8…` (kernel #6: previous image + tas2562 deferral patch + built-in GPIO proxy); image in private/gate4-boot/candidate |
 | Native boot/storage | Booted 7.3.3-gta4xlve #5, systemd/udev/recovery active, pinned USB SSH, 82 nonvolatile nodes RO, RAM-only mounts |
 | Temperature | Earlier thermistor correction passed 20 exact ADC/lookup comparisons; managed charging remains unqualified |
 | Touch | PASSED on mainline 7.3.3 (`8e67440d…`): 10s idle clean (0 events, 0 invalid reports); 70s gesture trial passed (`downs=16 ups=16 moves=774 frames=559 max_active=2 longest_active_frames=238 remaining=0 dropped=0 out_of_bounds=0`, 622 clean `spi6.0` IRQs, 0 invalid reports) |
 | Graphics | Display + Adreno 618 GPU + Hyprland PASSED on mainline 7.3.3 (`8e67440d…`): `panel-himax-hx83102` bound, `OpenGL ES 3.2 Mesa 26.3.2-arch1.1`, `Vendor: freedreno`, `Renderer: FD618`, `5000000.gpu` `active` with `1592` hardware `gpu-irq`s, 0 auth rejections, non-root `Hyprland 0.57.2` live on `DSI-1 1200x2000@60Hz` (RAM-only Arch rootfs, zero KGSL/Zink bridges) |
 | Recovery deadline | Detached recovery deadline verified across all trials; 5 critical partition hashes match (`boot` `8e67440d…`, `dtbo` `12146918…`, `recovery` `26aacf89…`, `vbmeta` `4f79fd04…`, `vbmeta_system` `55ed5925…`) |
-| Remoteprocs / Audio | `modem` (MPSS), `cdsp`, and `adsp` all authenticated and `running` from own-device firmware on mainline `7.3.3`; ALSA `card0: Galaxy Tab S6 Lite` + `wcd938x` + Headset Jack bound; speaker amps and `wlan0` not working yet; corrected causes and fixes in [Gate 4 device package](docs/gate4-device-package.md) (do NOT add `board-2.bin`) |
-| Next milestone | Google: rebuild kernel with `patches/mainline/audio/7.3.3/0001` + `configs/mainline/gate4.config`, package BOOT-only candidate, Codex review; read Samsung `bdwlan.bin` (`a3b0033a…`) read-only from the tablet; then RAM-only speaker and Wi-Fi trial per the trial order in docs/gate4-device-package.md |
+| Remoteprocs / Audio / Wi-Fi | 2026-12-24 RAM trial: MPSS/CDSP/ADSP running; both speaker amps probe cleanly and playback completes (audibility awaiting owner); `wlan0` up with own board file, scan found 60 networks. Not yet: association, own MAC, headset, microphones. [Record](docs/build-records/input-graphics/gate4-speaker-wifi-trial.json) |
+| Next milestone | Owner re-enables recovery ADB: verify post-return hashes. Then Wi-Fi association and the Omamobile shell from a RAM root, then the persistent root. Trial recipe: `scripts/gate4-radio-audio-trial.sh` |
 | Desktop | Hyprland + foot ran from RAM on 7.3.3; the Omamobile shell has not been started on it |
 
-Installed MDSS-reset + panel-GPIO8 + diagnostic 0002 BOOT (100663296 bytes):
+Installed Gate 4 BOOT (100663296 bytes):
+`da4116e8c26fcbeda32fbb90f8f0f97ebcb57b22fe38cb03148fb05506ab83ce`.
+
+Previous MDSS-reset + panel-GPIO8 + diagnostic 0002 BOOT (100663296 bytes, immediate rollback):
 `8e67440d5325b37d4c61ac34abccf102006429cd963d0ef1b2b67320aceaf9e9`.
 
 Previous panel-GPIO8 BOOT (100663296 bytes):
@@ -164,6 +167,9 @@ linux-firmware commit 599764611a8ac213c6aa6dad17c941c2f46b53cb and own-device ha
 File presence is not firmware authentication or GPU hardware qualification.
 
 ## Operational lessons
+
+`adb reboot download` from Lineage Recovery enters Samsung Download Mode without
+buttons, and the 2026-12-24 flash and boot needed no cable replug.
 
 USB can retain an old mode identity after transitions. Inspect descriptors/mode;
 a tablet-only reconnect at the Mac end has helped. USBDeviceOpen 0xe00002d8 is
