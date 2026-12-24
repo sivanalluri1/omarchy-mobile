@@ -1,5 +1,5 @@
 {
-  "result": "WIFI_SCAN_PASS_SPEAKER_DRIVER_PASS_AUDIBILITY_UNCONFIRMED",
+  "result": "WIFI_SCAN_PASS_SPEAKERS_PASS_ASSOCIATION_UNTESTED",
   "date": "2026-12-24",
   "performed_by": "Claude Opus 5.6 (owner reassigned hardware/build work); no separate Codex review was run",
   "boot": {
@@ -7,25 +7,41 @@
     "bytes": 100663296,
     "kernel": "7.3.3-gta4xlve #6",
     "image_gz_sha256": "18063196b9261de692333b71d162b35e0914b8d1d89b5efbac12ce92d59228d9",
-    "changes_from_previous_boot": ["patches/mainline/audio/7.3.3/0001", "configs/mainline/gate4.config"],
+    "changes_from_previous_boot": [
+      "patches/mainline/audio/7.3.3/0001",
+      "configs/mainline/gate4.config"
+    ],
     "ramdisk_and_dtb_unchanged": true,
     "module_symvers_unchanged": true,
-    "write_scope": ["boot"],
+    "write_scope": [
+      "boot"
+    ],
     "rollback_boot_sha256": "8e67440d5325b37d4c61ac34abccf102006429cd963d0ef1b2b67320aceaf9e9"
   },
   "storage_boundary": "82 UFS nodes read-only; firmware, modules and tools in tmpfs; rmtfs -r",
   "speakers": {
     "both_tas2562_probed_without_register_errors": true,
     "ucm_control_names_present": true,
-    "playback": "two 4 s alternating L/R tones at about -37 dBFS through hw:0,0, aplay exit 0",
-    "heard_by_owner": null
+    "playback": "first boot: two 4 s L/R tones at -36 dB digital volume, not heard by owner",
+    "heard_by_owner": true,
+    "second_boot": {
+      "method": "one side at a time, left then right, at -36, -30, -24, -18, -12 dB; amplifier gain unchanged at 16",
+      "owner": "heard both sides; the first audible step was not recorded",
+      "amp_state": "both active (PWR_CTRL 0x0c), 48 kHz frame clock detected (TDM_DET 0x14)",
+      "latched_faults": "none at first playback; INT_LTCH0 0x04 in later steps, read as the TDM clock stopping between plays",
+      "conclusion": "no driver fault; -36 dB was too quiet"
+    }
   },
   "wifi": {
     "interface": "wlan0",
     "firmware": "WLAN.HL.3.2.2-00715-QCAHLSWMTPLZ-1",
     "qmi": "chip_id 0x320 board_id 0xff",
     "board_file": "own Samsung board.bin, a3b0033a (board id 0xff would have matched a generic board-2.bin entry)",
-    "scan": {"networks": 60, "band_2_4_ghz": 28, "band_5_ghz": 32},
+    "scan": {
+      "networks": 60,
+      "band_2_4_ghz": 28,
+      "band_5_ghz": 32
+    },
     "association_tested": false
   },
   "open": [
@@ -34,7 +50,10 @@
     "modem_pr/mcfg files requested over tqftp are absent; Wi-Fi came up without them",
     "earlier va_macro AFE clock errors did not recur in this boot; cause not established"
   ],
-  "post_return_hashes": "pending: recovery ADB must be re-enabled by the owner",
+  "post_return_hashes": "first boot: boot, dtbo, recovery, vbmeta, vbmeta_system as expected; modemst1, modemst2, fsg, fsc, persist, efs match pre-test backups. Second boot: pending recovery ADB",
   "in_trial_hashes": "boot da4116e8, dtbo 12146918, recovery 26aacf89, vbmeta 4f79fd04, vbmeta_system 55ed5925",
-  "battery": {"capacity_pct": 100, "temp_deci_c": 267}
+  "battery": {
+    "capacity_pct": 100,
+    "temp_deci_c": 267
+  }
 }

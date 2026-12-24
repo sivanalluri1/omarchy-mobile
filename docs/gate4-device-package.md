@@ -47,7 +47,7 @@ later cannot repair that. The fix is both:
 The patched file compiles without warnings using the recorded build command, and
 `olddefconfig` changes only that one option. The full kernel was not rebuilt.
 
-The UCM profile covers speakers only, limited to -36 dB with amplifier gain
+The UCM profile covers speakers only, set to -18 dB (tones were tested up to -12 dB) with amplifier gain
 untouched. Control names come from driver source and are unconfirmed on hardware.
 Separate open fault: the ADSP rejected AFE clock votes (`-22`, then `-110`) for
 `va_macro`. It may affect microphones and headset; its cause is not known.
