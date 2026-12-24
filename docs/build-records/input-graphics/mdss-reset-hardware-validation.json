@@ -1,0 +1,58 @@
+{
+  "result": "HARDWARE_PASS_DISPLAY_AND_TOUCH",
+  "pit_matched_baseline": true,
+  "boot_upload_successful": true,
+  "native_boot_candidate_sha256": "8e67440d5325b37d4c61ac34abccf102006429cd963d0ef1b2b67320aceaf9e9",
+  "kernel_uname": "Linux archlinux 7.3.3-gta4xlve #5 SMP PREEMPT Tue Dec 22 04:00:09 UTC 2026 aarch64 GNU/Linux",
+  "dt_patches": [
+    "patches/mainline/input/7.3.3/0003-gta4xlve-delete-inherited-panel-reset-gpio-and-supplies.patch",
+    "patches/mainline/input/7.3.3/0004-gta4xlve-add-mdss-core-reset-for-clean-splash-handoff.patch"
+  ],
+  "five_native_hashes_verified": true,
+  "nonvolatile_nodes_ro": 82,
+  "ram_only_mounts_verified": true,
+  "recovery_deadline_armed_and_returned_to_recovery": true,
+  "recovery_deadline_seconds": 180,
+  "display_validation": {
+    "mdss_resets_property_present": true,
+    "panel_driver_bound": "panel-himax-hx83102",
+    "gpio8_tlmm_metadata": "gpiochip2 3500000.pinctrl offset=8 consumer=enable flags=0x3",
+    "drm_devices": ["/dev/dri/card0", "/dev/dri/renderD128"],
+    "fbdev": "fb0: msmdrmfb frame buffer device",
+    "backlight_write_425_succeeded": true,
+    "rcg_errors": 0,
+    "dsi_err_worker_errors": 0,
+    "dsi_timeout_errors": 0,
+    "regulators": {
+      "ldo13": "enabled 1856000 uV users=1",
+      "lcd_avdd": "enabled 5500000 uV users=1",
+      "lcd_avee": "enabled 5500000 uV users=1"
+    },
+    "operator_confirmed_visible_white_top_half": true,
+    "display_pass": true
+  },
+  "touch_validation": {
+    "idle_10s": "RESULT downs=0 ups=0 moves=0 frames=0 max_active=0 longest_active_frames=0 remaining=0 dropped=0 out_of_bounds=0",
+    "interaction_70s": "RESULT downs=16 ups=16 moves=774 frames=559 max_active=2 longest_active_frames=238 remaining=0 dropped=0 out_of_bounds=0 x_min=142 x_max=919 y_min=276 y_max=1906",
+    "invalid_report_messages": 0,
+    "himax_diag128_dumps": 0,
+    "spi6_irq_count_after_gestures": 622,
+    "spi_controller_irq_count": 1248,
+    "touch_pass": true
+  },
+  "thermal_battery": {
+    "native_start": { "capacity_pct": 100, "temp_deci_c": 264, "voltage_uv": 4366000 },
+    "native_end": { "capacity_pct": 100, "temp_deci_c": 265, "voltage_uv": 4366000 },
+    "post_recovery": { "capacity_pct": 100, "temp_deci_c": 267, "voltage_uv": 4340000 }
+  },
+  "post_recovery_hashes_verified": true,
+  "post_recovery_hashes": {
+    "boot": "8e67440d5325b37d4c61ac34abccf102006429cd963d0ef1b2b67320aceaf9e9",
+    "dtbo": "12146918e6a365868fcf362a0989d6d430a64a52c330f21f24894caf815565e3",
+    "recovery": "26aacf89678972f4d5b967cf027fc3ccb342213ab56966462bcb24219ec748c5",
+    "vbmeta": "4f79fd04727c6ac30619acb1fad20ae8e18e2ec908198021a195eb83cd398138",
+    "vbmeta_system": "55ed5925b5fa9fd354180f3a6c261ef0e553e03b830e5e3d4db31b12f5ef3b85"
+  },
+  "gpu_firmware_staged_on_tablet": false,
+  "next_step": "Validate prepared GPU firmware (a630_sqe.fw, a630_gmu.bin, own-device a615_zap.mbn) through the normal mainline loader and establish DRM/KMS/Adreno render behavior, then progress to Gate 4 Omamobile desktop integration."
+}

@@ -15,7 +15,8 @@ and docs/T3-CODE-WORKFLOW.md for setup, prompts and task boundaries.
 - [x] Post-return recovery critical-hash check (all 5 critical partitions verified via three-way readback).
 - [x] Diagnostic 0002 BOOT candidate (`97f5bad0…`, Codex-reviewed) flashed, booted, captured all 3 bounded `HIMAX_DIAG128` raw dumps confirming 56×`0xEC` + 72×`0x00` ESD/reset-required reports (`0x33A0`), collected TLMM GPIO8 (`consumer=shared flags=0x3`) and regulator (`lcd_avdd`/`lcd_avee` disabled) evidence, and verified 180s recovery deadline + all 5 post-return recovery hashes.
 - [x] Resolved TLMM GPIO8 DT conflict (patch 0003) and hardware-tested BOOT `15001a16…`: `panel-himax-hx83102` bound, `/dev/dri/card0` + `renderD128` + `fb0` + `lcd_avdd`/`lcd_avee` enabled, recurring `0xEC` ESD storm cleared, 180s recovery deadline + all 5 post-return recovery hashes verified.
-- [ ] Resolve remaining display black-screen (`disp_cc_mdss_pclk0_clk_src` RCG / `dsi_err_worker: status=4`) and post-reset touch silence (`spi6.0` 0 new IRQs during gestures), then qualify GPU firmware/DRM/render and mainline Omamobile desktop.
+- [x] Mainline 7.3.3 display and multi-touch hardware validation PASSED on BOOT `8e67440d…` (DT patches 0003 + 0004): visible `/dev/fb0` output + backlight `425`, `/dev/dri/card0` + `renderD128`, 0 RCG/DSI errors, 10s idle clean, 70s gesture trial (`downs=16 ups=16 moves=774 frames=559 max_active=2 remaining=0 dropped=0 out_of_bounds=0`, 0 invalid reports), 180s recovery deadline + all 5 post-return recovery hashes verified.
+- [ ] Qualify prepared GPU firmware (`a630_sqe.fw`, `a630_gmu.bin`, `a615_zap.mbn`) and Adreno DRM/render on mainline 7.3.3, then integrate Gate 4 Omamobile desktop.
 - [ ] Qualify input, GPU firmware/DRM/render and then mainline desktop.
 
 Last session ended with tablet poweroff and drive ejection. No hardware/build

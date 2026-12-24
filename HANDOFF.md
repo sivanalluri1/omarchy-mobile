@@ -44,16 +44,19 @@ recovery or Download Mode.
 
 | Item | Last verified state |
 | --- | --- |
-| Installed BOOT | Panel-GPIO8 candidate (`15001a16…`), 100,663,296 bytes (diagnostic 0002 kernel + DT patch 0003) |
+| Installed BOOT | MDSS-reset + panel-GPIO8 + diagnostic 0002 candidate (`8e67440d…`), 100,663,296 bytes |
 | Native boot/storage | Booted 7.3.3-gta4xlve #5, systemd/udev/recovery active, pinned USB SSH, 82 nonvolatile nodes RO, RAM-only mounts |
 | Temperature | Earlier thermistor correction passed 20 exact ADC/lookup comparisons; managed charging remains unqualified |
-| Touch | Panel-GPIO8 trial cleared the recurring `0xEC` ESD storm after `fb0` came up (only 1 early `0xEC` at `t=2.2 s`, 0 new invalid reports in idle or gestures), but 70s physical gesture test recorded 0 events and 0 new `spi6.0` IRQs (touch probed at `t=0.78 s` before panel pulsed GPIO8 reset at `t=0.95 s`); touch remains UNQUALIFIED |
-| Graphics | `panel-himax-hx83102` bound cleanly, TLMM GPIO8 is `consumer=enable flags=0x3`, `/dev/dri/card0` + `renderD128` + `card0-DSI-1 (1200x2000)` + `fb0: msmdrmfb` + backlight (`255/425`) + `ldo13`/`lcd_avdd`/`lcd_avee` all enabled; however screen remained black with `disp_cc_mdss_pclk0_clk_src: rcg didn't update its configuration` and `dsi_err_worker: status=4`; GPU firmware prepared offline, not yet staged/tested |
-| Recovery deadline | Detached 180-second worker armed (`PID 3822`) and cleanly returned to Lineage Recovery; root ADB post-return verified all 5 critical hashes (`boot` `15001a16…`, `dtbo` `12146918…`, `recovery` `26aacf89…`, `vbmeta` `4f79fd04…`, `vbmeta_system` `55ed5925…`) |
-| Panel-GPIO8 (patch 0003) | Flashed BOOT-only (`15001a16…`), booted, verified panel/DRM/rails and post-return recovery hashes; black screen (`pclk0` RCG / `dsi_err_worker`) and post-reset touch silence remain open |
+| Touch | PASSED on mainline 7.3.3 (`8e67440d…`): 10s idle clean (0 events, 0 invalid reports); 70s gesture trial passed (`downs=16 ups=16 moves=774 frames=559 max_active=2 longest_active_frames=238 remaining=0 dropped=0 out_of_bounds=0`, 622 clean `spi6.0` IRQs, 0 invalid reports) |
+| Graphics | Display PASSED on mainline 7.3.3 (`8e67440d…`): `panel-himax-hx83102` bound, TLMM GPIO8 `consumer=enable flags=0x3`, `/dev/dri/card0` + `renderD128` + `fb0: msmdrmfb` up, backlight write `425` succeeded, `ldo13`/`lcd_avdd`/`lcd_avee` enabled, 0 RCG/DSI/timeout errors, owner confirmed visible white output on `/dev/fb0`; GPU firmware (`a630_sqe.fw`, `a630_gmu.bin`, `a615_zap.mbn`) prepared offline, not yet loaded/tested on tablet |
+| Recovery deadline | Detached 180-second worker armed (`PID 4154`) and cleanly returned to Lineage Recovery; root ADB post-return verified all 5 critical hashes (`boot` `8e67440d…`, `dtbo` `12146918…`, `recovery` `26aacf89…`, `vbmeta` `4f79fd04…`, `vbmeta_system` `55ed5925…`) |
+| Next milestone | Validate prepared GPU firmware through normal mainline loader and qualify Adreno DRM/KMS/render, then move to Gate 4 Omamobile desktop integration |
 | Desktop | Never started on this mainline kernel; historical 4.14 passes do not transfer |
 
-Installed panel-GPIO8 BOOT (100663296 bytes):
+Installed MDSS-reset + panel-GPIO8 + diagnostic 0002 BOOT (100663296 bytes):
+`8e67440d5325b37d4c61ac34abccf102006429cd963d0ef1b2b67320aceaf9e9`.
+
+Previous panel-GPIO8 BOOT (100663296 bytes):
 `15001a169bf26d220fba809648bd648db8a42653c0606c755edd4dc4d12cb254`.
 
 Previous diagnostic 0002 BOOT (100663296 bytes):
