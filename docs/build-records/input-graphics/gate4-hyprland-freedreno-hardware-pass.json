@@ -1,0 +1,24 @@
+{
+  "result": "HARDWARE_PASS_MAINLINE_HYPRLAND_FREEDRENO",
+  "boot_sha256": "8e67440d5325b37d4c61ac34abccf102006429cd963d0ef1b2b67320aceaf9e9",
+  "kernel_uname": "Linux archlinux 7.3.3-gta4xlve #5 SMP PREEMPT Tue Dec 22 04:00:09 UTC 2026 aarch64 GNU/Linux",
+  "storage_boundary": "RAM-only tmpfs + loop-mounted Arch rootfs; zero internal partition writes",
+  "recovery_deadline_seconds": 240,
+  "gpu_firmware_staged_in_ram": "/run/fw",
+  "gpu_validation": {
+    "driver": "msm + freedreno (upstream Mesa 26.3.2-arch1.1, zero KGSL/Zink bridges)",
+    "gl_version": "OpenGL ES 3.2 Mesa 26.3.2-arch1.1",
+    "vendor": "freedreno",
+    "renderer": "FD618",
+    "runtime_status": "active",
+    "gpu_irq_count": 1592,
+    "auth_rejections": 0
+  },
+  "wayland_compositor": {
+    "compositor": "Hyprland 0.57.2 (non-root user alarm via seatd)",
+    "monitor": "DSI-1 1200x2000@60.00Hz (135x226mm, dpmsStatus=1, XRGB8888)",
+    "wayland_socket": "/run/user/1000/wayland-1"
+  },
+  "battery_native": { "capacity_pct": 100, "temp_deci_c": 279, "voltage_uv": 4365000 },
+  "next_step": "Build the gta4xlveu Omamobile device package (shell/config, Wi-Fi/MPSS firmware, audio/ADSP/tas2562, udev rules) and proceed with Gate 4 Omamobile desktop integration."
+}

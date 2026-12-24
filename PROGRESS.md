@@ -17,7 +17,8 @@ and docs/T3-CODE-WORKFLOW.md for setup, prompts and task boundaries.
 - [x] Resolved TLMM GPIO8 DT conflict (patch 0003) and hardware-tested BOOT `15001a16…`: `panel-himax-hx83102` bound, `/dev/dri/card0` + `renderD128` + `fb0` + `lcd_avdd`/`lcd_avee` enabled, recurring `0xEC` ESD storm cleared, 180s recovery deadline + all 5 post-return recovery hashes verified.
 - [x] Mainline 7.3.3 display and multi-touch hardware validation PASSED on BOOT `8e67440d…` (DT patches 0003 + 0004): visible `/dev/fb0` output + backlight `425`, `/dev/dri/card0` + `renderD128`, 0 RCG/DSI errors, 10s idle clean, 70s gesture trial (`downs=16 ups=16 moves=774 frames=559 max_active=2 remaining=0 dropped=0 out_of_bounds=0`, 0 invalid reports), 180s recovery deadline + all 5 post-return recovery hashes verified.
 - [x] Staged GPU firmware in RAM on BOOT `8e67440d…`: `a630_sqe.fw` + `a630_gmu.bin` loaded via normal `adreno_request_fw` and `5000000.gpu` devfreq (180–750 MHz, 7 OPPs) + `gpu-irq`/`gmu` IRQs initialized with 0 errors (ZAP TZ auth and Mesa render submission pending Gate 4 userspace client).
-- [ ] Gate 4: integrate current Omamobile / Arch Linux ARM root on mainline 7.3.3 (Adreno ZAP auth + Mesa/Wayland render, Wi-Fi, audio/headphones, deep sleep, USB input).
+- [x] Gate 4 graphics/Wayland bring-up PASSED on mainline 7.3.3 (`8e67440d…`, RAM-only Arch rootfs): non-root `Hyprland 0.57.2` live on `DSI-1 1200x2000@60Hz` using upstream `OpenGL ES 3.2 Mesa 26.3.2` / `freedreno` / `FD618` (`1592` hardware `gpu-irq`s, 0 auth rejections, zero KGSL/Zink bridges).
+- [ ] Gate 4 continuation: integrate current Omamobile shell/device package for `gta4xlveu` (Wi-Fi/MPSS firmware, audio/ADSP/tas2562, udev rules, touch/keyboard/apps) and qualify Gate 5 daily-use items (deep sleep, headphones, USB host).
 - [ ] Qualify input, GPU firmware/DRM/render and then mainline desktop.
 
 Last session ended with tablet poweroff and drive ejection. No hardware/build
