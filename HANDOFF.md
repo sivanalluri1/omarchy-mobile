@@ -44,16 +44,19 @@ recovery or Download Mode.
 
 | Item | Last verified state |
 | --- | --- |
-| Installed BOOT | Diagnostic 0002 touch candidate (`97f5bad0…`), 100,663,296 bytes |
+| Installed BOOT | Panel-GPIO8 candidate (`15001a16…`), 100,663,296 bytes (diagnostic 0002 kernel + DT patch 0003) |
 | Native boot/storage | Booted 7.3.3-gta4xlve #5, systemd/udev/recovery active, pinned USB SSH, 82 nonvolatile nodes RO, RAM-only mounts |
 | Temperature | Earlier thermistor correction passed 20 exact ADC/lookup comparisons; managed charging remains unqualified |
-| Touch | Diagnostic 0002 captured all 3 bounded `HIMAX_DIAG128` dumps (256 hex chars / 128 bytes each): bytes `0..55` are all `0xEC` (`56 × 0xEC = 0x33A0`) and bytes `56..127` are all `0x00`, firing every ~1.107 s (56 invalid reports). This confirms the Samsung/Himax all-`0xEC` ESD / display-reset-required notification (not SPI displacement); stopped before gestures |
-| Graphics | No DRM nodes; `panel-himax-hx83102` deferred (`Cannot get enable GPIO`); TLMM GPIO8 (`gpiochip2`, `3500000.pinctrl`, offset 8) reports `consumer=shared flags=0x3`; `lcd_avdd` and `lcd_avee` are `disabled (users=0)`; GPU firmware prepared offline, not loaded/tested on tablet |
-| Recovery deadline | Detached 180-second worker armed (`PID 15736`) and cleanly returned to Lineage Recovery; root ADB post-return verified all 5 critical hashes (`boot` `97f5bad0…`, `dtbo` `12146918…`, `recovery` `26aacf89…`, `vbmeta` `4f79fd04…`, `vbmeta_system` `55ed5925…`) |
-| Diagnostic 0002 | Flashed BOOT-only (`97f5bad0…`), booted, idle/GPIO8/regulator evidence collected, returned to Lineage Recovery; physical touch gesture test still pending |
+| Touch | Panel-GPIO8 trial cleared the recurring `0xEC` ESD storm after `fb0` came up (only 1 early `0xEC` at `t=2.2 s`, 0 new invalid reports in idle or gestures), but 70s physical gesture test recorded 0 events and 0 new `spi6.0` IRQs (touch probed at `t=0.78 s` before panel pulsed GPIO8 reset at `t=0.95 s`); touch remains UNQUALIFIED |
+| Graphics | `panel-himax-hx83102` bound cleanly, TLMM GPIO8 is `consumer=enable flags=0x3`, `/dev/dri/card0` + `renderD128` + `card0-DSI-1 (1200x2000)` + `fb0: msmdrmfb` + backlight (`255/425`) + `ldo13`/`lcd_avdd`/`lcd_avee` all enabled; however screen remained black with `disp_cc_mdss_pclk0_clk_src: rcg didn't update its configuration` and `dsi_err_worker: status=4`; GPU firmware prepared offline, not yet staged/tested |
+| Recovery deadline | Detached 180-second worker armed (`PID 3822`) and cleanly returned to Lineage Recovery; root ADB post-return verified all 5 critical hashes (`boot` `15001a16…`, `dtbo` `12146918…`, `recovery` `26aacf89…`, `vbmeta` `4f79fd04…`, `vbmeta_system` `55ed5925…`) |
+| Panel-GPIO8 (patch 0003) | Flashed BOOT-only (`15001a16…`), booted, verified panel/DRM/rails and post-return recovery hashes; black screen (`pclk0` RCG / `dsi_err_worker`) and post-reset touch silence remain open |
 | Desktop | Never started on this mainline kernel; historical 4.14 passes do not transfer |
 
-Installed diagnostic 0002 BOOT (100663296 bytes):
+Installed panel-GPIO8 BOOT (100663296 bytes):
+`15001a169bf26d220fba809648bd648db8a42653c0606c755edd4dc4d12cb254`.
+
+Previous diagnostic 0002 BOOT (100663296 bytes):
 `97f5bad0e2c3473b1a512522d93363f7f86cd01aa1676cca4fb045ecf65ef300`.
 
 Previous first-trial BOOT (100663296 bytes, failed input):

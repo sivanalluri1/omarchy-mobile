@@ -1,0 +1,71 @@
+{
+  "boot_flash_exit": 0,
+  "pit_matched_baseline": true,
+  "native_boot_candidate_sha256": "15001a169bf26d220fba809648bd648db8a42653c0606c755edd4dc4d12cb254",
+  "kernel_uname": "Linux archlinux 7.3.3-gta4xlve #5 SMP PREEMPT Tue Dec 22 04:00:09 UTC 2026 aarch64 GNU/Linux",
+  "dt_patch": "patches/mainline/input/7.3.3/0003-gta4xlve-delete-inherited-panel-reset-gpio-and-supplies.patch",
+  "five_native_hashes_verified": true,
+  "nonvolatile_nodes_ro": 82,
+  "ram_only_mounts_verified": true,
+  "static_tools_sha256_verified": true,
+  "recovery_deadline_armed_and_returned_to_recovery": true,
+  "recovery_deadline_seconds": 180,
+  "gpio8_tlmm_metadata": {
+    "device": "/dev/gpiochip2",
+    "label": "3500000.pinctrl",
+    "lines": 120,
+    "offset": 8,
+    "consumer": "enable",
+    "flags": "0x3"
+  },
+  "graphics_runtime_state": {
+    "panel_driver_bound": "panel-himax-hx83102",
+    "drm_devices": ["/dev/dri/card0", "/dev/dri/renderD128"],
+    "dsi_connector": "card0-DSI-1 connected (1200x2000)",
+    "fbdev": "fb0: msmdrmfb frame buffer device (150x125 console)",
+    "backlight": "/sys/class/backlight/ae94000.dsi.0 brightness=255 max_brightness=425",
+    "regulators": {
+      "ldo13": "enabled 1856000 uV users=1",
+      "lcd_avdd": "enabled 5500000 uV users=1",
+      "lcd_avee": "enabled 5500000 uV users=1"
+    },
+    "visible_display_output": false,
+    "display_warnings": [
+      "disp_cc_mdss_pclk0_clk_src: rcg didn't update its configuration (drivers/clk/qcom/clk-rcg2.c:136 during msm_dsi_host_power_on)",
+      "dsi_err_worker: status=4"
+    ],
+    "gpu_firmware_not_staged_expected_error": "Direct firmware load for qcom/a630_sqe.fw failed with error -2"
+  },
+  "touch_runtime_state": {
+    "esd_storm_cleared_after_fb0": true,
+    "invalid_report_messages_total": 1,
+    "invalid_report_note": "Single early 0xEC report at t=2.208s before fb0 finished at t=4.333s; 0 new invalid reports during idle or gestures",
+    "idle_observation": [
+      "READY name=Himax Touchscreen x=0..1199 y=0..1999 seconds=10",
+      "RESULT downs=0 ups=0 moves=0 frames=0 max_active=0 longest_active_frames=0 remaining=0 dropped=0 out_of_bounds=0 x_min=2147483647 x_max=-2147483648 y_min=2147483647 y_max=-2147483648"
+    ],
+    "interaction_observation": [
+      "READY name=Himax Touchscreen x=0..1199 y=0..1999 seconds=70",
+      "RESULT downs=0 ups=0 moves=0 frames=0 max_active=0 longest_active_frames=0 remaining=0 dropped=0 out_of_bounds=0 x_min=2147483647 x_max=-2147483648 y_min=2147483647 y_max=-2147483648"
+    ],
+    "spi6_irq_count_before_and_after_gestures": 1,
+    "spi_controller_irq_count": 6,
+    "operator_performed_gestures": true,
+    "touch_fix_validated": false
+  },
+  "thermal_battery": {
+    "native_start": { "capacity_pct": 94, "temp_deci_c": 262, "voltage_uv": 4366000 },
+    "native_end": { "capacity_pct": 95, "temp_deci_c": 263, "voltage_uv": 4367000 },
+    "post_recovery": { "capacity_pct": 97, "temp_deci_c": 262, "voltage_uv": 4337000 }
+  },
+  "post_recovery_hashes_verified": true,
+  "post_recovery_hashes": {
+    "boot": "15001a169bf26d220fba809648bd648db8a42653c0606c755edd4dc4d12cb254",
+    "dtbo": "12146918e6a365868fcf362a0989d6d430a64a52c330f21f24894caf815565e3",
+    "recovery": "26aacf89678972f4d5b967cf027fc3ccb342213ab56966462bcb24219ec748c5",
+    "vbmeta": "4f79fd04727c6ac30619acb1fad20ae8e18e2ec908198021a195eb83cd398138",
+    "vbmeta_system": "55ed5925b5fa9fd354180f3a6c261ef0e553e03b830e5e3d4db31b12f5ef3b85"
+  },
+  "gpu_firmware_staged_on_tablet": false,
+  "next_step": "Investigate (1) disp_cc_mdss_pclk0_clk_src RCG warning / dsi_err_worker status=4 / black screen despite fb0+backlight, and (2) why spi6.0 stayed silent (0 new IRQs) during physical touch gestures after panel-himax-hx83102 reset GPIO8."
+}

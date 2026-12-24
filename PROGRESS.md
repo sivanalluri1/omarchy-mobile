@@ -14,7 +14,8 @@ and docs/T3-CODE-WORKFLOW.md for setup, prompts and task boundaries.
 - [x] First 80-byte touch candidate flashed and observed; FAILED input, not a fix.
 - [x] Post-return recovery critical-hash check (all 5 critical partitions verified via three-way readback).
 - [x] Diagnostic 0002 BOOT candidate (`97f5bad0…`, Codex-reviewed) flashed, booted, captured all 3 bounded `HIMAX_DIAG128` raw dumps confirming 56×`0xEC` + 72×`0x00` ESD/reset-required reports (`0x33A0`), collected TLMM GPIO8 (`consumer=shared flags=0x3`) and regulator (`lcd_avdd`/`lcd_avee` disabled) evidence, and verified 180s recovery deadline + all 5 post-return recovery hashes.
-- [ ] Resolve TLMM GPIO8 (`reset-gpios` vs `enable-gpios`) DT conflict blocking `panel-himax-hx83102` and `lcd_avdd`/`lcd_avee`, then re-qualify TDDI display + touch.
+- [x] Resolved TLMM GPIO8 DT conflict (patch 0003) and hardware-tested BOOT `15001a16…`: `panel-himax-hx83102` bound, `/dev/dri/card0` + `renderD128` + `fb0` + `lcd_avdd`/`lcd_avee` enabled, recurring `0xEC` ESD storm cleared, 180s recovery deadline + all 5 post-return recovery hashes verified.
+- [ ] Resolve remaining display black-screen (`disp_cc_mdss_pclk0_clk_src` RCG / `dsi_err_worker: status=4`) and post-reset touch silence (`spi6.0` 0 new IRQs during gestures), then qualify GPU firmware/DRM/render and mainline Omamobile desktop.
 - [ ] Qualify input, GPU firmware/DRM/render and then mainline desktop.
 
 Last session ended with tablet poweroff and drive ejection. No hardware/build
