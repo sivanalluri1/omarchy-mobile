@@ -1,6 +1,13 @@
 # SM-P613 plan: evaluate a modern-kernel Omamobile port
 
-Updated 2026-12-21. The owner first authorized Gate 2 offline builds, then authorized use of the actual SM-P613 as a dedicated development device, including erasure if needed. Continue offline packaging and read-only device recovery preparation now; obtain trusted boot/firmware inputs before a write. SSD artifacts use /Volumes/Siva/Development. Historical revision-13 work remains shelved; this plan supersedes that sequence.
+Current continuation uses T3 Code: Google/Antigravity is primary, OpenCode takes
+bounded offline tasks, and Codex reviews consequential milestones. Read AGENTS.md,
+HANDOFF.md and docs/T3-CODE-WORKFLOW.md first. The owner authorizes continued tablet
+development, including necessary old OS/userdata replacement; the earlier pause
+and source-only restriction are superseded. Preserve unique device material,
+normal boot trust and recovery. The latest installed touch candidate failed input;
+next diagnostic0002 is built but not packaged/flashed. SSD artifacts remain under
+/Volumes/Siva/Development; verify mounts/live mode before continuing.
 
 Target: SM-P613 / gta4xlveu, Qualcomm SM7125. Retain LineageOS as the behavior/recovery reference. Evaluate the exact-model gta4xlve mainline series, then integrate current Omamobile with a small device package rather than recreate the shared desktop/service platform.
 
@@ -13,7 +20,7 @@ Target: SM-P613 / gta4xlveu, Qualcomm SM7125. Retain LineageOS as the behavior/r
 - [x] Compare candidate gauge arithmetic and charger access with our pinned Samsung/Lineage driver.
 - [x] Record limitations and concrete blockers in [the audit](docs/mainline-port-audit.md).
 
-Result: promising modern-kernel candidate, **not build/flash-ready**. Applicability does not mean the complete kernel compiles or the tablet works.
+Historical Gate 0 result: promising source candidate, not then build/flash-ready. Subsequent build and actual-device evidence is recorded in Gates 2–3; applicability alone was never a hardware pass.
 
 ## Gate 1 — bounded diagnostic source/design packet (completed within source-only scope)
 
@@ -26,26 +33,32 @@ Result: promising modern-kernel candidate, **not build/flash-ready**. Applicabil
 - [x] **Upstream integration review:** pin Omamobile at 73b1ab7018082dfc0bc8adde093ff7330c97225f and supply a design-only ram-only descriptor with empty write lists and Pixel no-USB panic disabled.
 - [x] Deliver [Gate 1 review packet](docs/gate1-review.md), code and verification records; preserve all runtime limitations.
 
-The permitted bounded-diagnostic alternative is selected. **Managed charging, private firmware provisioning and amplifier recovery remain unresolved runtime requirements**, explicitly excluded from the first diagnostic service set. Read [the charging/service limits](docs/mainline-firmware-services.md) before interpreting this as readiness for hardware. The Gate 1 source changes have now compiled in Gate 2; the future generator remains specified, not implemented. Gate 2 offline work is authorized. Nothing in this checklist is a new hardware pass.
+The bounded-diagnostic alternative was selected. **Managed charging, firmware-consuming services and amplifier recovery remain unresolved runtime requirements**, excluded from the initial service set. Read [the charging/service limits](docs/mainline-firmware-services.md). Gate 1 changes subsequently compiled; generators and exact-policy packaging were implemented in Gate 2. This source/design checklist itself is not a hardware pass.
 
-## Gate 2 — diagnostic software/package checks passed; hardware admission pending
+## Gate 2 — diagnostic software/package preparation completed; see Gate 3 hardware evidence
 
 - [x] Establish new isolated case-sensitive SSD build storage and disposable ARM64 toolchain. Old deleted private data has not been recovered.
 - [x] Reproduce the maintainer-reported 7.3.3 source baseline first, subject to current-version/support review. Keep the 6.18.62 series separate and explicitly untested on hardware; do not silently combine series or choose LTS solely because its patches apply.
 - [x] Build kernel, DTB and 749 modules; run compile, overlay merge, memory-map, ABI, warning and dependency checks.
 - [x] Clear all 22 DT-schema diagnostic headings with reviewed DTS/binding follow-up; pass binding metadata, full-board schema, identity/range checks and nine negative fixtures. Local binding additions are not upstream acceptance; inherited DTC warnings remain.
-- [ ] Qualify runtime firmware dependencies; private firmware is still absent.
+- [ ] Qualify runtime firmware dependencies. Own-device and pinned upstream GPU files are now staged privately; runtime acceptance remains open.
 - [x] Build RAM diagnostic initramfs and separate Arch/systemd/udev ext4 root with matching modules; pass offline filesystem/package/service checks.
 - [x] Connect a compact RAM-only root to systemd PID1; pass ARM64 VM boot, udev, read-only storage, shutdown and forbidden-disk-root checks. This is not a Samsung hardware pass or the full desktop.
 - [x] Provision private recovery keys and prove pinned OpenSSH/Dropbear authentication and wrong-key rejection in an isolated fixture.
-- [ ] Qualify the boot chain on Samsung hardware; private firmware is backed up but component provisioning/services remain later work.
+- [x] Prove the bounded diagnostic boot chain on Samsung hardware; component/service and repeated-boot qualification remain Gate 3 work.
 - [x] Build exact-size real-template BOOT/DTBO candidates, verify structure/roundtrip/overlay map/footer integrity and preserve actual NONE footer policy/rollback fields. Leave separately signed top-level vbmeta untouched; no cryptographic-authentication claim. Observed relocated nominal addresses are preserved; actual candidate physical placement remains a hardware check.
-- [x] Implement AOSP-based unsigned intermediate assembly with exact hash/header/root/DT checks and independent unpack roundtrip; pass 16 fixture tests. Final AVB/partition packaging remains pending real template/policy inputs.
+- [x] Implement AOSP-based unsigned intermediate assembly with exact hash/header/root/DT checks and independent unpack roundtrip; pass 16 fixture tests. Subsequent exact-policy packaging and actual-device tests are recorded below.
 - [x] Implement policy-matched local partition finalization with pinned AOSP tools and real readback provenance; pass 8 policy/table tests. Reject signing-required profiles without their trusted key, rather than downgrading. Current development partition footers are NONE, so checks establish integrity, not authentication.
 
-Current disposition: offline diagnostic build/packaging checks pass. Private candidates stay **NOT_HARDWARE_ADMITTED** pending the attended Samsung test/restore plan. No tablet storage write has occurred. Actual readbacks, private keys and a complete nondata restoration set are now present. See [the boot-chain record](docs/gate2-boot-chain.md) and [the first diagnostic plan](docs/gate3-first-diagnostic.md).
+Current disposition: offline preparation passed and bounded native boots were
+subsequently observed on the actual tablet. Firmware/desktop qualification is
+still incomplete. Artifact labels such as NOT_HARDWARE_ADMITTED describe their
+offline provenance, not a new signed-chain trust claim. Read the latest per-image
+hardware evidence in HANDOFF.md; do not treat every generated candidate as tested.
 
-Exit criterion: reviewed artifacts, complete manifests, reproducible build results and a separate attended hardware plan. A successful build is not permission to flash.
+Exit criterion: reproducible reviewed artifacts, manifests and a bounded trial
+plan. Existing owner authorization permits necessary normal hardware tests once
+technical checks pass; it does not turn a successful build into a hardware pass.
 
 ## Gate 3 — first mainline boot/USB/storage proof passed; power qualification pending
 
@@ -60,7 +73,7 @@ Exit criterion: reviewed artifacts, complete manifests, reproducible build resul
 - [ ] Investigate mainline Himax checksum messages and provision verified firmware before claiming touch support; old4.14 prototype results do not transfer.
 - [ ] Establish dependable USB reconnect and an explicit, bounded key-only WLAN fallback. Listener/service lifetime must be visible so a timeout is not mistaken for a new hardware failure.
 
-Exit criterion: repeatable cold boots and recovery, correct storage boundaries and safe power behavior. Keep internal userdata intact during initial proof where the chosen root strategy permits it.
+Exit criterion: repeatable cold boots/recovery, correct storage boundaries and safe power behavior. Diagnostic trials remain RAM-only/read-only. Necessary future userdata formatting or OS replacement is already authorized; document a deliberate persistent-root boundary and preserve unique device material/recovery.
 
 ## Gate 4 — current Omamobile desktop and device package
 
@@ -82,11 +95,22 @@ Exit criterion: repeatable cold boots and recovery, correct storage boundaries a
 
 ## Gate 6 — persistent installation, updates and upstream support
 
-- [ ] Choose a persistent root strategy only after measured acceptance. Review any userdata formatting separately.
+- [ ] Choose a persistent root strategy from hardware evidence. Necessary OS/userdata replacement is owner-authorized; identify the exact storage operation and rollback/verification plan before execution, without repeatedly asking for the same permission.
 - [ ] Implement Samsung-specific guarded install/update/readback and rollback; do not use Pixel slot-B tooling unchanged.
 - [ ] Package the reviewed kernel/module/firmware/device contracts with upgrade-safe config and service ordering.
 - [ ] Publish accurate hardware evidence and contribute the device port. Define minimum daily-driver criteria and remaining limitations before recommending installation to others.
 
-## Resource policy
+## Resource and model policy
 
-This audit recreated only small source/documentation checkouts plus ignored changed-file snapshots, with no Docker resources or kernel/rootfs builds. A cloud server is not a requirement for this stage. Select build hardware/storage after Gate 1; no new hardware or server spending is justified by source review alone. Preserve source/metadata in Git, private device material outside Git, and commit/push completed documentary milestones.
+Use the Apple M4/16GiB Mac, existing native ARM64 Docker build volumes and SSD
+workspace. Reuse verified artifacts/source state; do not accidentally switch the
+GCC14.2/ARCH=arm64/W=1 baseline or start concurrent shared-output builds. No local
+model is required or should be reinstalled. A cloud build server is not a current
+prerequisite. Do not remove unrelated Docker volumes/files or recreate missing
+external mounts on the internal disk.
+
+Google owns implementation and hardware sessions, OpenCode small offline tasks,
+and Codex consequential reviews. Use explicitly selected providers, short scoped
+threads, sanitized context and actual usage records. Commit/push successful
+milestones and factual blockers. The current handoff supersedes historical pause
+and source-only statements; historical hardware results remain historical.

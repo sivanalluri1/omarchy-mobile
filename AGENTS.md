@@ -1,21 +1,101 @@
-# Project collaboration
+# Project instructions for T3 Code agents
 
-Read HANDOFF.md first, then the latest PROGRESS.md/PLAN.md entries. Owner has
-PAUSED development and requested tablet shutdown and drive ejection. Do not run
-ADB, Heimdall, tablet SSH, builds or diagnostics until the owner resumes work.
-Only requested shutdown/host cleanup remains authorized during this pause.
-Use both models for bounded reviewed work when development resumes; preserve
-normal boot trust and rollback policy.
+## Goal and standing authorization
 
-Keep source, tests and public evidence in Git; commit/push successful milestones
-as the owner requested. Private images, keys, firmware/calibration/identity data
-and large build outputs stay outside Git on the designated SSD workspace.
+Boot a usable native Arch Linux ARM / Omamobile (Omarchy mobile) environment on
+Samsung Galaxy Tab S6 Lite 2022 Wi-Fi, SM-P613 / gta4xlveu. This is a dedicated
+development tablet. The owner has backed up personal data and explicitly permits
+replacing its previous OS and erasing/reformatting userdata when technically
+needed for this goal. The earlier development pause is superseded.
 
-Maintain separation between the shelved 4.14 prototype and current7.3.3 hardware
-claims. A source/build/schema/VM pass is not a hardware pass. Preserve existing
-boot trust/rollback policy; use established tools and stop on security rejection.
+Proceed with necessary source work, builds, recovery preparation, normal supported
+flashing and bounded hardware trials when the required devices are available.
+Do not repeatedly request permission for this existing scope. Request only missing
+information, credentials entered by the owner, or physical actions such as cable,
+Download Mode, touch and Power-button tests. Device availability is not evidence
+of its current mode: inspect it before acting. Hardware work is allowed, not a
+requirement to flash during every documentation or offline task.
 
-For multi-model work, assign a bounded task and use separate worktrees for
-concurrent editing. Verify generated code/tests; do not mark hardware checks done
-from a model's statement. Do not run expensive model inference and kernel linking
-without checking the16 GiB memory budget. Do not prune unrelated Docker resources.
+Erasure permission is not an instruction to wipe everything. Identify the exact
+device/partitions, purpose and recovery path before a necessary write or format.
+Preserve unique calibration/identity data, private keys, firmware provenance and
+restoration artifacts. Keep bootloader/recovery/trust/rollback policy intact;
+use established tools and stop on authentication or security-policy rejection.
+Never change verification policy or try another route around a refusal. Use the
+smallest write scope that solves the current problem; unnecessary wipes do not
+help diagnose touch or display faults.
+
+## Read order and current truth
+
+1. HANDOFF.md: authoritative latest state and immediate next task.
+2. PLAN.md and the current-status block in PROGRESS.md.
+3. docs/T3-CODE-WORKFLOW.md and the task-specific evidence linked by HANDOFF.md.
+4. ARCHITECTURE.md; historical documents only when relevant.
+
+The old 4.14/BusyBox/KGSL desktop prototype is historical. Its touch/S Pen,
+graphics/audio and suspend passes do not transfer to mainline 7.3.3. A successful
+compile/schema/VM check, an agent statement, and a hardware pass are different
+things. Preserve failed and incomplete trials as such.
+
+## Provider responsibilities
+
+- Google through the connected Antigravity provider is the primary worker in T3:
+  owns planning, investigation, implementation, builds, integration and hardware
+  sessions. Use the actual model exposed by the connected account; record it.
+- OpenCode's selected free model handles small bounded offline tasks: synthetic
+  log parsers, focused tests, documentation and utilities with explicit files and
+  acceptance checks. It does not run tablet commands, flash, format, control the
+  shared kernel build, or inspect private keys/proprietary payload contents.
+- Codex reviews significant kernel/DT changes, candidate packaging, hardware test
+  plans and milestone evidence. Default to a read-only review, with concise
+  findings, required checks and remaining uncertainty. Do not send every command
+  or routine edit through Codex. Review is a technical check, not another request
+  for owner authorization already granted.
+
+These are operating instructions, not a provider-routing configuration. Select
+Google for the primary T3 thread. Use an explicitly selected OpenCode/Codex thread
+or supported cross-provider delegation for its assigned task. If unavailable,
+report that fact; do not silently route all work to Codex or claim another model
+was used. Do not reinstall or start Ollama/local models; the owner removed them.
+
+## Coordination and usage
+
+One primary thread owns tablet commands, services, packaging decisions and shared
+Docker build outputs. Use separate Git worktrees for simultaneous source edits;
+a worktree alone does not isolate the SSD or Docker volumes. One kernel build at
+a time on this Apple M4 / 16 GiB host. Match recorded GCC/ARCH/W flags to avoid
+unnecessary full rebuilds; verify config and module ABI after changes.
+
+Give each worker an objective, exact files, constraints and acceptance commands.
+The primary inspects the diff and verifies results before integration. Require
+reviews at consequential milestones, not after every tool call. Start short
+threads from a compact handoff instead of importing the entire old conversation.
+Use T3 Usage/Limits and actual provider/model records when available; do not
+invent quota savings or assume a different UI gives extra Codex allowance.
+Builds and waiting loops should run as bounded tools, with concise status output
+rather than repeated full compiler logs or model calls. Provider switching does
+not automatically transfer complete session history.
+
+## Evidence, files and milestones
+
+Source checkout: /Users/siva/Development/Omarchy. External workspace is normally
+/Volumes/Siva/Development/OmarchyGate2/OmarchyGate2.sparsebundle, mounted at
+/Volumes/OmarchyGate2. Verify actual mounts before using them; do not create a
+missing /Volumes path on the internal disk. Do not reuse old disk numbers for
+mount/ejection. Preserve the existing project build volumes and unrelated data.
+
+Keep source, tests, sanitized evidence and documentation in Git. Private firmware,
+keys, raw logs/identifiers, calibration, images and large build outputs stay on
+SSD. Do not paste secrets/proprietary binary contents into any model prompt.
+Share only the minimal public source and sanitized evidence needed for review.
+
+After each successful milestone, update PROGRESS.md and replace stale HANDOFF.md
+state, commit only that task's files, and push. Record failures and blockers too;
+do not check off an attempted trial. A hardware record needs artifact identity,
+actual observations and remaining limits. Preserve the RAM-only/read-only guard
+for diagnostics; a future persistent installation needs a documented new storage
+boundary, not an accidental relaxation of the diagnostic guard.
+
+Finish sessions by recording installed BOOT versus merely built candidates,
+tablet mode, verification gaps, active services/mounts, provider/task use and the
+next concrete action. Honor an explicit stop/shutdown/eject request immediately.

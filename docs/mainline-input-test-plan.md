@@ -1,9 +1,13 @@
 # Bounded actual-device input trial
 
-Use only the reviewed touch candidate bc5523b647096bc12d35f131b23acfe20e1fa25271d98d26b7012e24e92ec010
-and its matched unchanged DTBO. Saved rollback is the temperature-tested BOOT in
-private/input-graphics-audit/pre-touch-readbacks. No touch-controller flash update
-is planned. Normal boot/image trust policy stays unchanged.
+Apply this procedure to a freshly verified, explicitly identified diagnostic
+candidate and matched retained DTBO. The earlier bc5523… candidate FAILED input;
+do not reuse it as the supposed fix. Diagnostic0002 is built but not yet packaged
+or flashed; follow HANDOFF.md for current readbacks and pending verification.
+Saved thermal-baseline rollback is private/input-graphics-audit/pre-touch-readbacks.
+No touch-controller firmware update is currently justified. Standing development
+and necessary OS/userdata replacement authority is recorded in AGENTS.md; these
+bounded RAM diagnostics do not require a wipe or a boot-trust policy change.
 
 1. Fresh Samsung Download Mode, functional read-only PIT query matching baseline,
    then normal Heimdall BOOT-only flash; save tool result. A failed USB open/query
@@ -14,9 +18,11 @@ is planned. Normal boot/image trust policy stays unchanged.
    Arm a180-second detached recovery deadline. It uses the standard Linux restart2
    syscall with the existing recovery argument; no disk write/mount or lock change.
    The deadline source is separate from the read-only event observer and is not a
-   persistent service. Actual deadline behavior still needs qualification.
+   persistent service. Its worker was observed and Lineage USB returned in the
+   first trial; root post-return hashes and repeatability still need verification.
 4. Observe ten seconds idle without touch: no press/release/motion activity.
-   Then allow a70-second interaction window for taps, a continuous drag, two-finger
+   Stop and diagnose rejected reports before asking for gestures. Once reports
+   are valid, allow a70-second interaction window for taps, a continuous drag, two-finger
    motion and complete release. It is a raw input test; no desktop is launched.
 5. Check exact axes/counts, stable tracking throughout a drag, balanced presses/
    releases, no retained touches, SYN_DROPPED or out-of-bounds events. Compare kernel
@@ -32,3 +38,8 @@ is planned. Normal boot/image trust policy stays unchanged.
 
 Independent thermal monitoring stays bounded and attended. This is not charging,
 suspend, S Pen or a usable desktop qualification. No old4.14 successes transfer.
+
+Use Google as the hardware-session owner, bounded OpenCode offline workers and
+focused Codex review per docs/T3-CODE-WORKFLOW.md. Basic panel/DRM diagnostics can
+be needed to resolve the touch-controller state; they do not establish a working
+GPU or authorize claiming desktop success without actual tests.

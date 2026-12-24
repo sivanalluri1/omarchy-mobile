@@ -1,6 +1,29 @@
 # Progress
 
-Status: Gate 1 bounded diagnostic source/design packet completed on 2026-12-18; no builds, images or hardware work. Charger telemetry/byte-width/error patches are uncompiled; managed charging and runtime qualification remain open. See docs/gate1-review.md and PLAN.md.
+## Current status — T3 Code continuation
+
+Google/Antigravity is primary; OpenCode handles small offline tasks; Codex reviews
+consequential milestones. Owner removed the local model and authorizes continued
+use of the dedicated tablet, including necessary previous OS/userdata replacement.
+The earlier pause is superseded. Read HANDOFF.md for the authoritative snapshot
+and docs/T3-CODE-WORKFLOW.md for setup, prompts and task boundaries.
+
+- [x] Actual mainline boot/USB/systemd/RO RAM-root proof and thermistor correction.
+- [x] Touch source audit, helper tests, compiled schema/ABI checks and diagnostic0002 build.
+- [x] First 80-byte touch candidate flashed and observed; FAILED input, not a fix.
+- [ ] Post-return recovery critical-hash check (last ADB state was unauthorized).
+- [ ] Package/test diagnostic0002 and resolve controller/panel/raw-frame fault.
+- [ ] Qualify input, GPU firmware/DRM/render and then mainline desktop.
+
+Last session ended with tablet poweroff and drive ejection. No hardware/build
+operation was performed during this T3 documentation update; live state must be
+checked when the primary resumes. The chronological entries below include old
+status statements and unfinished combined steps; they are history, not a replacement
+for this status block or HANDOFF.md.
+
+## Historical vendor-kernel checklist
+
+The following checklist describes the shelved4.14 prototype, not current mainline.
 
 - [x] Read-only SM-P613 hardware audit.
 - [x] Pin and fetch the exact running kernel source.
@@ -909,3 +932,22 @@ Pause cleanup complete: owner confirmed tablet powered off; Docker Desktop, ADB
 and Ollama services stopped. Sparsebundle detached and physical external drive
 ejected successfully. All artifacts preserved; input fix still unvalidated and
 next diagnostic only built. Post-return hashes await next authorized session.
+
+## T3 Code handoff and standing authorization update
+
+- [x] Replace conflicting handoff snapshots with one current installed/built/tested state.
+- [x] Set Google primary, bounded OpenCode workers and focused Codex reviews in shared instructions.
+- [x] Record standing authority for continued tablet development and necessary OS/userdata replacement.
+- [x] Add Google instruction entry point, step-by-step T3 workflow and reusable prompts.
+- [x] Refresh README/plan/architecture/steps links; mark local-model instructions historical.
+- [x] Preserve failed touch evidence, pending post-return hashes and unflashed diagnostic status.
+
+These are project instructions, not an automatic change to T3 provider selection.
+No model/provider configuration, private artifacts or tablet partitions changed
+in this documentation milestone. Hardware continuation is authorized when needed
+resources are connected; the actual next steps remain unchecked above.
+
+Provider record for this documentation milestone: Codex performed the owner's
+explicit handoff-edit request. Google/OpenCode were not invoked; the changes
+establish their roles for the next explicitly selected T3 threads. No automatic
+provider routing or account configuration change is claimed.

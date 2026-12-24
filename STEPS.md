@@ -1,6 +1,11 @@
 # Development steps
 
-**Historical 4.14 workflow.** As of 2026-12-18, use PLAN.md for the modern-kernel evaluation. The current authorization is audit/planning only; do not run the build, packaging or hardware commands below as part of it.
+**Historical 4.14 workflow.** The commands below belong to the shelved prototype.
+For current mainline development use [PLAN.md](PLAN.md), [HANDOFF.md](HANDOFF.md)
+and [the T3 step-by-step guide](docs/T3-CODE-WORKFLOW.md). Current owner authority
+includes builds, normal supported hardware development and necessary OS/userdata
+replacement; the old source-only restriction is superseded. Do not accidentally
+run a historical4.14 build recipe for the7.3.3 task.
 
 Run from the repository root. Build/package scripts do not flash or reboot the tablet.
 

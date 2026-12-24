@@ -1,3 +1,8 @@
+> Historical setup, retired by the owner. The local model was removed. Do not
+> install/start Ollama or run the launch/setup commands below for the active
+> project. Use [the T3 workflow](../T3-CODE-WORKFLOW.md) and [AGENTS.md](../../AGENTS.md).
+> The remaining text records the previous setup and its measured tests only.
+
 # Local text, images and coding alongside cloud Codex
 
 The Apple M4 Mac has 16 GiB unified RAM. Qwen3.5-4B runs natively on
