@@ -133,3 +133,11 @@ boot image is needed for it. Build it against the kernel tree with
 `make -C SRC O=OUT ARCH=arm64 M=DIR modules` and install it to
 `/usr/lib/modules/VERSION/updates/`; a new kernel build needs a new module. The
 package loads it at start, and udev then loads `wacom_w9000`.
+
+## Front camera
+
+`modules/gta4xlve-camera` adds the camera hardware at run time and holds the GC5035
+driver; `qcom-camss.ko` is rebuilt with patches/mainline/media/7.3.3/0001. The three
+modules go to `updates/`, the overlay to `/usr/lib/firmware/gta4xlve-camera.dtbo`
+(`cpp` with the kernel's `scripts/dtc/include-prefixes`, then `dtc -@`). Like the pen
+module they belong to one kernel build and are not owned by a package.

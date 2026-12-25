@@ -28,6 +28,7 @@ and docs/T3-CODE-WORKFLOW.md for setup, prompts and task boundaries.
 - [x] USB network link no longer stalls when idle (keepalive in device package 0.2.6; the resume fault itself remains).
 - [x] Built-in microphones pick up a test tone; the main one is available to the desktop (device package 0.2.8). The owner judged a voice recording clear and loud enough.
 - [x] S Pen works and follows the tip, with pressure, hover and side button (device package 0.2.9 and modules/gta4xlve-pen-node). Kernel #9 with a new device tree gave a black screen and was replaced by kernel #8; see docs/build-records/input-graphics/gate5-s-pen-trial.json.
+- [x] Front camera (GC5035) works in the Camera app with automatic brightness, through loadable modules (device package 0.2.11); see docs/build-records/input-graphics/gate5-front-camera-trial.json. Rear camera still open.
 - [ ] Gate 4 continuation: integrate current Omamobile shell/device package for `gta4xlveu` (kernel rebuild and BOOT candidate, read Samsung `bdwlan.bin` from tablet, RAM speaker/Wi-Fi trial, Omamobile UI) and qualify Gate 5 daily-use items.
 - [ ] Qualify input, GPU firmware/DRM/render and then mainline desktop.
 

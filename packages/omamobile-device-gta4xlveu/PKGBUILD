@@ -7,7 +7,7 @@ arch=(any)
 url="https://github.com/derekross/omamobile"
 license=(MIT)
 # pd-mapper is left out on purpose: the kernel's qcom_pd_mapper serves sm7125.
-depends=(bash systemd networkmanager wireless-regdb alsa-ucm-conf rmtfs tqftpserv bluez-utils iputils)
+depends=(bash systemd networkmanager wireless-regdb alsa-ucm-conf rmtfs tqftpserv bluez-utils iputils iproute2 gawk)
 conflicts=(pd-mapper linux-firmware-atheros)
 provides=(omamobile-device)
 

@@ -1,0 +1,33 @@
+{
+  "result": "FRONT_CAMERA_PASS",
+  "date": "2026-12-24",
+  "performed_by": "Claude Opus 5.6; no separate review was run",
+  "boot": "unchanged, kernel #8; everything is loaded as modules",
+  "sensors": {
+    "front": "GalaxyCore GC5035, 0x37 on CCI bus 1, CSIPHY2, two lanes, MCLK4",
+    "rear": "Samsung S5K4HA, 0x2d on CCI bus 0, CSIPHY0, MCLK0 (from stock names and device tree; not powered yet)"
+  },
+  "parts": [
+    "modules/gta4xlve-camera/gta4xlve_camera_nodes.c with gta4xlve-camera.dtso in /usr/lib/firmware",
+    "modules/gta4xlve-camera/gc5035.c",
+    "patches/mainline/media/7.3.3/0001-camss-add-sc7180.patch (qcom-camss.ko in updates/)",
+    "device package 0.2.11"
+  ],
+  "io_supply": "PM6150 ldo18: base device tree allows 2.5 to 3.3 V, stock 1.8 V. The module sets and checks 1.8 V before it adds anything",
+  "found": [
+    "i2c-qcom-cci dereferences NULL in probe when bus 0 is not described; both buses are described",
+    "camera NoC clocks stay off without a bandwidth vote",
+    "pin settings added at run time need FWNODE_FLAG_NOT_DEVICE",
+    "raw gain codes made automatic brightness fail; the driver now offers one linear gain"
+  ],
+  "checks": "sensor test pattern exact in 2592x1944; 5 and 8 frame captures complete; comes up by itself after a restart; three open/close rounds of the Camera app",
+  "owner": "live picture with fine brightness and colours; upside down with rotation 270, changed to 90 afterwards",
+  "privacy": "only level statistics were computed; raw frames were kept in RAM and deleted",
+  "open": [
+    "owner check of the new rotation",
+    "a few SMMU faults at address 0 (7 in one of three stream starts)",
+    "no colour calibration",
+    "rear camera: core supply enable is gpio10, claimed by the display as mdp_vsync; needs a driver and stock register settings",
+    "one kernel fault during bring-up restarted the tablet once"
+  ]
+}

@@ -95,7 +95,7 @@ out=$(b 02:00:00:aa:bb:cc) || die "Bluetooth address: $out"
 [[ $(stat -c %a "$t/etc/omamobile/bt-address") == 600 ]] || die "address file is readable by others"
 rm "$t/dev/disk/by-partlabel/efs" "$tmp/set"
 b "" >/dev/null || die "kept address not used"
-grep -qx gta4xlve_pen_node "$r/usr/lib/modules-load.d/gta4xlveu-pen.conf" || die "pen module not loaded at start"
+for m in gta4xlve_pen_node gta4xlve_camera_nodes; do grep -qx $m "$r/usr/lib/modules-load.d/gta4xlveu-devices.conf" || die "$m not loaded at start"; done
 # USB keepalive: sends only while a computer is connected
 ka=$r/usr/lib/omamobile/gta4xlveu-usb-keepalive
 printf '#!/bin/sh\necho x >>%s/pings\n' "$tmp" >"$tmp/bb/ping"; chmod +x "$tmp/bb/ping"

@@ -1,0 +1,191 @@
+// SPDX-License-Identifier: GPL-2.0
+/* Cameras of SM-P613, with the wiring of the stock device tree. */
+/dts-v1/;
+/plugin/;
+#include <dt-bindings/clock/qcom,camcc-sc7180.h>
+#include <dt-bindings/clock/qcom,gcc-sc7180.h>
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/interconnect/qcom,sc7180.h>
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+
+&{/} {
+	fcam_avdd: regulator-fcam-avdd {
+		compatible = "regulator-fixed";
+		regulator-name = "fcam_avdd";
+		gpio = <&tlmm 63 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+		startup-delay-us = <300>;
+	};
+
+	fcam_dvdd: regulator-fcam-dvdd {
+		compatible = "regulator-fixed";
+		regulator-name = "fcam_dvdd";
+		gpio = <&tlmm 14 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+		startup-delay-us = <300>;
+	};
+};
+
+&tlmm {
+	cci_default: cci-default-state {
+		pins = "gpio17", "gpio18", "gpio19", "gpio20";
+		function = "cci_i2c";
+		drive-strength = <2>;
+		bias-pull-up;
+	};
+
+	cci_sleep: cci-sleep-state {
+		pins = "gpio17", "gpio18", "gpio19", "gpio20";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-pull-down;
+	};
+
+	fcam_mclk: fcam-mclk-state {
+		pins = "gpio23";
+		function = "cam_mclk";
+		drive-strength = <4>;
+		bias-disable;
+	};
+};
+
+&{/soc@0} {
+	cci@ac4a000 {
+		compatible = "qcom,sc7180-cci", "qcom,msm8996-cci";
+		reg = <0 0x0ac4a000 0 0x1000>;
+		interrupts = <GIC_SPI 468 IRQ_TYPE_EDGE_RISING>;
+		power-domains = <&camcc TITAN_TOP_GDSC>;
+		/*
+		 * No camnoc_axi: that clock only starts with a bandwidth vote,
+		 * and this controller has no traffic on the camera NoC.
+		 */
+		clocks = <&camcc CAM_CC_SOC_AHB_CLK>,
+			 <&camcc CAM_CC_CPAS_AHB_CLK>,
+			 <&camcc CAM_CC_CCI_0_CLK>;
+		clock-names = "soc_ahb", "cpas_ahb", "cci";
+		assigned-clocks = <&camcc CAM_CC_CCI_0_CLK>;
+		assigned-clock-rates = <37500000>;
+		pinctrl-names = "default", "sleep";
+		pinctrl-0 = <&cci_default>;
+		pinctrl-1 = <&cci_sleep>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		/* The rear camera's bus. i2c-qcom-cci crashes in probe without bus 0. */
+		i2c-bus@0 {
+			reg = <0>;
+			clock-frequency = <400000>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+		};
+
+		i2c-bus@1 {
+			reg = <1>;
+			clock-frequency = <400000>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			camera@37 {
+				compatible = "galaxycore,gc5035";
+				reg = <0x37>;
+				clocks = <&camcc CAM_CC_MCLK4_CLK>;
+				reset-gpios = <&tlmm 21 GPIO_ACTIVE_LOW>;
+				iovdd-supply = <&vreg_l18a_3p0>;
+				avdd21-supply = <&fcam_avdd>;
+				dvdd12-supply = <&fcam_dvdd>;
+				pinctrl-names = "default";
+				pinctrl-0 = <&fcam_mclk>;
+				power-domains = <&camcc TITAN_TOP_GDSC>;
+				orientation = <0>;
+				/* The owner saw the picture upside down with the stock value, 270. */
+				rotation = <90>;
+
+				port {
+					fcam_out: endpoint {
+						remote-endpoint = <&csiphy2_in>;
+						data-lanes = <1 2>;
+						link-frequencies = /bits/ 64 <438000000>;
+					};
+				};
+			};
+		};
+	};
+
+	isp@acb3000 {
+		compatible = "qcom,sc7180-camss";
+		reg = <0 0x0acb3000 0 0x1000>,
+		      <0 0x0acba000 0 0x1000>,
+		      <0 0x0acc8000 0 0x1000>,
+		      <0 0x0ac65000 0 0x1000>,
+		      <0 0x0ac66000 0 0x1000>,
+		      <0 0x0ac67000 0 0x1000>,
+		      <0 0x0acaf000 0 0x4000>,
+		      <0 0x0acb6000 0 0x4000>,
+		      <0 0x0acc4000 0 0x4000>;
+		reg-names = "csid0", "csid1", "csid2",
+			    "csiphy0", "csiphy1", "csiphy2",
+			    "vfe0", "vfe1", "vfe_lite";
+		interrupts = <GIC_SPI 464 IRQ_TYPE_EDGE_RISING>,
+			     <GIC_SPI 466 IRQ_TYPE_EDGE_RISING>,
+			     <GIC_SPI 473 IRQ_TYPE_EDGE_RISING>,
+			     <GIC_SPI 477 IRQ_TYPE_EDGE_RISING>,
+			     <GIC_SPI 478 IRQ_TYPE_EDGE_RISING>,
+			     <GIC_SPI 479 IRQ_TYPE_EDGE_RISING>,
+			     <GIC_SPI 465 IRQ_TYPE_EDGE_RISING>,
+			     <GIC_SPI 467 IRQ_TYPE_EDGE_RISING>,
+			     <GIC_SPI 472 IRQ_TYPE_EDGE_RISING>;
+		interrupt-names = "csid0", "csid1", "csid2",
+				  "csiphy0", "csiphy1", "csiphy2",
+				  "vfe0", "vfe1", "vfe_lite";
+		clocks = <&camcc CAM_CC_CAMNOC_AXI_CLK>,
+			 <&camcc CAM_CC_CPAS_AHB_CLK>,
+			 <&camcc CAM_CC_IFE_0_CSID_CLK>,
+			 <&camcc CAM_CC_IFE_1_CSID_CLK>,
+			 <&camcc CAM_CC_IFE_LITE_CSID_CLK>,
+			 <&camcc CAM_CC_CSIPHY0_CLK>,
+			 <&camcc CAM_CC_CSI0PHYTIMER_CLK>,
+			 <&camcc CAM_CC_CSIPHY1_CLK>,
+			 <&camcc CAM_CC_CSI1PHYTIMER_CLK>,
+			 <&camcc CAM_CC_CSIPHY2_CLK>,
+			 <&camcc CAM_CC_CSI2PHYTIMER_CLK>,
+			 <&gcc GCC_CAMERA_HF_AXI_CLK>,
+			 <&camcc CAM_CC_SOC_AHB_CLK>,
+			 <&camcc CAM_CC_IFE_0_CLK>,
+			 <&camcc CAM_CC_IFE_0_AXI_CLK>,
+			 <&camcc CAM_CC_IFE_0_CPHY_RX_CLK>,
+			 <&camcc CAM_CC_IFE_1_CLK>,
+			 <&camcc CAM_CC_IFE_1_AXI_CLK>,
+			 <&camcc CAM_CC_IFE_1_CPHY_RX_CLK>,
+			 <&camcc CAM_CC_IFE_LITE_CLK>,
+			 <&camcc CAM_CC_IFE_LITE_CPHY_RX_CLK>;
+		clock-names = "camnoc_axi", "cpas_ahb", "csi0", "csi1", "csi2",
+			      "csiphy0", "csiphy0_timer", "csiphy1", "csiphy1_timer",
+			      "csiphy2", "csiphy2_timer", "gcc_camera_axi", "soc_ahb",
+			      "vfe0", "vfe0_axi", "vfe0_cphy_rx",
+			      "vfe1", "vfe1_axi", "vfe1_cphy_rx",
+			      "vfe_lite", "vfe_lite_cphy_rx";
+		interconnects = <&gem_noc MASTER_APPSS_PROC 0 &config_noc SLAVE_CAMERA_CFG 0>,
+				<&mmss_noc MASTER_CAMNOC_HF0 0 &mc_virt SLAVE_EBI1 0>;
+		interconnect-names = "ahb", "hf_0";
+		iommus = <&apps_smmu 0x820 0x0>, <&apps_smmu 0x840 0x0>, <&apps_smmu 0x860 0x0>;
+		power-domains = <&camcc IFE_0_GDSC>, <&camcc IFE_1_GDSC>, <&camcc TITAN_TOP_GDSC>;
+		power-domain-names = "ife0", "ife1", "top";
+		vdda-phy-supply = <&vreg_l4a_0p9>;
+		vdda-pll-supply = <&vreg_l3c_1p2>;
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@2 {
+				reg = <2>;
+
+				csiphy2_in: endpoint {
+					clock-lanes = <7>;
+					data-lanes = <0 1>;
+					remote-endpoint = <&fcam_out>;
+				};
+			};
+		};
+	};
+};
