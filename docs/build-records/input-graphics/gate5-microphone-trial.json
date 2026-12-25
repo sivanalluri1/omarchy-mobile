@@ -1,0 +1,17 @@
+{
+  "result": "BUILT_IN_MICROPHONES_PASS_VOICE_PENDING",
+  "date": "2026-12-24",
+  "performed_by": "Claude Opus 5.6; no separate review was run",
+  "kernel": "7.3.3-gta4xlve #8, unchanged",
+  "route": "TX_CODEC_DMA_TX_3 to MultiMedia2, SoundWire, WCD938x",
+  "main_microphone": "AMIC1/ADC1: 1 kHz tone from the own speakers detected directly and through PipeWire; tone amplitude about 1750 against about 25 rms noise (16-bit, ADC1 12, TX_DEC0 96)",
+  "second_microphone": "ADC3 (INP4): tone detected directly, about three times stronger at equal gain; not exposed to the desktop",
+  "note": "about 1 s of settling noise at the start of each recording",
+  "privacy": "recordings were kept in RAM, only levels were computed, then deleted",
+  "package": "0.2.7",
+  "not_tested": [
+    "voice quality by ear",
+    "headset jack microphone",
+    "Bluetooth microphone"
+  ]
+}
