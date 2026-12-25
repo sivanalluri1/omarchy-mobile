@@ -1,5 +1,8 @@
 # SM-P613 audit findings
 
+> **Historical.** This describes the shelved 4.14 prototype or the time before it. Its
+> results do not apply to the mainline port; see [HANDOFF.md](../HANDOFF.md).
+
 Read-only inspection completed over wireless ADB. No root requested, no reboot or flash performed.
 
 - Model: SM-P613; device gta4xlveu; platform atoll.

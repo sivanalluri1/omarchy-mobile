@@ -1,5 +1,8 @@
 # Gate 2 boot packaging and RAM-root chain
 
+> **Dated record.** This describes an earlier stage of the mainline port. For the
+> current state see [HANDOFF.md](../HANDOFF.md).
+
 Current result: real-device policy-matched BOOT/DTBO candidates built and checked;
 RAM/systemd and pinned-key recovery pass offline fixtures. Fresh device inputs
 are collected. First attended Samsung diagnostic is next; see

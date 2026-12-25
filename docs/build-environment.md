@@ -1,5 +1,8 @@
 # Local build environment
 
+> **Historical.** This describes the shelved 4.14 prototype or the time before it. Its
+> results do not apply to the mainline port; see [HANDOFF.md](../HANDOFF.md).
+
 Host: Apple M4 MacBook Air, 16 GB RAM, about 57 GiB free at initial inspection. Docker Desktop started successfully; daemon reports Linux/aarch64. An Alpine Linux container successfully executed and reported aarch64. No cloud server is required for initial bring-up.
 
 ## Pinned source baseline

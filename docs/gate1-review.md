@@ -1,5 +1,8 @@
 # Gate 1 review packet — SM-P613
 
+> **Dated record.** This describes an earlier stage of the mainline port. For the
+> current state see [HANDOFF.md](../HANDOFF.md).
+
 Local date: 2026-12-18 (America/Phoenix). Scope: source changes, source-application
 checks, in-memory host parser tests and documentation. No kernel/DT/rootfs build,
 image generation, Docker startup, device access, reboot or flash.

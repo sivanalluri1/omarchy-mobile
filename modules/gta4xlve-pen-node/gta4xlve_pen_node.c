@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0
+// SPDX-License-Identifier: GPL-2.0-only
 /* Describes the S Pen digitizer of SM-P613 to a running kernel. */
 #include <linux/module.h>
 #include <linux/of.h>

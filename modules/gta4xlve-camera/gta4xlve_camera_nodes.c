@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0
+// SPDX-License-Identifier: GPL-2.0-only
 /*
  * Adds the camera hardware of SM-P613 to the device tree of a running kernel.
  *

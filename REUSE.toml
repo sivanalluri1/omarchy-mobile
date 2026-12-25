@@ -1,0 +1,56 @@
+# Which licence covers which files (https://reuse.software). Paths are used
+# instead of a header in every file because build records pin some files' hashes.
+# Where several entries match, the last one applies.
+version = 1
+
+[[annotations]]
+path = "**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 sivanalluri1 and contributors"
+SPDX-License-Identifier = "MIT"
+
+# Laid out after Omamobile's own device packages
+[[annotations]]
+path = "packages/omamobile-device-gta4xlveu/**"
+precedence = "closest"
+SPDX-FileCopyrightText = ["2026 Derek Ross and Omamobile contributors", "2026 sivanalluri1 and contributors"]
+SPDX-License-Identifier = "MIT"
+
+# Kernel code, device trees and configurations
+[[annotations]]
+path = ["modules/**", "patches/mainline/**", "configs/mainline/overlay-gta4xlve-fixups.dts", "configs/mainline/gate4.config", "configs/*.config", "configs/*.fragment"]
+precedence = "closest"
+SPDX-FileCopyrightText = ["2026 sivanalluri1 and contributors", "The authors of the kernel files changed"]
+SPDX-License-Identifier = "GPL-2.0-only"
+
+[[annotations]]
+path = "patches/mainline/media/**"
+precedence = "override"
+SPDX-FileCopyrightText = ["2015-2018 Linaro Ltd.", "2024 George Chan", "2026 sivanalluri1 and contributors"]
+SPDX-License-Identifier = "GPL-2.0-only"
+
+[[annotations]]
+path = "modules/gta4xlve-camera/gc5035.c"
+precedence = "override"
+SPDX-FileCopyrightText = ["2020 Bitland Inc.", "2020 Google LLC", "2026 sivanalluri1 and contributors"]
+SPDX-License-Identifier = "GPL-2.0-only"
+
+# Patches to other projects keep those projects' licences
+[[annotations]]
+path = ["patches/mesa/**", "patches/weston/**", "patches/omamobile/**"]
+precedence = "closest"
+SPDX-FileCopyrightText = ["2026 sivanalluri1 and contributors", "The authors of the files changed"]
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "patches/radio/**"
+precedence = "closest"
+SPDX-FileCopyrightText = ["2026 sivanalluri1 and contributors", "2018 Linaro Ltd."]
+SPDX-License-Identifier = "BSD-3-Clause"
+
+# Adapted from Superpowers
+[[annotations]]
+path = [".agents/vendor/superpowers/**", ".agents/skills/systematic-debugging/**", ".agents/skills/verification-before-completion/**"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2025 Jesse Vincent"
+SPDX-License-Identifier = "MIT"

@@ -1,5 +1,8 @@
 # P613 native radio bring-up
 
+> **Historical.** This describes the shelved 4.14 prototype or the time before it. Its
+> results do not apply to the mainline port; see [HANDOFF.md](../HANDOFF.md).
+
 The pinned Samsung kernel builds qcacld and ICNSS into the image. Its boot_wlan sysfs attribute has no store callback; the /dev/wlan character device accepts the three-byte `ON\n` request. Starting that driver alone is insufficient.
 
 Firmware was extracted offline from the saved, previously verified Samsung P613XXS8CYE1 package and the saved LineageOS gta4xlveu package. ADSP comes from BL's NON-HLOS FAT image, modem segments from AP's modem FAT image, and WLAN configuration/BDF from the Lineage vendor filesystem. The latter is reconstructed from its version-4 new-block-only transfer list and Brotli data. `scripts/reconstruct-newdat.py` rejects incremental operations and existing output files. Use debugfs read-only extraction; none of these images are flashed. The private evidence directory contains input files and complete manifests; proprietary blobs are excluded from Git.

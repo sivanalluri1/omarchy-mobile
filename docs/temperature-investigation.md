@@ -1,5 +1,8 @@
 # SM-P613 temperature source investigation
 
+> **Dated record.** This describes an earlier stage of the mainline port. For the
+> current state see [HANDOFF.md](../HANDOFF.md).
+
 Confirmed root cause: the earlier comparison used **different sensors**, not a
 constant temperature offset. In the same running Lineage Recovery, ten paired
 samples report battery 28.9 C and SM5714 gauge 43.4–43.5 C. Every battery result

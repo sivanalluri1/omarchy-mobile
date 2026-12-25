@@ -1,5 +1,8 @@
 # P613 power and suspend bring-up
 
+> **Historical.** This describes the shelved 4.14 prototype or the time before it. Its
+> results do not apply to the mainline port; see [HANDOFF.md](../HANDOFF.md).
+
 ## Scope
 
 Use the existing native BOOT and RAM root. Headphone testing is deferred at the owner's request. Validate timed wake and actual suspended time before desktop integration; a blank panel is not proof of suspend. Keep charging policy and hardware calibration unchanged.

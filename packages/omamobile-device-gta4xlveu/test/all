@@ -83,6 +83,8 @@ t=$tmp/bt; mkdir -p "$t/dev/disk/by-partlabel" "$t/sys/class/block/sdx9" "$tmp/b
 printf '#!/bin/sh\nfor d; do :; done; mkdir -p "$d/bluetooth"; printf "%%s" "$FAKE" >"$d/bluetooth/bt_addr"\n' >"$tmp/bb/mount"
 printf '#!/bin/sh\nrm -rf "$1/bluetooth"\n' >"$tmp/bb/umount"
 printf '#!/bin/sh\ncase "$*" in info) echo "addr $(cat %s/set 2>/dev/null) version";; *public-addr*) shift 3; echo "$1" >%s/set;; esac\n' "$tmp" "$tmp" >"$tmp/bb/btmgmt"
+# macOS has no timeout; the fakes above never hang, so a pass-through is enough
+printf '#!/bin/sh\nshift; exec "$@"\n' >"$tmp/bb/timeout"
 printf '#!/bin/sh\n' >"$tmp/bb/sleep"; chmod +x "$tmp"/bb/*
 b() { FAKE=$1 PATH="$tmp/bb:$PATH" "$bt" "$t" 2>&1; }
 if out=$(b 00:00:00:00:00:00); then die "zero Bluetooth address accepted"; fi
@@ -92,7 +94,7 @@ if out=$(b 02:00:00:aa:bb:cc); then die "writable efs mounted"; fi
 echo 1 >"$t/sys/class/block/sdx9/ro"
 out=$(b 02:00:00:aa:bb:cc) || die "Bluetooth address: $out"
 [[ $out != *AA:BB* && $(cat "$tmp/set") == 02:00:00:AA:BB:CC ]] || die "address wrong or printed"
-[[ $(stat -c %a "$t/etc/omamobile/bt-address") == 600 ]] || die "address file is readable by others"
+[[ $(ls -l "$t/etc/omamobile/bt-address") == -rw-------* ]] || die "address file is readable by others"
 rm "$t/dev/disk/by-partlabel/efs" "$tmp/set"
 b "" >/dev/null || die "kept address not used"
 for m in gta4xlve_pen_node gta4xlve_camera_nodes; do grep -qx $m "$r/usr/lib/modules-load.d/gta4xlveu-devices.conf" || die "$m not loaded at start"; done
@@ -103,5 +105,5 @@ mkdir -p "$tmp/ka/sys/class/net/usb0"; : >"$tmp/pings"
 PATH="$tmp/bb:$PATH" "$ka" "$tmp/ka" 2; echo 0 >"$tmp/ka/sys/class/net/usb0/carrier"
 PATH="$tmp/bb:$PATH" "$ka" "$tmp/ka" 2; [[ ! -s $tmp/pings ]] || die "keepalive without a computer"
 echo 1 >"$tmp/ka/sys/class/net/usb0/carrier"
-PATH="$tmp/bb:$PATH" "$ka" "$tmp/ka" 3; [[ $(wc -l <"$tmp/pings") == 3 ]] || die "keepalive count"
+PATH="$tmp/bb:$PATH" "$ka" "$tmp/ka" 3; (($(wc -l <"$tmp/pings") == 3)) || die "keepalive count"
 echo "ok - omamobile-device-gta4xlveu"

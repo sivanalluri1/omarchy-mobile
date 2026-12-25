@@ -1,60 +1,44 @@
 # Architecture
 
-## Current SM-P613 mainline diagnostic
+## Installed system (current)
 
-The first actual-tablet mainline boot is verified: Linux 7.3.3-gta4xlve, compact
-Arch/systemd RAM root, udev and pinned-key USB recovery. This supersedes the
-shelved vendor-kernel runtime described below. The full Arch/Omamobile desktop
-image is a separate component and has not run on this new kernel yet.
+Omamobile is installed on `userdata` and starts without a computer on Linux
+7.3.3-gta4xlve. Only `boot`, `dtbo` and `userdata` have been written by this port.
 
 ```mermaid
 flowchart LR
-    Firmware[Existing unlocked Samsung firmware] --> Boot[BOOT v2 kernel and private RAM initramfs]
-    Overlay[Matched DTBO and board DTB] --> Boot
-    Boot --> Guard[Empty-write-allowlist storage guard]
-    Guard --> PID1[systemd PID 1 in RAM]
-    PID1 --> Udev[udev]
-    PID1 --> SSH[Key-only USB NCM recovery]
-    Guard --> RO[82 nonvolatile block nodes read-only]
-    Recovery[Unchanged Lineage Recovery] -. independent recovery .-> Firmware
+    Firmware[Existing unlocked Samsung firmware] --> Boot[BOOT v2: kernel, board DTB, initramfs]
+    Overlay[Matched DTBO] --> Boot
+    Boot --> Guard[Storage guard: everything read-only]
+    Guard --> Check{userdata exactly as expected?}
+    Check -- yes --> Root[Arch Linux ARM on userdata]
+    Check -- no, or three unfinished starts --> Rescue[RAM rescue with USB SSH]
+    Root --> Systemd[systemd] --> Session[Hyprland and the Omamobile shell]
+    Root --> Watch[Storage guard repeats every 5 s]
+    Watch -- failure --> Recovery[Unchanged Lineage Recovery]
 ```
 
-Only BOOT and DTBO were changed in the attended test. Native and subsequent
-recovery reads confirm their new hashes and unchanged RECOVERY/vbmeta hashes.
-No internal filesystem was mounted and no userdata/super wipe occurred. The
-existing NONE footer settings were preserved; separately signed top-level vbmeta
-was not changed. Structural/hash checks do not constitute cryptographic trust.
+- **Storage:** the kernel refuses writes to a partition on a read-only disk, so `sda` is
+  writable along with `userdata`; its device node is removed. Every other partition is
+  read-only, and modem writes stay in RAM (`rmtfs -r`).
+- **Graphics:** msm/dpu display driver and freedreno on the Adreno 618, with Arch's Mesa.
+- **Device package:** `omamobile-device-gta4xlveu` holds settings and small services, and
+  no firmware or keys.
+- **S Pen and front camera:** loadable modules add their device-tree nodes at run time,
+  so BOOT did not have to change. They belong to one kernel build.
+- **Verification:** partition footers use algorithm NONE and the separately signed
+  top-level vbmeta is unchanged. Hash checks show integrity, not cryptographic trust.
 
-Build source/config/scripts and public evidence live in Git. Mainline compilation
-uses project-owned ARM64 Docker scratch volumes; exported artifacts and fresh
-private firmware/calibration/restoration captures live on the SSD-backed APFS
-workspace. Keys and keyed images stay private. QEMU is an offline boot-chain test,
-not the deployed OS or a substitute for Samsung hardware tests.
+Details and build steps: [docs/gate4-device-package.md](docs/gate4-device-package.md).
+Charging policy, suspend and dependable USB reconnect are open; see [PLAN.md](PLAN.md).
 
-Current state: battery temperature now uses the validated board thermistor;
-20 actual samples matched its ADC table. The installed80-byte touch candidate
-still rejects reports and no DRM nodes were present with the panel probe deferred.
-Diagnostic0002 is built, not packaged/flashed. Managed charging, repeated recovery,
-input/graphics and desktop remain unqualified. The last session ended with manual
-poweroff and drive ejection; post-return critical hashes remain pending. See
-[the current handoff](HANDOFF.md) and [input/graphics evidence](docs/mainline-input-graphics.md).
+## Build and private data
 
-## T3 Code development control
-
-Google/Antigravity owns the implementation/build/hardware loop. OpenCode handles
-small offline tasks in isolated worktrees; Anthropic Claude takes scoped
-implementation/analysis or independent review; Codex performs focused milestone
-reviews. Only the primary controls tablet commands and shared Docker outputs.
-These instructions do not route models automatically; provider selection and
-actual usage must be explicit. Ollama/local-model infrastructure is retired.
-
-The owner permits necessary previous OS/userdata replacement on this dedicated
-tablet. Current diagnostic roots remain RAM-only with nonvolatile writes guarded.
-A future persistent root is a deliberate storage architecture change, with exact
-partition mapping, preserved unique device material and a working recovery route.
-No additional permission is required for the same already authorized scope;
-missing physical access, input data or security rejection must still be resolved
-as recorded in AGENTS.md. See [workflow/prompts](docs/T3-CODE-WORKFLOW.md).
+Source, configuration, scripts and public evidence live in Git. The kernel is built in
+project-owned ARM64 Docker volumes. Images, firmware, calibration, keys and partition
+copies stay on the SSD workspace. QEMU tests check the boot chain offline and do not
+replace tests on the tablet. Provider roles and tablet ownership are in
+[AGENTS.md](AGENTS.md).
 
 ## Historical vendor-kernel prototype (shelved)
 

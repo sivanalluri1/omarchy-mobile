@@ -136,8 +136,8 @@ After each successful milestone, update PROGRESS.md and replace stale HANDOFF.md
 state, commit only that task's files, and push. Record failures and blockers too;
 do not check off an attempted trial. A hardware record needs artifact identity,
 actual observations and remaining limits. Preserve the RAM-only/read-only guard
-for diagnostics; a future persistent installation needs a documented new storage
-boundary, not an accidental relaxation of the diagnostic guard.
+for diagnostics. The installed system's storage boundary (only userdata writable) is
+in docs/gate4-device-package.md; do not relax either one by accident.
 
 Finish sessions by recording installed BOOT versus merely built candidates,
 tablet mode, verification gaps, active services/mounts, provider/task use and the

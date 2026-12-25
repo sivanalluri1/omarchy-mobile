@@ -1,5 +1,8 @@
 # Native NetworkManager integration
 
+> **Historical.** This describes the shelved 4.14 prototype or the time before it. Its
+> results do not apply to the mainline port; see [HANDOFF.md](../HANDOFF.md).
+
 Revision 9 packages signed Arch NetworkManager, wpa_supplicant and iw, plus the hash-checked private firmware and pinned radio support binaries. It replaces hardware test 10's temporary Debian connection tools. The firmware remains private; the repository contains source, hashes and build instructions.
 
 The native BusyBox init remains PID 1. After staging the image, stage-packaged-radio.py copies its radio payload into the native RAM filesystem. The existing radio supervisor starts IPA, legacy QRTR discovery, protection-domain mapping, firmware transfer and the modem with read-only RMTFS shadow storage. Its firmware and helper files now come from the mounted image.

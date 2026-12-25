@@ -1,5 +1,8 @@
 # First BOOT-only hardware test — review before writing
 
+> **Historical.** This describes the shelved 4.14 prototype or the time before it. Its
+> results do not apply to the mainline port; see [HANDOFF.md](../HANDOFF.md).
+
 ## Candidate
 
 - File: /Volumes/OmarchyBuild/build/boot-experiment/boot.img, stored in the SSD sparsebundle.

@@ -1,5 +1,8 @@
 # SM-P613 input and mobile profile bring-up
 
+> **Historical.** This describes the shelved 4.14 prototype or the time before it. Its
+> results do not apply to the mainline port; see [HANDOFF.md](../HANDOFF.md).
+
 The downstream kernel exposes sec_touchscreen and sec_e-pen, but the RAM init has no udev daemon. The desktop initially discovered neither input device. `native/setup-p613-input.py` creates RAM-only udev database classifications by kernel device name and grants the desktop's input group access to the corresponding event nodes. Power/volume keys are classified too. The script is guarded by the experiment marker, kernel revision and expected pen axis ranges.
 
 Libinput accepted touch immediately, but rejected the pen for missing resolution. Live pen X/Y ranges were 0–13536 and 0–22560, with zero resolution; pressure was 0–4095. The pinned Samsung panel source (`drivers/gpu/drm/msm/samsung_lego/HX83102_TV104WUM/dsi_panel_HX83102_TV104WUM_wuxga_video.dtsi`, lines 65–66) specifies 135.3 × 225.6 mm. Supplying 100 units/mm with EVIOCSABS makes libinput accept the pen. This changes volatile kernel axis metadata only: ranges, current values, fuzz, flat, pressure and persistent calibration remain intact. The change disappears at reboot.

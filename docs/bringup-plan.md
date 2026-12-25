@@ -1,5 +1,8 @@
 # SM-P613 native Linux / Omarchy bring-up
 
+> **Historical.** This describes the shelved 4.14 prototype or the time before it. Its
+> results do not apply to the mainline port; see [HANDOFF.md](../HANDOFF.md).
+
 Status: read-only ADB audit and pinned source setup complete. Samsung boot-chain research and recovery artifact inspection complete; see samsung-boot-research.md. Builds are deferred at the user's request. No image built or flashed.
 
 ## First step

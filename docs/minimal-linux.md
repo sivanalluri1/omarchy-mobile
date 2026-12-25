@@ -1,5 +1,8 @@
 # Minimal Linux experiment
 
+> **Historical.** This describes the shelved 4.14 prototype or the time before it. Its
+> results do not apply to the mainline port; see [HANDOFF.md](../HANDOFF.md).
+
 This stage builds a RAM-only initramfs and a minimally changed Samsung kernel. It has not been booted on the tablet. Android block devices are not mounted by /init.
 
 ## Build

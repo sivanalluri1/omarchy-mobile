@@ -1,5 +1,8 @@
 # Mainline input and graphics qualification
 
+> **Dated record.** This describes an earlier stage of the mainline port. For the
+> current state see [HANDOFF.md](../HANDOFF.md).
+
 Touch source audit: actual recovery detects HX83102E and max10 points. Its firmware
 matches the bundled version0A0853. The pinned Samsung driver enables SEC_PALM_FUNC,
 which appends24 bytes to the base56-byte coordinate report. Recovery logs confirm

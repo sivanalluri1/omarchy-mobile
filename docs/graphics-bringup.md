@@ -1,5 +1,8 @@
 # Graphics bring-up — SM-P613
 
+> **Historical.** This describes the shelved 4.14 prototype or the time before it. Its
+> results do not apply to the mainline port; see [HANDOFF.md](../HANDOFF.md).
+
 Step 8 graphics proof passed: native panel output, hardware compute, graphics readback, GBM sharing and continuously animated Weston output. Arch/Hyprland/Omarchy and other tablet hardware remain separate milestones.
 
 ## Display milestone (hardware test 02)

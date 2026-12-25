@@ -1,5 +1,8 @@
 # Gate 2 offline build record — blocked before hardware
 
+> **Dated record.** This describes an earlier stage of the mainline port. For the
+> current state see [HANDOFF.md](../HANDOFF.md).
+
 Owner authorized Gate 2 builds and offline validation only. No tablet inspection,
 ADB/SSH, reboot, mount or flash is permitted in this phase. Host download and
 container tooling is separate from device access. Kernel compilation and initramfs

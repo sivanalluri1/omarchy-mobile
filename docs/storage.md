@@ -1,5 +1,8 @@
 # External SSD storage
 
+> **Historical.** This describes the shelved 4.14 prototype or the time before it. Its
+> results do not apply to the mainline port; see [HANDOFF.md](../HANDOFF.md).
+
 The project uses /Volumes/siva_ssd/Development/Omarchy for large files. The existing SSD is APFS without case sensitivity. OmarchyBuild.sparsebundle inside that folder is a 160 GiB maximum, dynamically allocated case-sensitive APFS image. It mounts at /Volumes/OmarchyBuild. No SSD repartition or format operation was performed.
 
 - artifacts/work: firmware, exact device backups, tool downloads and scratch files.

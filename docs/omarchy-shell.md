@@ -1,5 +1,8 @@
 # Omarchy shell on SM-P613
 
+> **Historical.** This describes the shelved 4.14 prototype or the time before it. Its
+> results do not apply to the mainline port; see [HANDOFF.md](../HANDOFF.md).
+
 Step 9 now has the real Omarchy 4.5 host, mobile home, app drawer, status bar, recents and back gesture on native Arch Linux ARM. This is a UI subset: the complete Omarchy package, its installer and its systemd service graph are not installed. BusyBox remains PID 1. The existing 4.14 kernel cannot support current systemd's declared minimum.
 
 ## Image and launch architecture

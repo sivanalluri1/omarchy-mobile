@@ -1,16 +1,11 @@
-# SM-P613 plan: evaluate a modern-kernel Omamobile port
+# SM-P613 plan: Omamobile on a mainline kernel
 
-Current continuation uses T3 Code: Google/Antigravity is primary, OpenCode takes
-small offline tasks, Claude takes scoped implementation/analysis or independent
-review, and Codex reviews consequential milestones. Read AGENTS.md,
-HANDOFF.md and docs/T3-CODE-WORKFLOW.md first. The owner authorizes continued tablet
-development, including necessary old OS/userdata replacement; the earlier pause
-and source-only restriction are superseded. Preserve unique device material,
-normal boot trust and recovery. The latest installed touch candidate failed input;
-next diagnostic0002 is built but not packaged/flashed. SSD artifacts remain under
-/Volumes/Siva/Development; verify mounts/live mode before continuing.
+**Where it stands (2026-12-24):** Gates 0 to 4 are done, apart from the open items
+marked below. The Omamobile desktop is installed on the tablet and starts by itself.
+Work is in Gate 5. Read [AGENTS.md](AGENTS.md) for the rules and
+[HANDOFF.md](HANDOFF.md) for the current state and next step.
 
-Target: SM-P613 / gta4xlveu, Qualcomm SM7125. Retain LineageOS as the behavior/recovery reference. Evaluate the exact-model gta4xlve mainline series, then integrate current Omamobile with a small device package rather than recreate the shared desktop/service platform.
+Target: SM-P613 / gta4xlveu, Qualcomm SM7125. Retain LineageOS as the behavior/recovery reference. Use the exact-model gta4xlve mainline series with current Omamobile and a small device package, rather than recreate the shared desktop/service platform.
 
 ## Gate 0 — source audit and comparison (completed)
 
@@ -42,18 +37,17 @@ The bounded-diagnostic alternative was selected. **Managed charging, firmware-co
 - [x] Reproduce the maintainer-reported 7.3.3 source baseline first, subject to current-version/support review. Keep the 6.18.62 series separate and explicitly untested on hardware; do not silently combine series or choose LTS solely because its patches apply.
 - [x] Build kernel, DTB and 749 modules; run compile, overlay merge, memory-map, ABI, warning and dependency checks.
 - [x] Clear all 22 DT-schema diagnostic headings with reviewed DTS/binding follow-up; pass binding metadata, full-board schema, identity/range checks and nine negative fixtures. Local binding additions are not upstream acceptance; inherited DTC warnings remain.
-- [ ] Qualify runtime firmware dependencies. Own-device and pinned upstream GPU files are now staged privately; runtime acceptance remains open.
+- [x] Qualify runtime firmware dependencies: GPU, ADSP, CDSP, modem, Wi-Fi and Bluetooth firmware load on the tablet.
 - [x] Build RAM diagnostic initramfs and separate Arch/systemd/udev ext4 root with matching modules; pass offline filesystem/package/service checks.
 - [x] Connect a compact RAM-only root to systemd PID1; pass ARM64 VM boot, udev, read-only storage, shutdown and forbidden-disk-root checks. This is not a Samsung hardware pass or the full desktop.
 - [x] Provision private recovery keys and prove pinned OpenSSH/Dropbear authentication and wrong-key rejection in an isolated fixture.
-- [x] Prove the bounded diagnostic boot chain on Samsung hardware; component/service and repeated-boot qualification remain Gate 3 work.
+- [x] Prove the bounded diagnostic boot chain on Samsung hardware; later gates cover components and services.
 - [x] Build exact-size real-template BOOT/DTBO candidates, verify structure/roundtrip/overlay map/footer integrity and preserve actual NONE footer policy/rollback fields. Leave separately signed top-level vbmeta untouched; no cryptographic-authentication claim. Observed relocated nominal addresses are preserved; actual candidate physical placement remains a hardware check.
 - [x] Implement AOSP-based unsigned intermediate assembly with exact hash/header/root/DT checks and independent unpack roundtrip; pass 16 fixture tests. Subsequent exact-policy packaging and actual-device tests are recorded below.
 - [x] Implement policy-matched local partition finalization with pinned AOSP tools and real readback provenance; pass 8 policy/table tests. Reject signing-required profiles without their trusted key, rather than downgrading. Current development partition footers are NONE, so checks establish integrity, not authentication.
 
 Current disposition: offline preparation passed and bounded native boots were
-subsequently observed on the actual tablet. Firmware/desktop qualification is
-still incomplete. Artifact labels such as NOT_HARDWARE_ADMITTED describe their
+subsequently observed on the actual tablet. Artifact labels such as NOT_HARDWARE_ADMITTED describe their
 offline provenance, not a new signed-chain trust claim. Read the latest per-image
 hardware evidence in HANDOFF.md; do not treat every generated candidate as tested.
 
@@ -61,42 +55,44 @@ Exit criterion: reproducible reviewed artifacts, manifests and a bounded trial
 plan. Existing owner authorization permits necessary normal hardware tests once
 technical checks pass; it does not turn a successful build into a hardware pass.
 
-## Gate 3 — first mainline boot/USB/storage proof passed; power qualification pending
+## Gate 3 — first mainline boot, USB and storage passed; charging and USB reconnect open
 
 - [x] Detect actual Download Mode and obtain a fresh PIT without reboot or flash.
 - [x] Inspect root Lineage Recovery; acquire fresh device/host/device-verified readbacks of all 70 physical non-userdata/non-super partitions, including BOOT/DTBO/RECOVERY/vbmeta, firmware and identity/calibration. Old private copies were not recovered; these are new captures.
 - [x] Validate physical recovery and exact BOOT+DTBO write scope; normal Samsung tool upload succeeded. No bootloader/vbmeta/calibration/partition-table change. Return to unchanged root Lineage Recovery verified after tablet-only cable reconnect.
 - [x] Boot Linux 7.3.3 on actual SM-P613. Prove pinned-key USB SSH independent of UI; save kernel/service/storage/power logs and verify all five critical post-write/post-recovery hashes.
 - [x] Prove systemd PID1 and active udev/recovery/guard; all 82 nonvolatile block nodes RO and no internal filesystem mounts.
-- [ ] Qualify firmware/module loading, display and input. These are not established by the minimal RAM diagnostic.
+- [x] Qualify firmware/module loading, display and input ([touch and display](docs/build-records/input-graphics/mdss-reset-hardware-validation.json), [graphics](docs/build-records/input-graphics/gate4-hyprland-freedreno-hardware-pass.json)).
 - [x] Resolve gauge/battery sensor mismatch: corrected BOOT passed20 exact ADC-lookup comparisons, native/post-recovery hashes and intact recovery return. See docs/temperature-investigation.md.
 - [ ] Qualify managed charging and thermal behavior separately; correct temperature measurement alone does not establish it. Keep firmware/graphics/input experiments bounded and attended.
-- [ ] Investigate mainline Himax checksum messages and provision verified firmware before claiming touch support; old4.14 prototype results do not transfer.
-- [ ] Establish dependable USB reconnect and an explicit, bounded key-only WLAN fallback. Listener/service lifetime must be visible so a timeout is not mistaken for a new hardware failure.
+- [x] Investigate mainline Himax checksum messages: an ESD notification caused by the inherited panel reset GPIO. Touch passes.
+- [ ] Establish dependable USB reconnect. The link still drops until a replug; a keep-alive packet only helps.
 
-Exit criterion: repeatable cold boots/recovery, correct storage boundaries and safe power behavior. Diagnostic trials remain RAM-only/read-only. Necessary future userdata formatting or OS replacement is already authorized; document a deliberate persistent-root boundary and preserve unique device material/recovery.
+Exit criterion: repeatable cold boots/recovery, correct storage boundaries and safe power behavior. Diagnostic trials remain RAM-only/read-only; the installed system's storage boundary is in [docs/gate4-device-package.md](docs/gate4-device-package.md).
 
-## Gate 4 — current Omamobile desktop and device package
+## Gate 4 — current Omamobile desktop and device package (running on the tablet)
 
-- [ ] Use current upstream Arch/Omamobile components and normal service management. Start with standard mainline DRM/Freedreno/Turnip; carry no old KGSL bridge, libudev prefix or Qt bootstrap unless a new test demonstrates the need.
-- [ ] Implement only device-specific firmware, input, audio, battery and power integration. Respect per-device writable-state and private firmware provisioning boundaries.
-- [ ] Repeat non-root graphics/readback/animation, touch, launcher/recents/keyboard, Wi-Fi reconnect, audio, lock and service restart tests.
+- [x] Use current upstream Arch/Omamobile components and normal service management. Start with standard mainline DRM/Freedreno/Turnip; no old KGSL bridge, libudev prefix or Qt bootstrap was needed.
+- [x] Implement only device-specific firmware, input, audio and battery integration ([package](packages/omamobile-device-gta4xlveu)). Respect per-device writable-state and private firmware provisioning boundaries.
+- [x] Check touch, launcher, gestures, keyboard, Wi-Fi, audio and the lock PIN on the tablet.
+- [ ] Move the S Pen and camera nodes from run-time modules into the device tree. Kernel #9, with the pen node, gave a black screen; find out why first.
 - [ ] Revisit the former recents and allocation-fd regressions using current versions before carrying old fixes forward.
-- [ ] Record support using upstream's evidence-based testing/works distinctions; prepare a notes-first upstream contribution, without claiming a supported installer.
+- [ ] Contribute upstream, notes first: descriptor, notes and plan are prepared, not submitted. No supported installer is claimed.
 
 ## Gate 5 — daily-use acceptance, in priority order
 
 1. **Recovery and power:** repeated USB detach/reconnect, cold boots, thermal/charging safeguards, low-battery action and safe shutdown.
-2. **Suspend and drain:** measure real suspended time, wake sources and unplugged drain; distinguish s2idle/deep state and real consumption. Test Bluetooth off/on and Wi-Fi retained/off separately. Do not assume the old `pm_async=0` workaround applies.
-3. **Tablet input:** finger edge accuracy, S Pen discovery/pressure/hover/buttons/palm rejection and orientation. Pen support is a major open kernel/device integration task here.
-4. **Audio/Bluetooth:** both speakers at conservative levels, mute/volume, microphone quality, headset pairing/playback/reconnect, and all routes after resume. Headphone jack remains deferred until hardware is available.
+2. **Suspend and drain** (suspend is turned off now): measure real suspended time, wake sources and unplugged drain; distinguish s2idle/deep state and real consumption. Test Bluetooth off/on and Wi-Fi retained/off separately. Do not assume the old `pm_async=0` workaround applies.
+3. **Tablet input:** the S Pen works with pressure, hover and side button. Open: palm rejection, tilt, eraser, rotated screen, finger edge accuracy.
+4. **Audio/Bluetooth:** speakers, main microphone and Bluetooth playback work. Open: calls, long playback, all routes after resume, and the headphone jack (waits for wired earphones).
 5. **USB host:** implement/qualify Type-C/SM5714 role control before testing keyboard/mouse hotplug. Fixing udev classification alone cannot enable the current peripheral-only DTS.
 6. **Sensors and stability:** accelerometer/light/auto-rotation, extended app/memory load and overnight/repeated sleep tests.
-7. **Later features:** cameras, hardware media acceleration and Android-app compatibility only after the core tablet is reliable. No cellular telephony requirement for the Wi-Fi SM-P613.
+7. **Later features:** the front camera works. Open: rear camera, colour calibration, hardware media acceleration and Android-app compatibility only after the core tablet is reliable. No cellular telephony requirement for the Wi-Fi SM-P613.
 
-## Gate 6 — persistent installation, updates and upstream support
+## Gate 6 — updates and upstream support
 
-- [ ] Choose a persistent root strategy from hardware evidence. Necessary OS/userdata replacement is owner-authorized; identify the exact storage operation and rollback/verification plan before execution, without repeatedly asking for the same permission.
+- [x] Choose a persistent root: ext4 on `userdata`, everything else read-only ([design](docs/gate4-device-package.md), [record](docs/build-records/input-graphics/gate4-persistent-root-first-boot.json)).
+- [ ] Download and verify the stock firmware again and rehearse the way back to stock.
 - [ ] Implement Samsung-specific guarded install/update/readback and rollback; do not use Pixel slot-B tooling unchanged.
 - [ ] Package the reviewed kernel/module/firmware/device contracts with upgrade-safe config and service ordering.
 - [ ] Publish accurate hardware evidence and contribute the device port. Define minimum daily-driver criteria and remaining limitations before recommending installation to others.
@@ -110,9 +106,5 @@ model is required or should be reinstalled. A cloud build server is not a curren
 prerequisite. Do not remove unrelated Docker volumes/files or recreate missing
 external mounts on the internal disk.
 
-Google owns implementation and hardware sessions, OpenCode small offline tasks,
-Claude scoped implementation/analysis or independent review, and Codex
-consequential reviews. Use explicitly selected providers, short scoped
-threads, sanitized context and actual usage records. Commit/push successful
-milestones and factual blockers. The current handoff supersedes historical pause
-and source-only statements; historical hardware results remain historical.
+Provider roles are in AGENTS.md. Commit and push successful milestones and factual
+blockers; historical hardware results remain historical.

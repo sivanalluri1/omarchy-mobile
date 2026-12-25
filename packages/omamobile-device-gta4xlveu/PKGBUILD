@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: MIT
 pkgname=omamobile-device-gta4xlveu
 pkgver=$(cat "${startdir:-.}/version")
-pkgrel=1
+pkgrel=2
 pkgdesc="Omamobile bring-up support for the Samsung Galaxy Tab S6 Lite 2022 Wi-Fi (SM-P613 / gta4xlveu)"
 arch=(any)
-url="https://github.com/derekross/omamobile"
+url="https://github.com/sivanalluri1/omarchy-mobile"
 license=(MIT)
 # pd-mapper is left out on purpose: the kernel's qcom_pd_mapper serves sm7125.
 depends=(bash systemd networkmanager wireless-regdb alsa-ucm-conf rmtfs tqftpserv bluez-utils iputils iproute2 gawk)

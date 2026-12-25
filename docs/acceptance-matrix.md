@@ -1,5 +1,8 @@
 # SM-P613 acceptance matrix
 
+> **Historical.** This describes the shelved 4.14 prototype or the time before it. Its
+> results do not apply to the mainline port; see [HANDOFF.md](../HANDOFF.md).
+
 Updated 2026-11-19. Pending and blocked entries are not passes. Revision 13 is
 a RAM-root developer desktop, not a completed persistent Omarchy installation.
 

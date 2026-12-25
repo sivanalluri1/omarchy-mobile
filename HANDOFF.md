@@ -16,8 +16,9 @@ delegation: OpenCode free for small offline work, Claude for offline fallback,
 Codex for consequential independent reviews. No local model is required.
 See [automatic routing and limitations](docs/T3-AUTOMATIC-ROUTING.md).
 Start a NEW default thread and enter the task; existing threads keep their model.
-Native fallback does not migrate an already failed/running turn. A Claude fallback
-primary remains offline; Google exclusively owns hardware/shared builds.
+Native fallback does not migrate an already failed/running turn. These roles are
+guidelines: any provider may build, flash and run tablet sessions (owner, 2026-12-24),
+with one primary owning hardware and shared builds at a time.
 
 ## Shared on-demand skills
 
@@ -35,25 +36,22 @@ see the routing evidence. Neither setup resumed tablet development.
 
 ## Authoritative hardware snapshot
 
-This section supersedes earlier pause/milestone narratives in the history.
-Last session ended with owner-confirmed tablet poweroff; Docker, ADB and Ollama
-were stopped, APFS workspace detached and external drive safely ejected. At that
-hardware pause only Macintosh HD was mounted. This routing setup did not inspect
-the current tablet or SSD state; determine it on resume rather than assume
-recovery or Download Mode.
+This section is the current truth; dated records and PROGRESS.md are history.
+The session of 2026-12-24 ended paused. Check the tablet, SSD and Docker state on
+resume rather than assume it.
 
 | Item | Last verified state |
 | --- | --- |
 | Installed BOOT | `3db7fe82…` (kernel #8: ufw matches and the qrtr patch, plus the persistent-root step); image in private/gate4-kernel8/candidate |
-| Native boot/storage | Booted 7.3.3-gta4xlve #5, systemd/udev/recovery active, pinned USB SSH, 82 nonvolatile nodes RO, RAM-only mounts |
+| Native boot/storage | Kernel `7.3.3-gta4xlve` #8 starts the installed system from `userdata`. 76 partitions, only `userdata` (and its disk `sda`, whose node is removed) writable; pinned USB SSH. The RAM rescue starts after three unfinished starts |
 | Temperature | Earlier thermistor correction passed 20 exact ADC/lookup comparisons; managed charging remains unqualified |
 | Touch | PASSED on mainline 7.3.3 (`8e67440d…`): 10s idle clean (0 events, 0 invalid reports); 70s gesture trial passed (`downs=16 ups=16 moves=774 frames=559 max_active=2 longest_active_frames=238 remaining=0 dropped=0 out_of_bounds=0`, 622 clean `spi6.0` IRQs, 0 invalid reports) |
 | Graphics | Display + Adreno 618 GPU + Hyprland PASSED on mainline 7.3.3 (`8e67440d…`): `panel-himax-hx83102` bound, `OpenGL ES 3.2 Mesa 26.3.2-arch1.1`, `Vendor: freedreno`, `Renderer: FD618`, `5000000.gpu` `active` with `1592` hardware `gpu-irq`s, 0 auth rejections, non-root `Hyprland 0.57.2` live on `DSI-1 1200x2000@60Hz` (RAM-only Arch rootfs, zero KGSL/Zink bridges) |
-| Recovery deadline | Detached recovery deadline verified across all trials; 5 critical partition hashes match (`boot` `8e67440d…`, `dtbo` `12146918…`, `recovery` `26aacf89…`, `vbmeta` `4f79fd04…`, `vbmeta_system` `55ed5925…`) |
-| Remoteprocs / Audio / Wi-Fi | 2026-12-24 RAM trial: MPSS/CDSP/ADSP running; both speaker amps probe cleanly and the owner heard both sides; `wlan0` up with own board file, joined the owner's 5 GHz network with its own MAC, DHCP and verified HTTPS at about 14 MB/s. The modem stalled on first start once in three boots and was restarted by the kernel. Not yet: headset, microphones. [Record](docs/build-records/input-graphics/gate4-speaker-wifi-trial.json) |
+| Critical partitions | `dtbo` `12146918…`, `recovery` `26aacf89…`, `vbmeta` `4f79fd04…`, `vbmeta_system` `55ed5925…`; unchanged through the trials. `boot` is the installed kernel #8 |
+| Remoteprocs / Audio / Wi-Fi | 2026-12-24 RAM trial: MPSS/CDSP/ADSP running; both speaker amps probe cleanly and the owner heard both sides; `wlan0` up with own board file, joined the owner's 5 GHz network with its own MAC, DHCP and verified HTTPS at about 14 MB/s. The modem stalled on first start once in three boots and was restarted by the kernel. The qrtr patch in kernel #8 stopped that stall. [Record](docs/build-records/input-graphics/gate4-speaker-wifi-trial.json) |
 | Next milestone | Gate 5 daily use: Bluetooth audio passes ([record](docs/build-records/input-graphics/gate5-bluetooth-trial.json)), clock without network, headset jack, rear camera, suspend, long sessions. S Pen passes ([record](docs/build-records/input-graphics/gate5-s-pen-trial.json)); its node is added by a module because kernel #9 with a new device tree (`ae432ab9…`) gave a black screen, cause not known: do not flash it again. The next kernel should take patches/mainline/dma/7.3.3/0001. Front camera passes ([record](docs/build-records/input-graphics/gate5-front-camera-trial.json)), also through modules; rear camera (S5K4HA) next. Paused 2026-12-24. First on resume: the USB network link to the Mac still drops (again with keepalive 0.2.11, a few minutes after a restart; the tablet kept answering on Wi-Fi and only a replug has helped so far). The headset jack waits for wired earphones. Built-in microphone and Bluetooth sound pass ([record](docs/build-records/input-graphics/gate5-microphone-trial.json)) |
 | Desktop | Omamobile shell PASSED from RAM on 7.3.3 #6: home screen, touch, apps, gestures, keyboard, Wi-Fi and sound confirmed ([record](docs/build-records/input-graphics/gate4-omamobile-shell-ram-trial.json)) |
-| Persistent install | Omamobile starts from `userdata` (sda31, ext4 `omamobile-root`) without a computer command; only sda and sda31 are writable. Android data was erased with owner approval. Owner confirmed screen, touch, Wi-Fi, PIN change, sound (16-bit samples only) and a cold start without the cable. The USB link is kept awake by a small packet every few seconds; without it the Mac suspends it for good. [Record](docs/build-records/input-graphics/gate4-persistent-root-first-boot.json), [design](docs/gate4-device-package.md) |
+| Persistent install | Omamobile starts from `userdata` (sda31, ext4 `omamobile-root`) without a computer command; only sda and sda31 are writable. Android data was erased with owner approval. Owner confirmed screen, touch, Wi-Fi, PIN change, sound (16-bit samples only) and a cold start without the cable. The USB link is kept awake by a small packet every few seconds, which helps but is not enough: see Next milestone. [Record](docs/build-records/input-graphics/gate4-persistent-root-first-boot.json), [design](docs/gate4-device-package.md) |
 
 Installed persistent-root BOOT, kernel #8 (100663296 bytes):
 `3db7fe82b4d96b04ea2b4cb31271230babc012416df716797a5e4d7f334c3ca1`.
@@ -64,86 +62,15 @@ Previous persistent-root BOOT, kernel #7 (private/gate4-persistent/candidate, im
 Previous Gate 4 RAM-only BOOT, kernel #6 (private/gate4-boot/candidate):
 `da4116e8c26fcbeda32fbb90f8f0f97ebcb57b22fe38cb03148fb05506ab83ce`.
 
-Previous MDSS-reset + panel-GPIO8 + diagnostic 0002 BOOT (100663296 bytes):
+Previous RAM-only BOOT, kernel #6's rollback:
 `8e67440d5325b37d4c61ac34abccf102006429cd963d0ef1b2b67320aceaf9e9`.
 
-Previous panel-GPIO8 BOOT (100663296 bytes):
-`15001a169bf26d220fba809648bd648db8a42653c0606c755edd4dc4d12cb254`.
+Do not flash kernel #9 (`ae432ab9…`, black screen). Older candidates and their hashes
+are in docs/build-records/input-graphics and docs/build-records/temperature.
 
-Previous diagnostic 0002 BOOT (100663296 bytes):
-`97f5bad0e2c3473b1a512522d93363f7f86cd01aa1676cca4fb045ecf65ef300`.
-
-Previous first-trial BOOT (100663296 bytes, failed input):
-`bc5523b647096bc12d35f131b23acfe20e1fa25271d98d26b7012e24e92ec010`.
-
-Temperature-tested BOOT preserved for rollback:
-`8024cf44169999f0465d7c776d31d44a19a4a9c03e291c03b1d5d298e8f0120b`.
-
-The four non-BOOT critical hashes previously matched the pre-touch inventory.
-The pending post-return check must expect the installed bc5523… BOOT, not call
-its intentional difference from the 8024… backup a failed flash. No userdata,
-super or touch-controller firmware was written in the last input trial.
-
-Evidence: [temperature pass](docs/build-records/temperature/hardware-validation.json),
-[first touch failure](docs/build-records/input-graphics/touch-first-hardware-trial.json),
-[offline touch build](docs/build-records/input-graphics/touch-offline-validation.json).
-
-## Completed earlier task (history): diagnostic 0002
-
-Superseded by the Next milestone row above.
-
-1. Inspect mounted storage and tablet mode. Attach/mount the SSD workspace and
-   start Docker only as needed. Restore normal recovery ADB through owner enable/
-   cable action if necessary; do not work around authorization.
-2. Verify model/root recovery and read BOOT, DTBO, recovery, vbmeta and
-   vbmeta_system. Compare with the expected current map described above; capture
-   fresh current readbacks and relocation evidence for the next template.
-3. Verify the offline diagnostic artifacts, source patch application and config/
-   module-ABI checks. Package diagnostic 0002 as a new BOOT-only candidate with
-   the unchanged RAM root and retained, matched DTBO; preserve footer/header policy.
-   Get a focused Codex review of the concrete candidate/test plan; commit and push.
-4. Use normal Samsung Download Mode/PIT/BOOT-only upload and verify actual readback.
-   Collect the bounded raw invalid-report dumps and GPIO consumer metadata in RAM.
-   Keep integrity rejection enabled. Monitor temperature and use the bounded
-   recovery route. Verify critical hashes after return.
-5. Use actual raw data to resolve touch/controller/panel state. Basic panel/DRM
-   diagnostics may be needed to resolve a TDDI fault while touch is still broken;
-   do not launch a desktop or claim touch success. When frames are valid, perform
-   idle, tap, sustained drag, multi-touch and release checks with the read-only probe.
-6. Validate the prepared GPU firmware through its normal loader and establish
-   DRM/KMS/render behavior. Stop on authentication rejection. Then progress to
-   current Omamobile desktop integration and the other PLAN.md hardware gates.
-
-Do not repeatedly flash the known failed first candidate as a supposed fix.
-Necessary OS/userdata replacement is authorized, but erasing userdata is not an
-evidence-based remedy for the present touch/report problem.
-
-## Diagnostic source and open hypotheses
-
-Pinned Samsung source: 21b136df15332dfc3569223a3b5784f778ae8b40. Recovery identifies
-HX83102E, max 10 points, 80-byte reports (56 + 24 SEC_PALM_FUNC metadata), with
-IC/bundled firmware version 0A0853 matching. The first mainline patch added an
-explicit board-compatible 80-byte profile and whole-stack reads. It compiled and
-passed helpers/schema, but the actual trial still rejected the data.
-
-Patch 0002 adds a separate RX scratch allocation matching vendor SPI organization
-and at most three rejected raw 128-byte dumps. No invalid frame is accepted.
-Its incremental GCC/W=1 build and six integrity tests pass; config/Module.symvers
-and DTB remain unchanged. Image.gz SHA256 (NOT a final BOOT digest):
-`8191b4c5a5c8aaac6b1ea79c7322316b0930118811be6db51cb4ac451f42c343`.
-
-0x33a0 equals 56 * 0xEC. Samsung recognizes all-0xEC ESD/controller notifications,
-but actual raw capture must confirm this hypothesis. Do not change the checksum
-algorithm, accept an ESD notification as input, or claim the RX-buffer change fixed
-hardware before testing. The runtime FDT has both inherited reset-gpios (active
-low) and board enable-gpios (active high) referring to TLMM GPIO8. A panel probe
-is deferred; actual ownership/causality is unresolved. Do not guess a GPIO level.
-
-Sources: patches/mainline/input/7.3.3/0001* and 0002*,
-native/mainline-touch-probe.c, native/mainline-recovery-deadline.c,
-native/mainline-gpio-line-info.c. The GPIO tool queries ownership metadata only.
-[Diagnostic build record](docs/build-records/input-graphics/touch-diagnostic-offline.json)
-and [bounded trial procedure](docs/mainline-input-test-plan.md).
+The touch and panel faults of 2026-12-21 are solved: the controller was sending its ESD
+notification because the inherited panel reset GPIO fought the enable line. See patches
+0001 to 0004 in patches/mainline/input/7.3.3.
 
 ## Workspace and artifacts
 
@@ -155,16 +82,13 @@ and [bounded trial procedure](docs/mainline-input-test-plan.md).
 | Native Docker volumes | omarchy-p613-gate2-kernel-work and omarchy-p613-gate2-rootfs-work |
 | Kernel volume layout | /work/src and /work/out when volume mounted at /work |
 | Build flags | Native ARM64 GCC 14.2.0, ARCH=arm64 W=1; one build at a time |
-| Diagnostic export | build/input-diagnostic/kernel-export/Image.gz under mounted workspace |
-| DTB/validation | build/input-diagnostic/device-tree, unchanged from input-fix validation |
-| Diagnostic build log | logs/input-diagnostic-build.log |
-| Patched build source | Docker source includes input patches 0001 AND 0002; reverse-check before applying again |
+| Patched build source | The Docker source already carries patches; reverse-check each before applying again |
 | SSD baseline source | source/linux-7.3.3 is a different snapshot; do not assume identical patch state |
 | Static test tools | build/input-probes-mainline on SSD |
 | Private input evidence | private/input-graphics-audit; native-touch-*.log/txt and native-touch-runtime.dtb |
-| Current rollback set | private/input-graphics-audit/pre-touch-readbacks (BOOT is temperature baseline) |
+| Rollback images | private/gate4-persistent/candidate (kernel #7), private/gate4-boot/candidate (kernel #6) |
 | Earlier full backups | private/tablet-current/nondata-readbacks; private device material, never Git |
-| Pinned USB SSH | private/recovery-keys/ssh_config and private keys; never disclose contents |
+| Pinned USB SSH | private/recovery-keys/ssh_config; `known_hosts` pins the recovery system, `known_hosts_shell` the installed one. Never disclose the keys |
 
 GPU stage: private/input-graphics-audit/gpu-firmware-stage. Six files comprise
 pinned a630 SQE/GMU and byte-identical own-device ZAP metadata/segments. Metadata
@@ -191,8 +115,4 @@ Never reuse a stale physical disk number for ejection.
 
 ## Resume records
 
-Latest shutdown/handoff baseline before this T3 documentation update: a5e51b4.
-Other useful milestones: 0a47b54 source audit; 4929977 GPU preparation; fe30570
-report/helper code; ea8a7be offline validation; 63f0eee first candidate;
-8301ad1 failed hardware admission; 0db46a5 next diagnostic; 955ffe7 pause.
 PROGRESS.md retains chronological history; this file describes current truth.

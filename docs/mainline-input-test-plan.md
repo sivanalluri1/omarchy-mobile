@@ -1,5 +1,8 @@
 # Bounded actual-device input trial
 
+> **Dated record.** This describes an earlier stage of the mainline port. For the
+> current state see [HANDOFF.md](../HANDOFF.md).
+
 Apply this procedure to a freshly verified, explicitly identified diagnostic
 candidate and matched retained DTBO. Panel-GPIO8 (15001a16…) bound the panel and
 DRM nodes but hit disp_cc_mdss_pclk0_clk_src RCG failure and DSI video-done

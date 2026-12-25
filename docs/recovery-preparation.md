@@ -1,5 +1,8 @@
 # Recovery preparation — SM-P613
 
+> **Historical.** This describes the shelved 4.14 prototype or the time before it. Its
+> results do not apply to the mainline port; see [HANDOFF.md](../HANDOFF.md).
+
 ## Verified over physical USB
 
 - USB ADB identified the SM-P613 running LineageOS 23.2-20260820.

@@ -1,5 +1,8 @@
 # Native on-screen keyboard experiment
 
+> **Historical.** This describes the shelved 4.14 prototype or the time before it. Its
+> results do not apply to the mainline port; see [HANDOFF.md](../HANDOFF.md).
+
 The keyboard image extends the validated mobile profile with Arch's signed Squeekboard package, GTK 3, GSettings schemas, dconf, wtype and an explicit libbsd dependency. Revision 6 failed its first native startup because libbsd.so.0 was absent. Revision 7 checks Squeekboard's resolved libraries, the GTK fixture import and Hyprland config offline before packaging. Earlier tested images remain retained.
 
 `p613-omarchy-session` sets the screen-keyboard-enabled setting and a US input source in the RAM user profile, starts Squeekboard on the private session D-Bus, and runs the Omarchy host. Its cleanup stops Squeekboard; the outer desktop test also stops the test user's processes. No systemd manager is started. The root launcher passes the upstream mobile profile's Wayland input-method environment explicitly because environment.d is not applied by this manual session. Portal/file-picker settings are not enabled as part of this keyboard test.

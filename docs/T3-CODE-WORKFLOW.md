@@ -28,11 +28,10 @@ Use OpenCode/Claude only for separable scoped tasks and Codex for consequential
 reviews. Select providers explicitly and record actual work; avoid duplicate
 reviews or silently making Codex primary.
 
-Inspect live resources and begin with the pending post-return critical-hash check.
-The installed touch candidate failed; diagnostic0002 is built but not packaged/
-flashed. Continue one bounded, evidence-backed milestone at a time. Do not claim
-input/graphics or desktop success from an offline build. Ask only for missing
-information or required physical actions, not scope already authorized.
+Inspect live resources and start from HANDOFF.md's Next milestone row. Continue one
+bounded, evidence-backed milestone at a time. Do not claim a hardware pass from an
+offline build. Ask only for missing information or required physical actions, not
+scope already authorized.
 
 Update HANDOFF.md/PROGRESS.md, commit and push verified milestones. Keep exact
 artifact state, failures, remaining checks and next action clear.
@@ -40,18 +39,15 @@ artifact state, failures, remaining checks and next action clear.
 
 ## 3. Prepare the tablet and SSD when the primary needs them
 
-1. Attach `/Volumes/Siva` and the tablet using its USB data cable. Prefer existing
-   Lineage Recovery with **Advanced → Enable ADB** for the next verification.
-   Do not deliberately boot an unqualified desktop or erase data just to start.
+1. Attach `/Volumes/Siva` and the tablet using its USB data cable. The installed system
+   answers over USB SSH; if the link is dead, replug the cable.
 2. Let the primary inspect current mode/authorization and mounts. It can start
    Docker and mount the existing sparsebundle when needed. It must not create a
    missing external-volume directory on the internal disk or assume old disk IDs.
-3. The next check compares current BOOT with the installed bc5523… candidate and
-   the other four critical digests with saved baseline data. Fresh current backup/
-   relocation evidence is needed for the new diagnostic template.
-4. Necessary OS/userdata replacement is already authorized. The present touch
-   fault needs evidence, not an automatic wipe. A later persistent-root operation
-   must identify the correct partition/layout and preserve a recovery route.
+3. Before any BOOT write, compare the installed BOOT and the other critical partitions
+   with the hashes in HANDOFF.md.
+4. `userdata` now holds the installed system and its settings. Do not erase it as a
+   first resort; keep a recovery route.
 5. Enter Download Mode only when the primary has prepared the concrete candidate
    and asks for that physical step. Do not choose lock/unlock/erase menu actions.
    Keep the external drive connected throughout builds and hardware captures.
@@ -86,10 +82,6 @@ limitations and the diff/commit reference for primary review. Do not push an
 unintegrated branch to main or mark hardware tests passed.
 ```
 
-A useful next small task is a parser for the diagnostic's bounded `HIMAX_DIAG128`
-hex lines, using synthetic fixtures to flag incomplete captures, report exact
-byte counts and identify uniform0xEC data. Preserve actual captured bytes; do not
-invent missing packets or infer functioning touch from a successful parser test.
 The primary must inspect/integrate the diff and verify the checks.
 
 ## 5. Use Anthropic Claude for scoped implementation or independent review
@@ -149,17 +141,7 @@ ask Codex to approve unchanged facts or every individual tool command.
 
 ## 7. Run one bounded milestone at a time
 
-The immediate sequence is:
-
-- Recovery/critical-hash verification and fresh current backups.
-- Diagnostic0002 source/artifact verification and BOOT-only packaging/review.
-- Normal supported upload, actual image/RO/RAM-root verification, bounded raw
-  packet and GPIO-consumer capture, thermal monitoring and recovery return.
-- Evidence-based controller/panel correction; idle/tap/drag/multi-touch/release
-  trial only when reports are valid. Count all invalid-report messages, not just
-  the old checksum text. A built diagnostic is not a fix.
-- Normal GPU firmware-loader acceptance, panel/DRM/KMS/render checks; then current
-  Omamobile desktop integration and remaining hardware/power/storage gates.
+The next step is in HANDOFF.md and the open items are in PLAN.md, Gate 5.
 
 Use the existing GCC14.2/ARM64/W=1 baseline and one build at a time. Match patch
 state in the Docker volume; do not blindly reapply patches or assume the SSD

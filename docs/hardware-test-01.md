@@ -1,5 +1,8 @@
 # First native Linux boot — SM-P613
 
+> **Historical.** This describes the shelved 4.14 prototype or the time before it. Its
+> results do not apply to the mainline port; see [HANDOFF.md](../HANDOFF.md).
+
 Tested on November 14, 2026 (America/Phoenix). The authorized BOOT-only experiment succeeded and the original Android BOOT image was restored afterward.
 
 ## Verified on the tablet

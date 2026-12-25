@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0
+// SPDX-License-Identifier: GPL-2.0-only
 /* Cameras of SM-P613, with the wiring of the stock device tree. */
 /dts-v1/;
 /plugin/;

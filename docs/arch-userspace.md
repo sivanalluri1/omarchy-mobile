@@ -1,5 +1,8 @@
 # Step 9 — Arch Linux ARM userspace
 
+> **Historical.** This describes the shelved 4.14 prototype or the time before it. Its
+> results do not apply to the mainline port; see [HANDOFF.md](../HANDOFF.md).
+
 Status: in progress. Step 8's native GPU/Wayland proof remains intact; a full Arch/systemd/Omarchy boot is not yet established.
 
 ## Compatibility findings

@@ -64,8 +64,10 @@ The camera support follows George Chan's SC7180 series on linux-media. The deskt
 
 ## Licence
 
-The repository has no overall licence yet. Files with an SPDX header or a licence
-beside them follow that; patches follow the project they change.
+The project's own work is [MIT](LICENSE). Kernel modules, kernel patches, device trees
+and kernel configurations are [GPL-2.0-only](LICENSES/GPL-2.0-only.txt), and patches to
+other projects keep those projects' licences. [REUSE.toml](REUSE.toml) says which licence
+covers which file. No firmware or other proprietary file is included or licensed here.
 
 ## For contributors and coding agents
 
@@ -74,8 +76,8 @@ Start with [HANDOFF.md](HANDOFF.md) and the rules in [AGENTS.md](AGENTS.md)
 [T3 Code workflow](docs/T3-CODE-WORKFLOW.md), [task routing](docs/T3-AUTOMATIC-ROUTING.md)
 and [shared skills](.agents/SKILLS.md).
 
-[PLAN.md](PLAN.md), [ARCHITECTURE.md](ARCHITECTURE.md) and [PROGRESS.md](PROGRESS.md)
-lag behind HANDOFF.md in places. The first attempt, on Samsung's 4.14 kernel, was
+[PLAN.md](PLAN.md) has the roadmap, [ARCHITECTURE.md](ARCHITECTURE.md) the design and
+[PROGRESS.md](PROGRESS.md) the history. The first attempt, on Samsung's 4.14 kernel, was
 shelved; [docs/SHELVED.md](docs/SHELVED.md), [STEPS.md](STEPS.md) and
 [the old acceptance matrix](docs/acceptance-matrix.md) describe it, and its results
 do not apply to the mainline port.

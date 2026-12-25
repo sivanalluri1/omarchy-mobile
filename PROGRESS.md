@@ -25,15 +25,15 @@ and docs/T3-CODE-WORKFLOW.md for setup, prompts and task boundaries.
 - [x] Persistent install: Omamobile starts from `userdata` on BOOT `3db7fe82…` (kernel #8), other storage read-only. A qrtr patch stops the modem stall that delayed Wi-Fi to about 71 s; it now appears at about 26 s. See docs/build-records/input-graphics/gate4-persistent-root-first-boot.json.
 - [x] Installed desktop confirmed by owner: screen, touch, Wi-Fi, PIN, cold start without the cable, and clear sound after forcing 16-bit samples (device package 0.2.2).
 - [x] Bluetooth controller starts with its firmware and own address after a restart; scan finds 45 devices. The owner's SD05 headset pairs, plays sound and reconnects after a restart (device package 0.2.4).
-- [x] USB network link no longer stalls when idle (keepalive in device package 0.2.6; the resume fault itself remains).
+- [ ] USB network link: the keepalive (device package 0.2.6) stopped the idle stall in its first test, but the link still drops a few minutes after some restarts and needs a replug.
 - [x] Built-in microphones pick up a test tone; the main one is available to the desktop (device package 0.2.8). The owner judged a voice recording clear and loud enough.
 - [x] S Pen works and follows the tip, with pressure, hover and side button (device package 0.2.9 and modules/gta4xlve-pen-node). Kernel #9 with a new device tree gave a black screen and was replaced by kernel #8; see docs/build-records/input-graphics/gate5-s-pen-trial.json.
 - [x] Front camera (GC5035) works in the Camera app with automatic brightness, through loadable modules (device package 0.2.11); see docs/build-records/input-graphics/gate5-front-camera-trial.json. Rear camera still open.
-- [ ] Gate 4 continuation: integrate current Omamobile shell/device package for `gta4xlveu` (kernel rebuild and BOOT candidate, read Samsung `bdwlan.bin` from tablet, RAM speaker/Wi-Fi trial, Omamobile UI) and qualify Gate 5 daily-use items.
-- [ ] Qualify input, GPU firmware/DRM/render and then mainline desktop.
+- [x] Front camera starts reliably after a camera NoC reset (98 of 98 starts); the owner confirmed the picture and reopening the app.
+- [x] Licences added (MIT; GPL-2.0-only for kernel work) and README, plan, architecture and handoff brought up to date.
+- [ ] Gate 5 daily use: USB link, rear camera, headset jack, suspend, charging, sensors, long sessions. See PLAN.md.
 
-Last session ended with tablet poweroff and drive ejection. No hardware/build
-operation was performed during this T3 documentation update; live state must be
+Live tablet and SSD state must be
 checked when the primary resumes. The chronological entries below include old
 status statements and unfinished combined steps; they are history, not a replacement
 for this status block or HANDOFF.md.

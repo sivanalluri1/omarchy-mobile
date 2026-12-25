@@ -1,5 +1,8 @@
 # Gate 1 boot and recovery contract
 
+> **Dated record.** This describes an earlier stage of the mainline port. For the
+> current state see [HANDOFF.md](../HANDOFF.md).
+
 Original Gate 1 status: source/design only. Gate 2 has since delivered an unsigned AOSP intermediate packager and VM-tested RAM/systemd root chain; see [the current boot-chain record](gate2-boot-chain.md). Final authenticated device packaging remains pending fresh inputs. The following records the original contract. Supersedes
 the candidate mkboot.py workflow for our port. The first permitted future design
 is a **new diagnostic initramfs with a RAM-only root**, not direct boot of the

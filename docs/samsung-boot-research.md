@@ -1,5 +1,8 @@
 # SM-P613 installation and boot-chain research
 
+> **Historical.** This describes the shelved 4.14 prototype or the time before it. Its
+> results do not apply to the mainline port; see [HANDOFF.md](../HANDOFF.md).
+
 Reviewed 2026-11-14. Research only: builds and device changes are paused at the user's request. No image was flashed, no root was requested, and the tablet was not rebooted.
 
 ## Scope and confidence

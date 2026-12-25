@@ -1,5 +1,8 @@
 # First attended SM-P613 mainline diagnostic
 
+> **Dated record.** This describes an earlier stage of the mainline port. For the
+> current state see [HANDOFF.md](../HANDOFF.md).
+
 Owner authorization: dedicated development tablet, hardware tests and erasure if
 needed. This test does not require erasure. Scope is the built RAM/systemd
 bring-up, not the full desktop or a daily-use qualification.

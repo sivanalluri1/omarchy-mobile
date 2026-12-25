@@ -1,5 +1,8 @@
 # SM-P613 mainline port: source audit
 
+> **Dated record.** This describes an earlier stage of the mainline port. For the
+> current state see [HANDOFF.md](../HANDOFF.md).
+
 Audit: 2026-12-18. Decision: **promising kernel candidate; not ready for our build/flash runbook without the blockers below being resolved.** This audit authorizes no build or hardware work.
 
 ## Inputs and verification boundary

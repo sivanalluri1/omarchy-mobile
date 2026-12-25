@@ -1,5 +1,8 @@
 # P613 native audio bring-up
 
+> **Historical.** This describes the shelved 4.14 prototype or the time before it. Its
+> results do not apply to the mainline port; see [HANDOFF.md](../HANDOFF.md).
+
 The main ALSA card is atoll-idp-snd-card, with a separate dspg-dbmdx capture card. Speakers use the vendor QUIN_MI2S_RX/TAS256X route; the tested main microphone uses TX_CDC_DMA_TX_3 with the WCD ADC path. The reference is the saved tablet vendor mixer_paths.xml and the pinned Samsung device tree. The DBMDX voice/wake firmware was missing during boot; its separate voice functionality is not validated by the main-microphone test.
 
 The first bounded ALSA speaker test played alternating left/right tones at 48 kHz, signed 16-bit stereo, peak PCM value 512 (about -36 dBFS). The owner heard both speakers. Eight routing/format controls were restored, with no amplifier gain, boost, limiter or calibration changes. The microphone test captured 160,000 mono samples at 16 kHz while the owner spoke/counted, measured signal levels, deleted the raw audio in tablet RAM and restored seven mixer controls. Only numerical statistics reached the host. No intelligibility or frequency-response claim follows from these measurements.

@@ -1,5 +1,8 @@
 # Gate 1 firmware and service reproduction contract
 
+> **Dated record.** This describes an earlier stage of the mainline port. For the
+> current state see [HANDOFF.md](../HANDOFF.md).
+
 Status: documented requirements, **not a provisioned payload or working service
 package**. No proprietary files were downloaded/extracted in this gate, and no
 firmware/keys/backups deleted during shelving were recovered. Missing runtime
