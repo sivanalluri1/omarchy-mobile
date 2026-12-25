@@ -1,48 +1,81 @@
-# omarchy-mobile — SM-P613 development
+# Omamobile on the Samsung Galaxy Tab S6 Lite (2022 Wi-Fi)
 
-Goal: boot a usable native Arch Linux ARM / Omamobile (Omarchy mobile) environment
-on the Samsung Galaxy Tab S6 Lite 2022 Wi-Fi, SM-P613 / gta4xlveu.
+Native Arch Linux ARM with the Omamobile (Omarchy mobile) desktop on the
+SM-P613 / `gta4xlveu` (Snapdragon 720G, SM7125), on a mainline Linux 7.3.3 kernel
+with no Android underneath.
 
-**Current mainline status:** Linux 7.3.3 and systemd RAM-root boot/USB recovery are
-verified. The battery thermistor correction passed actual-device testing. Touch
-still fails, graphics has a deferred panel probe, and no mainline desktop has run.
-The next touch diagnostic kernel is built but not packaged/flashed. Start from
-[HANDOFF.md](HANDOFF.md), not the older prototype instructions.
+This is a development port tested on **one tablet**. There is no installer. It is
+not part of Omamobile. It does not apply to the 2020 model (SM-P610 / SM-P615,
+Exynos 9611), which is different hardware; the LTE SM-P619 is untested.
 
-The dedicated tablet is authorized for development, including necessary previous
-OS/userdata replacement. Preserve unique device material, normal boot trust and
-recovery. The last session ended with tablet poweroff and SSD ejection; verify
-live availability/state before continuing.
+## Status (2026-12-24)
 
-## Continue in T3 Code
+The tablet starts from its own storage into the Omamobile home screen, without a
+computer. The links go to the test records.
 
-Open `/Users/siva/Development/Omarchy`, select Google/Antigravity as the primary
-provider, and follow [the step-by-step guide and prompts](docs/T3-CODE-WORKFLOW.md).
-OpenCode handles small offline tasks, Anthropic Claude scoped implementation or
-independent review, and Codex consequential milestone reviews.
-The owner removed the local model; Ollama is not part of the active workflow.
-The local T3 project now has a saved Google default, native quota fallback and
-agent-managed task routing: [setup and limits](docs/T3-AUTOMATIC-ROUTING.md).
+| Part | State |
+| --- | --- |
+| Start from internal storage | Works, cold start included ([record](docs/build-records/input-graphics/gate4-persistent-root-first-boot.json)) |
+| Display, GPU | Work: 1200x2000 at 60 Hz, Adreno 618 with freedreno ([record](docs/build-records/input-graphics/gate4-hyprland-freedreno-hardware-pass.json)) |
+| Touch, gestures, on-screen keyboard | Work ([record](docs/build-records/input-graphics/gate4-omamobile-shell-ram-trial.json)) |
+| S Pen | Works: pointer, pressure, hover, side button. No tilt; palm rejection untested ([record](docs/build-records/input-graphics/gate5-s-pen-trial.json)) |
+| Wi-Fi | Works, 5 GHz tested ([record](docs/build-records/input-graphics/gate4-speaker-wifi-trial.json)) |
+| Bluetooth | Audio playback works; calls untested ([record](docs/build-records/input-graphics/gate5-bluetooth-trial.json)) |
+| Speakers, built-in microphone | Work ([record](docs/build-records/input-graphics/gate5-microphone-trial.json)) |
+| Front camera | Works; no colour calibration ([record](docs/build-records/input-graphics/gate5-front-camera-trial.json)) |
+| Battery level and temperature | Read correctly ([record](docs/build-records/temperature/hardware-validation.json)) |
+| USB network to a computer | Unreliable: the link can drop until the cable is replugged |
+| Charging | **Not managed by Linux.** Do not leave it charging unattended |
+| Rear camera, headset jack, suspend, sensors and rotation | Not working yet |
+| Long sessions | Untested |
 
-- [Shared on-demand skills](.agents/SKILLS.md) and [selection/usage guide](docs/WORKSPACE-SKILLS.md)
-- [Shared agent instructions](AGENTS.md) and [Google entry point](GEMINI.md) and [Claude entry point](CLAUDE.md)
-- [Current handoff](HANDOFF.md), [plan](PLAN.md), [architecture](ARCHITECTURE.md), [progress](PROGRESS.md)
-- [Mainline input/graphics investigation](docs/mainline-input-graphics.md)
-- [Bounded input trial](docs/mainline-input-test-plan.md)
-- [Validated thermistor correction](docs/temperature-investigation.md)
-- [Mainline firmware/service contract](docs/mainline-firmware-services.md)
-- [Boot-chain preparation](docs/gate2-boot-chain.md)
+What comes next is in [HANDOFF.md](HANDOFF.md).
 
-## Historical work
+## Before you try any of this
 
-The 4.14/BusyBox/KGSL prototype was shelved. Its native desktop, touch/S Pen,
-audio and suspend evidence is historical and does not establish mainline support.
-Historical files remain for reference: [shelving record](docs/SHELVED.md),
-[old steps](STEPS.md), [graphics](docs/graphics-bringup.md),
-[input](docs/input-bringup.md), [audio](docs/audio-bringup.md),
-[power](docs/power-bringup.md) and [old local-model setup](docs/local-models/README.md).
+Flashing can make a tablet unusable, and unlocking the bootloader erases it and
+permanently trips Knox. The scripts were written for one tablet and check for its
+exact state. Back up every partition except `userdata` and `super` first, keep the
+matching stock firmware, and never write `efs`, `persist`, the modem partitions or
+the bootloader.
 
-Source, tests and sanitized evidence belong in Git; private keys, firmware,
-identifiers/calibration, images and build outputs stay outside Git on SSD.
-Update evidence/handoff and commit/push each successful milestone. Hardware
-failures stay unchecked until an actual passing trial establishes the behavior.
+## Where things are
+
+| Path | What |
+| --- | --- |
+| [patches/mainline](patches/mainline) | Kernel fixes on top of the base series |
+| [modules](modules) | S Pen and front camera modules |
+| [packages/omamobile-device-gta4xlveu](packages/omamobile-device-gta4xlveu) | Device package for the installed system |
+| [docs/gate4-device-package.md](docs/gate4-device-package.md) | How the installed system is built and starts |
+| [docs/build-records](docs/build-records) | Test and build records, failures included |
+| [HANDOFF.md](HANDOFF.md) | Current technical state and next step |
+
+Private keys, firmware, calibration, device identifiers and images are never
+committed.
+
+## Credits
+
+The kernel starts from the 25-patch series in
+[pliskin-industrie/gta4xlve-pmos](https://github.com/pliskin-industrie/gta4xlve-pmos),
+which builds on [mikroffarad's `gta4xlve-dev` tree](https://github.com/mikroffarad/linux/tree/gta4xlve-dev).
+The board device tree and the panel, touch and audio groundwork come from there.
+The camera support follows George Chan's SC7180 series on linux-media. The desktop is
+[Omamobile](https://github.com/omamobile/omamobile) and [Omarchy](https://omarchy.org).
+
+## Licence
+
+The repository has no overall licence yet. Files with an SPDX header or a licence
+beside them follow that; patches follow the project they change.
+
+## For contributors and coding agents
+
+Start with [HANDOFF.md](HANDOFF.md) and the rules in [AGENTS.md](AGENTS.md)
+(entry points: [CLAUDE.md](CLAUDE.md), [GEMINI.md](GEMINI.md)). See also the
+[T3 Code workflow](docs/T3-CODE-WORKFLOW.md), [task routing](docs/T3-AUTOMATIC-ROUTING.md)
+and [shared skills](.agents/SKILLS.md).
+
+[PLAN.md](PLAN.md), [ARCHITECTURE.md](ARCHITECTURE.md) and [PROGRESS.md](PROGRESS.md)
+lag behind HANDOFF.md in places. The first attempt, on Samsung's 4.14 kernel, was
+shelved; [docs/SHELVED.md](docs/SHELVED.md), [STEPS.md](STEPS.md) and
+[the old acceptance matrix](docs/acceptance-matrix.md) describe it, and its results
+do not apply to the mainline port.
