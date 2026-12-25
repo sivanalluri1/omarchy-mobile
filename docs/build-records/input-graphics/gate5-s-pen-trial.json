@@ -1,0 +1,25 @@
+{
+  "result": "S_PEN_PASS",
+  "date": "2026-12-24",
+  "performed_by": "Claude Opus 5.6; no separate review was run",
+  "chip": "Wacom W9021 at i2c-7 0x56, interrupt gpio66, supply pm6150l ldo7 at 3.0 V (stock sets 3.3 V)",
+  "query": "X 22560, Y 13536, pressure 4095, firmware 0x258",
+  "how": "driver variant (patches/mainline/input/7.3.3/0005) and modules/gta4xlve-pen-node, which adds the device node at run time; loaded by package 0.2.9; survives a restart",
+  "owner": "pointer and taps follow the tip",
+  "recorded": "corners cover the full range on both axes, pressure up to 3839, hover distance and side button reported",
+  "failed_boot": {
+    "boot": "kernel #9 with a new device tree, ae432ab90700bd76809907c069a95475fb7ffde661ebe118dade1b00f704672c",
+    "seen": "black screen, no USB; the installed system was never opened (no journal, attempt counter unchanged); no crash log kept",
+    "differences_from_8": "pen node, its pin state, ldo7 at 3.3 V instead of 3.0 V, W9000 driver as a module not present in the ramdisk",
+    "cause": "not established; seen once, not repeated",
+    "recovery": "owner entered download mode; kernel #8 written back, normal start"
+  },
+  "protected_partitions": "before the kernel #9 write, the 10 checked partitions other than boot were unchanged",
+  "open": [
+    "one read in 32 fails and is retried within 1 ms, with about 3 kernel log lines each time; fix compile-tested in patches/mainline/dma/7.3.3/0001, needs a new BOOT",
+    "tilt is in the reports but not passed on",
+    "eraser end not tested",
+    "palm rejection while writing not tested",
+    "pen use in rotated (landscape) screen not confirmed"
+  ]
+}

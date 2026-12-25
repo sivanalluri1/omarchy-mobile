@@ -125,3 +125,11 @@ root: Docker volume `omarchy-p613-gate4-shell-root`.
   does not survive that, so the image starts its own 900 s timer. The storage
   guard restarts in the new root and reboots to recovery if it fails.
   The persistent root has neither trial service.
+
+## S Pen
+
+`modules/gta4xlve-pen-node` adds the W9021 digitizer to the running kernel, so no
+boot image is needed for it. Build it against the kernel tree with
+`make -C SRC O=OUT ARCH=arm64 M=DIR modules` and install it to
+`/usr/lib/modules/VERSION/updates/`; a new kernel build needs a new module. The
+package loads it at start, and udev then loads `wacom_w9000`.

@@ -1,0 +1,58 @@
+Input: wacom_w9000 - support the W9021
+
+The S Pen digitizer of SM-P613 answers at 0x56 with the known query layout
+(X22560 Y13536, pressure 4095). Its reports are 16 bytes long: the known layout,
+then tilt X, tilt Y (unused here) and the firmware version. The tablet's node is
+added at run time by modules/gta4xlve-pen-node.
+
+Local patch; not submitted upstream.
+
+--- a/drivers/input/touchscreen/wacom_w9000.c	2026-11-06 11:18:30
++++ b/drivers/input/touchscreen/wacom_w9000.c	2026-12-24 18:58:13
+@@ -23,7 +23,7 @@
+ 
+ /* Message length */
+ #define CMD_QUERY_NUM_MAX	9
+-#define MSG_COORD_NUM_MAX	12
++#define MSG_COORD_NUM_MAX	16
+ 
+ /* Commands */
+ #define CMD_QUERY		0x2a
+@@ -410,12 +410,19 @@
+ 	.cmd_query_num	= 9,
+ 	.msg_coord_num	= 12,
+ 	.name = "Wacom W9007A V1 Digitizer",
++};
++
++static const struct wacom_w9000_variant w9021 = {
++	.cmd_query_num	= 9,
++	.msg_coord_num	= 16,
++	.name = "Wacom W9021 Digitizer",
+ };
+ 
+ static const struct of_device_id wacom_w9000_of_match[] = {
+ 	{ .compatible = "wacom,w9002", .data = &w9002 },
+ 	{ .compatible = "wacom,w9007a-lt03", .data = &w9007a_lt03, },
+ 	{ .compatible = "wacom,w9007a-v1", .data = &w9007a_v1, },
++	{ .compatible = "wacom,w9021", .data = &w9021, },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(of, wacom_w9000_of_match);
+@@ -424,6 +431,7 @@
+ 	{ .name = "w9002", .driver_data = (kernel_ulong_t)&w9002 },
+ 	{ .name = "w9007a-lt03", .driver_data = (kernel_ulong_t)&w9007a_lt03 },
+ 	{ .name = "w9007a-v1", .driver_data = (kernel_ulong_t)&w9007a_v1 },
++	{ .name = "w9021", .driver_data = (kernel_ulong_t)&w9021 },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(i2c, wacom_w9000_id);
+--- a/Documentation/devicetree/bindings/input/touchscreen/wacom,w9007a-lt03.yaml	2026-11-06 11:18:30
++++ b/Documentation/devicetree/bindings/input/touchscreen/wacom,w9007a-lt03.yaml	2026-12-24 18:58:13
+@@ -24,6 +24,7 @@
+       - wacom,w9002
+       - wacom,w9007a-lt03
+       - wacom,w9007a-v1
++      - wacom,w9021
+ 
+   reg:
+     maxItems: 1
