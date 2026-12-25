@@ -1,0 +1,28 @@
+{
+  "result": "BOOTLOADER_FASTBOOT_ANSWERS_QUERIES",
+  "date": "2026-12-24",
+  "performed_by": "Claude Opus 5.6 with the owner; no separate review was run",
+  "scope": "fastboot getvar and restarts only; nothing was flashed, erased or booted over fastboot",
+  "path": "installed system to Lineage Recovery (systemctl reboot --reboot-argument=recovery), Advanced > Enter fastboot, then fastboot reboot bootloader",
+  "recovery_fastbootd": {
+    "is-userspace": "yes",
+    "product": "gta4xlveu",
+    "version-bootloader": "P613XXS8CYE1",
+    "slot-count": 0,
+    "unlocked": "yes",
+    "max-download-size": 268435456
+  },
+  "bootloader": {
+    "usb_id": "18d1:d00d",
+    "is-userspace": "no",
+    "product": "",
+    "version-bootloader": "",
+    "slot_variables": "not found",
+    "unlocked": "yes",
+    "secure": "yes",
+    "variant": "SM_ UFS",
+    "max-download-size": 805306368,
+    "partition_sizes": {"boot": "0x6000000", "recovery": "0x6000000", "dtbo": "0x1800000", "userdata": "0xC421DF000"}
+  },
+  "not_tested": ["fastboot boot", "fastboot flash", "entry by the buttons", "what the screen shows"]
+}

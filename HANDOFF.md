@@ -87,7 +87,7 @@ notification because the inherited panel reset GPIO fought the enable line. See 
 | Static test tools | build/input-probes-mainline on SSD |
 | Private input evidence | private/input-graphics-audit; native-touch-*.log/txt and native-touch-runtime.dtb |
 | Rollback images | private/gate4-persistent/candidate (kernel #7), private/gate4-boot/candidate (kernel #6) |
-| Earlier full backups | private/tablet-current/nondata-readbacks; private device material, never Git |
+| Earlier backups | private/tablet-current/nondata-readbacks; private device material, never Git. 70 of the 74 partitions other than userdata/super: the script copies by name, so `sdc1`, `sdc2` (second xbl, xbl_config), `sdd3` and `sde36` (pad) are missing |
 | Pinned USB SSH | private/recovery-keys/ssh_config; `known_hosts` pins the recovery system, `known_hosts_shell` the installed one. Never disclose the keys |
 
 GPU stage: private/input-graphics-audit/gpu-firmware-stage. Six files comprise
@@ -111,7 +111,8 @@ session. Read-only PIT with --no-reboot requires --resume for the next Heimdall
 operation in that same valid session; a reboot/reconnect invalidates that assumption.
 `adb reboot bootloader` leads to the bootloader's own fastboot (`is-userspace: no`,
 USB 18d1:d00d), not Samsung Download Mode. Identified 2026-12-24 with `getvar` only;
-`fastboot boot` and `fastboot flash` are untested. Lineage Recovery has fastbootd too
+`fastboot boot` and `fastboot flash` are untested
+([record](docs/build-records/bootloader-fastboot.json)). Lineage Recovery has fastbootd too
 (Advanced, Enter fastboot). Ask for the established button sequence only when physically needed.
 Never reuse a stale physical disk number for ejection.
 

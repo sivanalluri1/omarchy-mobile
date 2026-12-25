@@ -28,6 +28,7 @@ computer. The links go to the test records.
 | Charging | **Not managed by Linux.** Do not leave it charging unattended |
 | Rear camera, headset jack, suspend, sensors and rotation | Not working yet |
 | Long sessions | Untested |
+| Installing | By Heimdall in Download Mode. The bootloader also has fastboot, but only queries were tried ([record](docs/build-records/bootloader-fastboot.json)) |
 
 What comes next is in [HANDOFF.md](HANDOFF.md).
 
@@ -35,8 +36,8 @@ What comes next is in [HANDOFF.md](HANDOFF.md).
 
 Flashing can make a tablet unusable, and unlocking the bootloader erases it and
 permanently trips Knox. The scripts were written for one tablet and check for its
-exact state. Back up every partition except `userdata` and `super` first, keep the
-matching stock firmware, and never write `efs`, `persist`, the modem partitions or
+exact state. Back up every partition except `userdata` and `super` first, by device node because
+some share a name, keep the matching stock firmware, and never write `efs`, `persist`, the modem partitions or
 the bootloader.
 
 ## Where things are

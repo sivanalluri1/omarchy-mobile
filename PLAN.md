@@ -92,6 +92,8 @@ Exit criterion: repeatable cold boots/recovery, correct storage boundaries and s
 ## Gate 6 — updates and upstream support
 
 - [x] Choose a persistent root: ext4 on `userdata`, everything else read-only ([design](docs/gate4-device-package.md), [record](docs/build-records/input-graphics/gate4-persistent-root-first-boot.json)).
+- [ ] Copy the four partitions the name-based backup missed (`sdc1`, `sdc2`, `sdd3`, `sde36`) and make `scripts/capture-p613-recovery.py` read by device node.
+- [ ] Test `fastboot boot` with the installed kernel: a way to try kernels without flashing.
 - [ ] Download and verify the stock firmware again and rehearse the way back to stock.
 - [ ] Implement Samsung-specific guarded install/update/readback and rollback; do not use Pixel slot-B tooling unchanged.
 - [ ] Package the reviewed kernel/module/firmware/device contracts with upgrade-safe config and service ordering.
