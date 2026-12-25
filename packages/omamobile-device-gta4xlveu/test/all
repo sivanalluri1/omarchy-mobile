@@ -75,4 +75,23 @@ if out=$(g 1); then die "guard accepted a writable efs"; fi
 g >/dev/null && [[ $(cat "$b/sys/class/block/sda1/ro") == 1 ]] || die "guard did not close efs"
 : >"$b/sys/class/block/sda31/uevent"
 if g >/dev/null; then die "guard accepted a layout without userdata"; fi
+# Bluetooth address from a fake EFS (mount and btmgmt replaced)
+bt=$r/usr/lib/omamobile/gta4xlveu-bt-address
+t=$tmp/bt; mkdir -p "$t/dev/disk/by-partlabel" "$t/sys/class/block/sdx9" "$tmp/bb"
+: >"$t/dev/sdx9"; ln -s ../../sdx9 "$t/dev/disk/by-partlabel/efs"; echo 1 >"$t/sys/class/block/sdx9/ro"
+printf '#!/bin/sh\nfor d; do :; done; mkdir -p "$d/bluetooth"; printf "%%s" "$FAKE" >"$d/bluetooth/bt_addr"\n' >"$tmp/bb/mount"
+printf '#!/bin/sh\nrm -rf "$1/bluetooth"\n' >"$tmp/bb/umount"
+printf '#!/bin/sh\ncase "$*" in info) echo "addr $(cat %s/set 2>/dev/null) version";; *public-addr*) shift 3; echo "$1" >%s/set;; esac\n' "$tmp" "$tmp" >"$tmp/bb/btmgmt"
+printf '#!/bin/sh\n' >"$tmp/bb/sleep"; chmod +x "$tmp"/bb/*
+b() { FAKE=$1 PATH="$tmp/bb:$PATH" "$bt" "$t" 2>&1; }
+if out=$(b 00:00:00:00:00:00); then die "zero Bluetooth address accepted"; fi
+[[ ! -e $t/etc/omamobile/bt-address ]] || die "bad address kept"
+echo 0 >"$t/sys/class/block/sdx9/ro"
+if out=$(b 02:00:00:aa:bb:cc); then die "writable efs mounted"; fi
+echo 1 >"$t/sys/class/block/sdx9/ro"
+out=$(b 02:00:00:aa:bb:cc) || die "Bluetooth address: $out"
+[[ $out != *AA:BB* && $(cat "$tmp/set") == 02:00:00:AA:BB:CC ]] || die "address wrong or printed"
+[[ $(stat -c %a "$t/etc/omamobile/bt-address") == 600 ]] || die "address file is readable by others"
+rm "$t/dev/disk/by-partlabel/efs" "$tmp/set"
+b "" >/dev/null || die "kept address not used"
 echo "ok - omamobile-device-gta4xlveu"

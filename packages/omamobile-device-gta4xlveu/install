@@ -11,7 +11,7 @@ put() { # MODE SOURCE TARGET
 }
 
 put 755 bin/omamobile-gta4xlveu-radio-check usr/lib/omamobile/gta4xlveu-radio-check
-for t in usb storage-guard boot-ok; do
+for t in usb storage-guard boot-ok bt-address; do
   put 755 bin/omamobile-gta4xlveu-$t usr/lib/omamobile/gta4xlveu-$t
   put 644 vendor/systemd/system/omamobile-gta4xlveu-$t.service usr/lib/systemd/system/omamobile-gta4xlveu-$t.service
 done
@@ -19,6 +19,7 @@ put 644 vendor/systemd/network/10-gta4xlveu-usb.network usr/lib/systemd/network/
 put 644 device.conf usr/share/omamobile/device.conf
 put 644 hypr/device.lua usr/share/omamobile/hypr/device.lua
 put 644 vendor/udev/rules.d/10-omamobile-storage.rules usr/lib/udev/rules.d/10-omamobile-storage.rules
+put 644 vendor/udev/rules.d/60-gta4xlveu-bluetooth.rules usr/lib/udev/rules.d/60-gta4xlveu-bluetooth.rules
 put 644 vendor/NetworkManager/conf.d/10-omamobile-usb.conf usr/lib/NetworkManager/conf.d/10-omamobile-usb.conf
 put 644 vendor/systemd/logind.conf.d/10-gta4xlveu-power.conf usr/lib/systemd/logind.conf.d/10-gta4xlveu-power.conf
 put 644 vendor/systemd/sleep.conf.d/10-gta4xlveu-no-suspend.conf usr/lib/systemd/sleep.conf.d/10-gta4xlveu-no-suspend.conf

@@ -1,0 +1,23 @@
+{
+  "result": "BLUETOOTH_CONTROLLER_PASS_PAIRING_PENDING",
+  "date": "2026-12-24",
+  "performed_by": "Claude Opus 5.6; no separate review was run",
+  "kernel": "7.3.3-gta4xlve #8, unchanged",
+  "controller": "WCN3991, SOC 0x40010320, ROM 0x302",
+  "firmware": {
+    "source": "linux-firmware-atheros 20261124-1",
+    "crbtfw32.tlv": "4912682905b3650f31ada8f4cea31d65c9ff1659f479824ae6f2ee9ae55f1f26",
+    "crnv32.bin": "eb860dc1020a48dc437c904b5ad6945e3fa114bb94f893b9634dc85868435616",
+    "build": "BTFM.CHE.3.2.0.c2-00044-QCACHROMZ-1",
+    "note": "the driver picks crnv32.bin for this SOC version, not the crnv32u.bin named in the device tree comment. The files are not owned by a package: linux-firmware-atheros conflicts with the own Wi-Fi files"
+  },
+  "address": "own address read from EFS read-only, kept root-only in /etc/omamobile/bt-address, applied by device package 0.2.3; matches after a restart and an off/on cycle; never printed",
+  "scan": "45 devices in 12 s",
+  "not_tested": [
+    "pairing",
+    "audio",
+    "microphone over Bluetooth",
+    "reconnect after restart",
+    "Wi-Fi speed while Bluetooth plays"
+  ]
+}
