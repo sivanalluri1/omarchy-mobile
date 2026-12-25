@@ -1,0 +1,49 @@
+net: qrtr: ns: wait for our HELLO before announcing servers
+
+When a remote processor starts, its HELLO can reach the name server before
+qrtr_hello_work() has sent ours. qrtr_node_enqueue() then returns -EAGAIN and
+the whole server list is lost. On SM-P613 the modem never learns about the
+rmtfs and TFTP servers, stalls for about 40 s and is restarted.
+
+Local patch; not submitted upstream.
+
+--- a/net/qrtr/ns.c	2026-12-24 17:32:32
++++ b/net/qrtr/ns.c	2026-12-24 17:32:32
+@@ -5,6 +5,7 @@
+  * Copyright (c) 2020, Linaro Ltd.
+  */
+ 
++#include <linux/delay.h>
+ #include <linux/module.h>
+ #include <linux/qrtr.h>
+ #include <linux/workqueue.h>
+@@ -218,6 +219,7 @@
+ 	struct qrtr_server *srv;
+ 	struct qrtr_node *node;
+ 	unsigned long index;
++	int tries = 100;
+ 	int ret;
+ 
+ 	node = node_get(qrtr_ns.local_node);
+@@ -226,12 +228,19 @@
+ 
+ 	/* Announce the list of servers registered in this node */
+ 	xa_for_each(&node->servers, index, srv) {
+-		ret = service_announce_new(sq, srv);
++		/* The remote's HELLO can be handled before our own HELLO has been
++		 * sent, and until then its node refuses everything else with
++		 * -EAGAIN. Nothing announces these servers again later, so wait
++		 * for the HELLO, which is sent from another workqueue.
++		 */
++		while ((ret = service_announce_new(sq, srv)) == -EAGAIN &&
++		       tries-- > 0)
++			msleep(20);
+ 		if (ret < 0) {
+ 			if (ret == -ENODEV)
+ 				continue;
+ 
+-			pr_err("failed to announce new service\n");
++			pr_err("failed to announce new service: %d\n", ret);
+ 			return ret;
+ 		}
+ 	}

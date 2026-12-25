@@ -44,20 +44,27 @@ recovery or Download Mode.
 
 | Item | Last verified state |
 | --- | --- |
-| Installed BOOT | Gate 4 candidate `da4116e8…` (kernel #6: previous image + tas2562 deferral patch + built-in GPIO proxy); image in private/gate4-boot/candidate |
+| Installed BOOT | `3db7fe82…` (kernel #8: ufw matches and the qrtr patch, plus the persistent-root step); image in private/gate4-kernel8/candidate |
 | Native boot/storage | Booted 7.3.3-gta4xlve #5, systemd/udev/recovery active, pinned USB SSH, 82 nonvolatile nodes RO, RAM-only mounts |
 | Temperature | Earlier thermistor correction passed 20 exact ADC/lookup comparisons; managed charging remains unqualified |
 | Touch | PASSED on mainline 7.3.3 (`8e67440d…`): 10s idle clean (0 events, 0 invalid reports); 70s gesture trial passed (`downs=16 ups=16 moves=774 frames=559 max_active=2 longest_active_frames=238 remaining=0 dropped=0 out_of_bounds=0`, 622 clean `spi6.0` IRQs, 0 invalid reports) |
 | Graphics | Display + Adreno 618 GPU + Hyprland PASSED on mainline 7.3.3 (`8e67440d…`): `panel-himax-hx83102` bound, `OpenGL ES 3.2 Mesa 26.3.2-arch1.1`, `Vendor: freedreno`, `Renderer: FD618`, `5000000.gpu` `active` with `1592` hardware `gpu-irq`s, 0 auth rejections, non-root `Hyprland 0.57.2` live on `DSI-1 1200x2000@60Hz` (RAM-only Arch rootfs, zero KGSL/Zink bridges) |
 | Recovery deadline | Detached recovery deadline verified across all trials; 5 critical partition hashes match (`boot` `8e67440d…`, `dtbo` `12146918…`, `recovery` `26aacf89…`, `vbmeta` `4f79fd04…`, `vbmeta_system` `55ed5925…`) |
 | Remoteprocs / Audio / Wi-Fi | 2026-12-24 RAM trial: MPSS/CDSP/ADSP running; both speaker amps probe cleanly and the owner heard both sides; `wlan0` up with own board file, joined the owner's 5 GHz network with its own MAC, DHCP and verified HTTPS at about 14 MB/s. The modem stalled on first start once in three boots and was restarted by the kernel. Not yet: headset, microphones. [Record](docs/build-records/input-graphics/gate4-speaker-wifi-trial.json) |
-| Next milestone | Persistent root on userdata (docs/gate4-device-package.md). Next kernel needs CONFIG_IP6_NF_MATCH_RT and the hl/limit matches for ufw |
+| Next milestone | Gate 5 daily use: Bluetooth (linux-firmware-atheros has `crbtfw32.tlv`/`crnv32u.bin`; address must come from EFS), clock without network, headset, microphones, camera, S Pen, suspend, long sessions |
 | Desktop | Omamobile shell PASSED from RAM on 7.3.3 #6: home screen, touch, apps, gestures, keyboard, Wi-Fi and sound confirmed ([record](docs/build-records/input-graphics/gate4-omamobile-shell-ram-trial.json)) |
+| Persistent install | Omamobile starts from `userdata` (sda31, ext4 `omamobile-root`) without a computer command; only sda and sda31 are writable. Android data was erased with owner approval. PIN 1234 is temporary. [Record](docs/build-records/input-graphics/gate4-persistent-root-first-boot.json), [design](docs/gate4-device-package.md) |
 
-Installed Gate 4 BOOT (100663296 bytes):
+Installed persistent-root BOOT, kernel #8 (100663296 bytes):
+`3db7fe82b4d96b04ea2b4cb31271230babc012416df716797a5e4d7f334c3ca1`.
+
+Previous persistent-root BOOT, kernel #7 (private/gate4-persistent/candidate, immediate rollback):
+`0f3130f8a7ef7012b958c7d1a8d2e62f84c4dca2c6b42a1867dde79f8f4d2dc6`.
+
+Previous Gate 4 RAM-only BOOT, kernel #6 (private/gate4-boot/candidate):
 `da4116e8c26fcbeda32fbb90f8f0f97ebcb57b22fe38cb03148fb05506ab83ce`.
 
-Previous MDSS-reset + panel-GPIO8 + diagnostic 0002 BOOT (100663296 bytes, immediate rollback):
+Previous MDSS-reset + panel-GPIO8 + diagnostic 0002 BOOT (100663296 bytes):
 `8e67440d5325b37d4c61ac34abccf102006429cd963d0ef1b2b67320aceaf9e9`.
 
 Previous panel-GPIO8 BOOT (100663296 bytes):

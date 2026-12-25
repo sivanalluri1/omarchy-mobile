@@ -2,7 +2,7 @@
 
 Status: the kernel fix, firmware layout and rmtfs/tqftpserv commands passed a RAM
 trial on 2026-12-24 (`build-records/input-graphics/gate4-speaker-wifi-trial.json`).
-The installed package itself and its units have not run on the tablet.
+The installed package and its units run on the tablet.
 
 ## Wi-Fi: corrected requirements
 
@@ -61,20 +61,41 @@ Separate open fault: the ADSP rejected AFE clock votes (`-22`, then `-110`) for
 4. Same boot: start `rmtfs`. Expect the `qmi chip_id … board_id …` line, then
    `wlan0`, then a scan. Keep USB SSH and the recovery deadline throughout.
 
-## Proposed persistent root (not implemented)
+## Persistent root on userdata
 
-Recommend ext4 on `userdata`, with the installed kernel still in BOOT:
+ext4 labelled `omamobile-root` on `userdata` (sda31), kernel and rescue in BOOT.
+Writes: BOOT and `userdata` only. This erased all Android user data, with the
+owner's approval.
 
-- Writes: BOOT and `userdata` only. This erases all Android user data.
-- The initramfs guard keeps every other partition, and all whole-disk nodes,
-  read-only, selecting `userdata` by exact GPT name on the expected LUN.
-  Any mismatch means no writable device and a USB SSH rescue.
-- Calibration and identity partitions are never mounted.
-- Way back: unchanged Lineage Recovery, saved BOOT, then format data.
+Start order (`native/mainline/persistent-root`):
 
-Do this after Wi-Fi and speakers pass from RAM. It needs its own initramfs,
-VM test and review; the diagnostic guard stays as it is, and
-`device.conf` keeps `ram-only` with an empty write list until then.
+1. The unchanged guard makes every block device read-only.
+2. `boot_root` requires `userdata` at its exact place, number and size, with the
+   right label. It then opens `userdata` and its disk, checks that nothing else is
+   writable, removes the `/dev/sda` node and switches to the installed system.
+   The kernel refuses writes to a partition whose whole disk is read-only, so the
+   disk itself cannot stay closed.
+3. Anything unexpected closes the storage again and starts the RAM rescue.
+4. Each start raises `/var/lib/omamobile/root-boot-pending`;
+   `omamobile-gta4xlveu-boot-ok` removes it once login, SSH, USB and the guard are
+   up. After three unfinished starts the rescue runs once.
+   To ask for the rescue: `echo 3 >/var/lib/omamobile/root-boot-pending; sync`.
+
+In the installed system `omamobile-gta4xlveu-storage-guard` repeats the check
+every 5 s and reboots to recovery if it fails. udev cannot read partition names
+without `/dev/sda`, so our rule makes the `by-partlabel` links from the kernel's
+names, and the root is found by its file system label.
+
+| Step | Script |
+| --- | --- |
+| Full app list on top of the shell root | `scripts/gate4-persistent-packages-inside.sh` |
+| Kernel modules, device package, clean state | `scripts/gate4-persistent-finish-inside.sh` |
+| First boot in a container | `scripts/gate4-shell-firstboot-inside.sh /p` |
+| Settings, checks, ext4 image | `scripts/gate4-persistent-image-inside.sh [image]` |
+| Ramdisk | `scripts/gate4-persistent-ramdisk-inside.sh` |
+| VM tests: handover cases, and the real root | `scripts/gate4-persistent-vm-test.sh`, `scripts/gate4-persistent-vm-root.sh` |
+
+Way back: Lineage Recovery is unchanged; restore the saved BOOT, then format data.
 
 ## Omamobile shell in RAM (passed on the tablet 2026-12-24)
 
@@ -100,4 +121,4 @@ root: Docker volume `omarchy-p613-gate4-shell-root`.
 - The trial hands over with `systemctl --force soft-reboot`. The recovery timer
   does not survive that, so the image starts its own 900 s timer. The storage
   guard restarts in the new root and reboots to recovery if it fails.
-  `p613-deadline.service` must be removed for a persistent install.
+  The persistent root has neither trial service.

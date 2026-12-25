@@ -1,0 +1,55 @@
+{
+  "result": "PERSISTENT_ROOT_PASS",
+  "date": "2026-12-24",
+  "performed_by": "Claude Opus 5.6; no separate review was run",
+  "owner_approval": "erase of Android user data approved by the owner",
+  "writes": [
+    "userdata",
+    "boot"
+  ],
+  "userdata_image": {
+    "bytes": 9614393344,
+    "sha256_prefix": "a197f98e",
+    "readback": "verified",
+    "packages": 899,
+    "grown_online_to_gb": 49
+  },
+  "boot_images": [
+    {
+      "kernel": 7,
+      "sha256": "0f3130f8a7ef7012b958c7d1a8d2e62f84c4dca2c6b42a1867dde79f8f4d2dc6",
+      "result": "installed system started, attempt 1; modem stalled once, Wi-Fi at about 71 s"
+    },
+    {
+      "kernel": 8,
+      "sha256": "3db7fe82b4d96b04ea2b4cb31271230babc012416df716797a5e4d7f334c3ca1",
+      "result": "installed system started, attempt 1; no stall, Wi-Fi at about 26 s"
+    }
+  ],
+  "protected_partitions": "After the first persistent boot, dtbo, recovery, vbmeta, vbmeta_system, modemst1, modemst2, fsg, fsc, persist and efs were unchanged; not re-hashed after the kernel 8 boots",
+  "writable_block_devices": [
+    "sda",
+    "sda31"
+  ],
+  "modem_stall": {
+    "seen": "2 of 4 boots before the patch, each with 'failed to announce new service'",
+    "cause": "by source reading: the modem's HELLO is handled before ours is sent, qrtr returns -EAGAIN and the server list is lost; the error code itself was not logged",
+    "patch": "patches/mainline/qrtr/7.3.3/0001-qrtr-ns-wait-for-our-hello-before-announcing.patch",
+    "kernel_8_starts": "6 of 6 starts without the message or a stall; Wi-Fi at 26 to 28 s; 5 of them ordinary restarts from the installed system",
+    "module_symvers": "identical to kernel 7",
+    "modules": "identical to kernel 7"
+  },
+  "vm_tests": "16 of 16 handover checks pass with kernel 8",
+  "not_tested": [
+    "owner has not yet confirmed the installed desktop on screen",
+    "Wi-Fi joined from the installed system",
+    "cold power-on without USB",
+    "speaker loudness at -12 dB",
+    "Bluetooth",
+    "suspend",
+    "headset",
+    "microphones",
+    "camera",
+    "S Pen"
+  ]
+}
