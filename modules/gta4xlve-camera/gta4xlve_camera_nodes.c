@@ -9,9 +9,14 @@
  * The camera I/O supply is ldo18 of the PM6150. The base device tree allows 2.5
  * to 3.3 V for it, the stock one sets 1.8 V. Nothing is added unless the supply
  * is unused and could be set to 1.8 V.
+ *
+ * The clock driver of kernel #8 has no reset lines, so this module also offers
+ * the one the camera needs, the reset of the camera NoC.
  */
+#include <linux/delay.h>
 #include <linux/device.h>
 #include <linux/firmware.h>
+#include <linux/io.h>
 #include <linux/libfdt.h>
 #include <linux/module.h>
 #include <linux/of.h>
@@ -20,14 +25,67 @@
 #include <linux/platform_device.h>
 #include <linux/regulator/driver.h>
 #include <linux/regulator/machine.h>
+#include <linux/reset-controller.h>
 #include <linux/slab.h>
 
 #define IO_UV 1800000
+#define CAM_CC_CAMNOC_BCR 0x0ad0b120
 
 static char *overlay = "gta4xlve-camera.dtbo";
 module_param(overlay, charp, 0444);
 
 static struct of_changeset cs;
+static void __iomem *noc_bcr;
+
+static int noc_reset(struct reset_controller_dev *rcdev, unsigned long id)
+{
+	u32 v = readl(noc_bcr);
+
+	writel(v | BIT(0), noc_bcr);
+	readl(noc_bcr);
+	udelay(50);
+	writel(v & ~BIT(0), noc_bcr);
+	readl(noc_bcr);
+	udelay(50);
+	return 0;
+}
+
+static int noc_xlate(struct reset_controller_dev *rcdev, const struct of_phandle_args *args)
+{
+	return 0;
+}
+
+static const struct reset_control_ops noc_reset_ops = { .reset = noc_reset };
+static struct reset_controller_dev noc_rcdev = {
+	.ops = &noc_reset_ops,
+	.owner = THIS_MODULE,
+	.nr_resets = 1,
+	.of_xlate = noc_xlate,
+};
+
+static int noc_reset_probe(struct platform_device *pdev)
+{
+	noc_bcr = devm_ioremap(&pdev->dev, CAM_CC_CAMNOC_BCR, 4);
+	if (!noc_bcr)
+		return -ENOMEM;
+	noc_rcdev.dev = &pdev->dev;
+	noc_rcdev.of_node = pdev->dev.of_node;
+	return devm_reset_controller_register(&pdev->dev, &noc_rcdev);
+}
+
+static const struct of_device_id noc_reset_match[] = {
+	{ .compatible = "samsung,gta4xlve-camnoc-reset" },
+	{ }
+};
+
+static struct platform_driver noc_reset_driver = {
+	.probe = noc_reset_probe,
+	.driver = {
+		.name = "gta4xlve-camnoc-reset",
+		.of_match_table = noc_reset_match,
+		.suppress_bind_attrs = true,
+	},
+};
 
 static struct property *find_prop(const struct device_node *np, const char *name)
 {
@@ -298,11 +356,14 @@ static int __init camera_nodes_init(void)
 		ret = target ? add_children(target, body) : -ENOENT;
 	}
 	ret = ret ?: set_io_voltage();
-	ret = ret ?: of_changeset_apply(&cs);
-	if (ret)
-		of_changeset_destroy(&cs);
-	else
-		return 0;
+	ret = ret ?: platform_driver_register(&noc_reset_driver);
+	if (!ret) {
+		ret = of_changeset_apply(&cs);
+		if (!ret)
+			return 0;
+		platform_driver_unregister(&noc_reset_driver);
+	}
+	of_changeset_destroy(&cs);
 free_tree:
 	kfree(mem);
 free:

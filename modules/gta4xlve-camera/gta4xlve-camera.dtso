@@ -9,6 +9,12 @@
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 
 &{/} {
+	/* Provided by gta4xlve_camera_nodes; later <&camcc CAM_CC_CAMNOC_BCR>. */
+	cam_noc_reset: camera-noc-reset {
+		compatible = "samsung,gta4xlve-camnoc-reset";
+		#reset-cells = <0>;
+	};
+
 	fcam_avdd: regulator-fcam-avdd {
 		compatible = "regulator-fixed";
 		regulator-name = "fcam_avdd";
@@ -170,6 +176,7 @@
 		iommus = <&apps_smmu 0x820 0x0>, <&apps_smmu 0x840 0x0>, <&apps_smmu 0x860 0x0>;
 		power-domains = <&camcc IFE_0_GDSC>, <&camcc IFE_1_GDSC>, <&camcc TITAN_TOP_GDSC>;
 		power-domain-names = "ife0", "ife1", "top";
+		resets = <&cam_noc_reset>;
 		vdda-phy-supply = <&vreg_l4a_0p9>;
 		vdda-pll-supply = <&vreg_l3c_1p2>;
 

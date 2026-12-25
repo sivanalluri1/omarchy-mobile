@@ -141,3 +141,8 @@ driver; `qcom-camss.ko` is rebuilt with patches/mainline/media/7.3.3/0001. The t
 modules go to `updates/`, the overlay to `/usr/lib/firmware/gta4xlve-camera.dtbo`
 (`cpp` with the kernel's `scripts/dtc/include-prefixes`, then `dtc -@`). Like the pen
 module they belong to one kernel build and are not owned by a package.
+
+`gta4xlve_camera_nodes` also provides the camera NoC reset, which the camera clock driver
+of kernel #8 lacks. In a new kernel, add the reset table to camcc-sc7180 instead. A camera
+test must let the block power off between starts (over a second idle), as the fault
+depends on the power cycle.

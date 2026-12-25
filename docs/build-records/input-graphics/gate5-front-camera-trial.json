@@ -18,16 +18,18 @@
     "i2c-qcom-cci dereferences NULL in probe when bus 0 is not described; both buses are described",
     "camera NoC clocks stay off without a bandwidth vote",
     "pin settings added at run time need FWNODE_FLAG_NOT_DEVICE",
-    "raw gain codes made automatic brightness fail; the driver now offers one linear gain"
+    "raw gain codes made automatic brightness fail; the driver now offers one linear gain",
+    "camera NoC hang: about half to all starts after a power cycle of the camera block failed (app stuck at \"Starting camera\"); earlier checks kept the block powered between starts and missed it. Not the cause, each tested: bandwidth, clock rates, resets while idle or after the VFE was set up, screen state, buffer memory, sensor or CSIPHY (the CSID test pattern failed too). Fixed by a CAMNOC reset with its clocks running before the VFE is powered"
   ],
   "checks": "sensor test pattern exact in 2592x1944; 5 and 8 frame captures complete; comes up by itself after a restart; three open/close rounds of the Camera app",
   "owner": "live picture with fine brightness and colours; upside down with rotation 270, changed to 90 afterwards",
   "privacy": "only level statistics were computed; raw frames were kept in RAM and deleted",
   "open": [
     "owner check of the new rotation",
-    "a few SMMU faults at address 0 (7 in one of three stream starts)",
     "no colour calibration",
     "rear camera: core supply enable is gpio10, claimed by the display as mdp_vsync; needs a driver and stock register settings",
-    "one kernel fault during bring-up restarted the tablet once"
-  ]
+    "one kernel fault during bring-up restarted the tablet once",
+    "two more unexplained restarts happened while tracing or cycling the unfixed camera; one further restart was caused by reading unclocked NoC registers"
+  ],
+  "camnoc_fix_check": "bench module, each start after a power cycle: 44 of 44 with the reset, 1 of 18 without. Final driver: 98 of 98 (51 with the screen off, 47 on), 6 of 6 Camera app rounds after a normal restart, no SMMU fault"
 }

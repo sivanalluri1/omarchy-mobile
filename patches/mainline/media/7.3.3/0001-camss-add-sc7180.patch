@@ -3,13 +3,18 @@ media: qcom: camss: Add SC7180 / SM7125
 Based on George Chan's series "Add sc7180 camss subsys support" (v3, 2024-06-24,
 linux-media): CSIPHY v1.2.2 lane settings, clock rates and compatible. Written for
 7.3.3 after its SDM670 entry, which has the same register layout. Only three
-CSIPHYs are listed. The camera NoC clocks need a bandwidth vote, so the
-interconnect paths of SM6150 are used. Tested on SM-P613 with CSIPHY2, two lanes.
+CSIPHYs are listed. The camera NoC clocks need a bandwidth vote; the amount is the
+vendor's minimum. Tested on SM-P613 with CSIPHY2, two lanes.
+
+The camera NoC often comes out of a power cycle in a bad state: the first write
+goes to address 0 (SMMU fault) and no frame ever arrives. An optional reset line is
+pulsed with the NoC clocks running, before a VFE is powered. vfe_get() therefore
+resumes the CAMSS device before it switches the VFE domain on, for all SoCs.
 
 Local patch; not submitted upstream.
 
---- a/drivers/media/platform/qcom/camss/camss-csiphy-3ph-1-0.c	2026-12-25 03:56:44.662485927 +0000
-+++ b/drivers/media/platform/qcom/camss/camss-csiphy-3ph-1-0.c	2026-12-25 03:56:44.674181594 +0000
+--- a/drivers/media/platform/qcom/camss/camss-csiphy-3ph-1-0.c	2026-12-25 05:34:16.100771093 +0000
++++ b/drivers/media/platform/qcom/camss/camss-csiphy-3ph-1-0.c	2026-12-25 05:34:16.113138302 +0000
 @@ -294,6 +294,120 @@
  	{0x0664, 0x7F, 0x00, CSIPHY_DEFAULT_PARAMS},
  };
@@ -150,8 +155,8 @@ Local patch; not submitted upstream.
  	case CAMSS_7280:
  	case CAMSS_8250:
  		regs->lane_regs = &lane_regs_sm8250[0];
---- a/drivers/media/platform/qcom/camss/camss-vfe.c	2026-12-25 03:56:44.663078094 +0000
-+++ b/drivers/media/platform/qcom/camss/camss-vfe.c	2026-12-25 03:56:44.674264552 +0000
+--- a/drivers/media/platform/qcom/camss/camss-vfe.c	2026-12-25 05:34:16.101314718 +0000
++++ b/drivers/media/platform/qcom/camss/camss-vfe.c	2026-12-25 05:34:16.114485177 +0000
 @@ -344,6 +344,7 @@
  	case CAMSS_2290:
  	case CAMSS_6150:
@@ -160,7 +165,61 @@ Local patch; not submitted upstream.
  	case CAMSS_7280:
  	case CAMSS_8x96:
  	case CAMSS_8250:
-@@ -2005,6 +2006,7 @@
+@@ -1089,22 +1090,23 @@
+ 	mutex_lock(&vfe->power_lock);
+ 
+ 	if (vfe->power_count == 0) {
+-		ret = vfe->res->hw_ops->pm_domain_on(vfe);
++		/* The camera NoC has to be up before a VFE is powered. */
++		ret = pm_runtime_resume_and_get(vfe->camss->dev);
+ 		if (ret < 0)
+ 			goto error_pm_domain;
+ 
+-		ret = pm_runtime_resume_and_get(vfe->camss->dev);
++		ret = vfe->res->hw_ops->pm_domain_on(vfe);
+ 		if (ret < 0)
+-			goto error_domain_off;
++			goto error_pm_runtime_get;
+ 
+ 		ret = vfe_set_clock_rates(vfe);
+ 		if (ret < 0)
+-			goto error_pm_runtime_get;
++			goto error_domain_off;
+ 
+ 		ret = camss_enable_clocks(vfe->nclocks, vfe->clock,
+ 					  vfe->camss->dev);
+ 		if (ret < 0)
+-			goto error_pm_runtime_get;
++			goto error_domain_off;
+ 
+ 		ret = vfe_reset(vfe);
+ 		if (ret < 0)
+@@ -1129,11 +1131,12 @@
+ error_reset:
+ 	camss_disable_clocks(vfe->nclocks, vfe->clock);
+ 
+-error_pm_runtime_get:
+-	pm_runtime_put_sync(vfe->camss->dev);
+ error_domain_off:
+ 	vfe->res->hw_ops->pm_domain_off(vfe);
+ 
++error_pm_runtime_get:
++	pm_runtime_put_sync(vfe->camss->dev);
++
+ error_pm_domain:
+ 	mutex_unlock(&vfe->power_lock);
+ 
+@@ -1157,8 +1160,8 @@
+ 			vfe->res->hw_ops->vfe_halt(vfe);
+ 		}
+ 		camss_disable_clocks(vfe->nclocks, vfe->clock);
+-		pm_runtime_put_sync(vfe->camss->dev);
+ 		vfe->res->hw_ops->pm_domain_off(vfe);
++		pm_runtime_put_sync(vfe->camss->dev);
+ 	}
+ 
+ 	vfe->power_count--;
+@@ -2005,6 +2008,7 @@
  	switch (vfe->camss->res->version) {
  	case CAMSS_6150:
  	case CAMSS_6350:
@@ -168,9 +227,25 @@ Local patch; not submitted upstream.
  	case CAMSS_7280:
  	case CAMSS_8250:
  	case CAMSS_8280XP:
---- a/drivers/media/platform/qcom/camss/camss.c	2026-12-25 03:56:44.663209677 +0000
-+++ b/drivers/media/platform/qcom/camss/camss.c	2026-12-25 03:56:44.674828344 +0000
-@@ -1254,6 +1254,200 @@
+--- a/drivers/media/platform/qcom/camss/camss.c	2026-12-25 05:34:16.101459510 +0000
++++ b/drivers/media/platform/qcom/camss/camss.c	2026-12-25 05:34:16.114406427 +0000
+@@ -8,6 +8,7 @@
+  * Copyright (C) 2015-2018 Linaro Ltd.
+  */
+ #include <linux/clk.h>
++#include <linux/delay.h>
+ #include <linux/interconnect.h>
+ #include <linux/media-bus-format.h>
+ #include <linux/media.h>
+@@ -18,6 +19,7 @@
+ #include <linux/of_graph.h>
+ #include <linux/pm_runtime.h>
+ #include <linux/pm_domain.h>
++#include <linux/reset.h>
+ #include <linux/slab.h>
+ #include <linux/videodev2.h>
+ 
+@@ -1254,6 +1256,200 @@
  	}
  };
  
@@ -371,18 +446,95 @@ Local patch; not submitted upstream.
  static const struct camss_subdev_resources csiphy_res_845[] = {
  	/* CSIPHY0 */
  	{
-@@ -5682,6 +5876,19 @@
+@@ -5346,6 +5542,51 @@
+ 	dev_pm_domain_detach(camss->genpd, true);
+ }
+ 
++static int camss_noc_get(struct camss *camss)
++{
++	static const char * const names[] = {
++		"gcc_camera_axi", "soc_ahb", "cpas_ahb", "camnoc_axi"
++	};
++	int i;
++
++	camss->noc_reset = devm_reset_control_get_optional_exclusive(camss->dev, NULL);
++	if (IS_ERR(camss->noc_reset))
++		return dev_err_probe(camss->dev, PTR_ERR(camss->noc_reset),
++				     "Failed to get the NoC reset\n");
++	if (!camss->noc_reset)
++		return 0;
++
++	for (i = 0; i < ARRAY_SIZE(names); i++)
++		camss->noc_clks[i].id = names[i];
++
++	return devm_clk_bulk_get(camss->dev, ARRAY_SIZE(camss->noc_clks),
++				 camss->noc_clks);
++}
++
++/*
++ * On SC7180 the camera NoC often comes out of a power cycle in a bad state:
++ * the first write goes to address 0 and nothing moves afterwards. Reset it with
++ * its clocks running and before a VFE is powered.
++ */
++static int camss_noc_start(struct camss *camss)
++{
++	int ret;
++
++	if (!camss->noc_reset)
++		return 0;
++
++	ret = clk_bulk_prepare_enable(ARRAY_SIZE(camss->noc_clks), camss->noc_clks);
++	if (ret)
++		return ret;
++
++	usleep_range(200, 300);
++	ret = reset_control_reset(camss->noc_reset);
++	if (ret)
++		clk_bulk_disable_unprepare(ARRAY_SIZE(camss->noc_clks), camss->noc_clks);
++
++	return ret;
++}
++
+ /*
+  * camss_probe - Probe CAMSS platform device
+  * @pdev: Pointer to CAMSS platform device
+@@ -5403,6 +5644,10 @@
+ 	if (ret < 0)
+ 		return ret;
+ 
++	ret = camss_noc_get(camss);
++	if (ret < 0)
++		return ret;
++
+ 	ret = camss_configure_pd(camss);
+ 	if (ret < 0) {
+ 		dev_err(dev, "Failed to configure power domains: %d\n", ret);
+@@ -5682,6 +5927,33 @@
  	.vfe_num = ARRAY_SIZE(vfe_res_sc8280xp),
  };
  
++/* The vendor device tree never votes below 3 GB/s here. */
++static const struct resources_icc icc_res_sc7180[] = {
++	{
++		.name = "ahb",
++		.icc_bw_tbl.avg = 38400,
++		.icc_bw_tbl.peak = 76800,
++	},
++	{
++		.name = "hf_0",
++		.icc_bw_tbl.avg = 3000000,
++		.icc_bw_tbl.peak = 3000000,
++	},
++};
++
 +static const struct camss_resources sc7180_resources = {
 +	.version = CAMSS_7180,
 +	.pd_name = "top",
 +	.csiphy_res = csiphy_res_7180,
 +	.csid_res = csid_res_7180,
 +	.vfe_res = vfe_res_7180,
-+	.icc_res = icc_res_sm6150,
-+	.icc_path_num = ARRAY_SIZE(icc_res_sm6150),
++	.icc_res = icc_res_sc7180,
++	.icc_path_num = ARRAY_SIZE(icc_res_sc7180),
 +	.csiphy_num = ARRAY_SIZE(csiphy_res_7180),
 +	.csid_num = ARRAY_SIZE(csid_res_7180),
 +	.vfe_num = ARRAY_SIZE(vfe_res_7180),
@@ -391,7 +543,7 @@ Local patch; not submitted upstream.
  static const struct camss_resources sc7280_resources = {
  	.version = CAMSS_7280,
  	.pd_name = "top",
-@@ -5747,6 +5954,7 @@
+@@ -5747,6 +6019,7 @@
  	{ .compatible = "qcom,qcm2290-camss", .data = &qcm2290_resources },
  	{ .compatible = "qcom,qcs8300-camss", .data = &qcs8300_resources },
  	{ .compatible = "qcom,sa8775p-camss", .data = &sa8775p_resources },
@@ -399,9 +551,36 @@ Local patch; not submitted upstream.
  	{ .compatible = "qcom,sc7280-camss", .data = &sc7280_resources },
  	{ .compatible = "qcom,sc8280xp-camss", .data = &sc8280xp_resources },
  	{ .compatible = "qcom,sdm660-camss", .data = &sdm660_resources },
---- a/drivers/media/platform/qcom/camss/camss.h	2026-12-25 03:56:44.663247052 +0000
-+++ b/drivers/media/platform/qcom/camss/camss.h	2026-12-25 03:56:44.674298760 +0000
-@@ -84,6 +84,7 @@
+@@ -5769,6 +6042,9 @@
+ 	int i;
+ 	int ret;
+ 
++	if (camss->noc_reset)
++		clk_bulk_disable_unprepare(ARRAY_SIZE(camss->noc_clks), camss->noc_clks);
++
+ 	for (i = 0; i < camss->res->icc_path_num; i++) {
+ 		ret = icc_set_bw(camss->icc_path[i], 0, 0);
+ 		if (ret)
+@@ -5793,7 +6069,7 @@
+ 			return ret;
+ 	}
+ 
+-	return 0;
++	return camss_noc_start(camss);
+ }
+ 
+ static const struct dev_pm_ops camss_pm_ops = {
+--- a/drivers/media/platform/qcom/camss/camss.h	2026-12-25 05:34:16.101507635 +0000
++++ b/drivers/media/platform/qcom/camss/camss.h	2026-12-25 05:34:16.114028385 +0000
+@@ -10,6 +10,7 @@
+ #ifndef QC_MSM_CAMSS_H
+ #define QC_MSM_CAMSS_H
+ 
++#include <linux/clk.h>
+ #include <linux/device.h>
+ #include <linux/types.h>
+ #include <media/v4l2-async.h>
+@@ -84,6 +85,7 @@
  	CAMSS_2290,
  	CAMSS_6150,
  	CAMSS_6350,
@@ -409,3 +588,12 @@ Local patch; not submitted upstream.
  	CAMSS_7280,
  	CAMSS_8x16,
  	CAMSS_8x39,
+@@ -137,6 +139,8 @@
+ 	struct device *genpd;
+ 	struct device_link *genpd_link;
+ 	struct icc_path *icc_path[ICC_SM8250_COUNT];
++	struct reset_control *noc_reset;
++	struct clk_bulk_data noc_clks[4];
+ 	const struct camss_resources *res;
+ };
+ 
