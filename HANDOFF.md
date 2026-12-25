@@ -109,8 +109,10 @@ a tablet-only reconnect at the Mac end has helped. USBDeviceOpen 0xe00002d8 is
 kIOReturnNotReady, not a signature refusal. Do not loop writes over a broken USB
 session. Read-only PIT with --no-reboot requires --resume for the next Heimdall
 operation in that same valid session; a reboot/reconnect invalidates that assumption.
-`adb reboot bootloader` previously selected a different USB mode, not Samsung
-Download Mode. Ask for the established button sequence only when physically needed.
+`adb reboot bootloader` leads to the bootloader's own fastboot (`is-userspace: no`,
+USB 18d1:d00d), not Samsung Download Mode. Identified 2026-12-24 with `getvar` only;
+`fastboot boot` and `fastboot flash` are untested. Lineage Recovery has fastbootd too
+(Advanced, Enter fastboot). Ask for the established button sequence only when physically needed.
 Never reuse a stale physical disk number for ejection.
 
 ## Resume records
