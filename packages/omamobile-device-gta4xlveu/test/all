@@ -19,6 +19,7 @@ grep -qx 'BOOT_METHOD=ram-only' "$r/usr/share/omamobile/device.conf" || die "boo
 grep -qx 'UFS_RW="userdata"' "$r/usr/share/omamobile/device.conf" || die "only userdata may be writable"
 if grep -q 'cset.*Amp Gain' "$r/usr/share/alsa/ucm2/Samsung/gta4xlve/HiFi.conf"; then die "amp gain changed"; fi
 grep -q 'audio.format = "S16LE"' "$r/usr/share/wireplumber/wireplumber.conf.d/50-gta4xlveu-speaker.conf" || die "speakers must use 16-bit samples"
+if grep -E "a2dp_sink|_hf|_hs" "$r/usr/share/wireplumber/wireplumber.conf.d/51-gta4xlveu-bluetooth.conf"; then die "tablet offers itself as a Bluetooth speaker"; fi
 
 grep -q 'ENV{PARTNAME}=="?\*", SYMLINK+="disk/by-partlabel/' "$r/usr/lib/udev/rules.d/10-omamobile-storage.rules" || die "partition links need the whole-disk node"
 

@@ -1,5 +1,5 @@
 {
-  "result": "BLUETOOTH_CONTROLLER_PASS_PAIRING_PENDING",
+  "result": "BLUETOOTH_AUDIO_PASS",
   "date": "2026-12-24",
   "performed_by": "Claude Opus 5.6; no separate review was run",
   "kernel": "7.3.3-gta4xlve #8, unchanged",
@@ -14,10 +14,18 @@
   "address": "own address read from EFS read-only, kept root-only in /etc/omamobile/bt-address, applied by device package 0.2.3; matches after a restart and an off/on cycle; never printed",
   "scan": "45 devices in 12 s",
   "not_tested": [
-    "pairing",
-    "audio",
-    "microphone over Bluetooth",
-    "reconnect after restart",
-    "Wi-Fi speed while Bluetooth plays"
-  ]
+    "microphone and calls over Bluetooth",
+    "long playback",
+    "reconnect when the device is switched off and on, after the fix",
+    "Wi-Fi speed while Bluetooth plays",
+    "other devices"
+  ],
+  "pairing_and_audio": {
+    "device": "SD05 headset, A2DP SBC 48 kHz",
+    "first_try": "paired and connected, but silent although the captured SBC stream decoded to normal audio and every packet was acknowledged",
+    "change": "device package 0.2.4 limits PipeWire's Bluetooth roles to a2dp_source, hsp_ag and hfp_ag, so the tablet no longer opens a second channel as a speaker for the device",
+    "after": "owner heard five test beeps from the SD05",
+    "limit": "the same step also reconnected the device and restarted WirePlumber, so the role change was not tested on its own",
+    "reconnect_after_tablet_restart": "automatic, with an audio sink"
+  }
 }

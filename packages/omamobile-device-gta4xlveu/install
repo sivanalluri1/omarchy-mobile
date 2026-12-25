@@ -27,5 +27,6 @@ put 644 vendor/systemd/system/rmtfs.service.d/10-gta4xlveu.conf usr/lib/systemd/
 put 644 "ucm2/conf.d/sm8250/Galaxy Tab S6 Lite.conf" "usr/share/alsa/ucm2/conf.d/sm8250/Galaxy Tab S6 Lite.conf"
 put 644 ucm2/Samsung/gta4xlve/HiFi.conf usr/share/alsa/ucm2/Samsung/gta4xlve/HiFi.conf
 put 644 vendor/wireplumber/50-gta4xlveu-speaker.conf usr/share/wireplumber/wireplumber.conf.d/50-gta4xlveu-speaker.conf
+put 644 vendor/wireplumber/51-gta4xlveu-bluetooth.conf usr/share/wireplumber/wireplumber.conf.d/51-gta4xlveu-bluetooth.conf
 put 644 LICENSE usr/share/licenses/omamobile-device-gta4xlveu/LICENSE
 # Installing enables nothing; the root image build enables the services.
