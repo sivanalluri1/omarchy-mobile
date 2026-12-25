@@ -41,15 +41,31 @@
   },
   "vm_tests": "16 of 16 handover checks pass with kernel 8",
   "not_tested": [
-    "owner has not yet confirmed the installed desktop on screen",
-    "Wi-Fi joined from the installed system",
-    "cold power-on without USB",
-    "speaker loudness at -12 dB",
     "Bluetooth",
     "suspend",
     "headset",
     "microphones",
     "camera",
-    "S Pen"
+    "S Pen",
+    "long sessions"
+  ],
+  "owner_reported": {
+    "home_screen_and_touch": "good",
+    "wifi_joined_on_screen": "good",
+    "pin_changed": "good",
+    "power_off_and_on_without_cable": "reaches the home screen",
+    "sound": "at first almost inaudible at 95%; clear after the 16-bit setting"
+  },
+  "sound_fix": {
+    "cause": "PipeWire chose S24_LE, which came out almost silent; the same path is loud with S16_LE. Why 24-bit is attenuated (q6asm or DSP) was not established",
+    "change": "packages/omamobile-device-gta4xlveu 0.2.2 sets audio.format S16LE for the speaker sink",
+    "evidence": "direct S16 beeps at -13 dBFS total: loud and clear; falling ladder to about -33 dBFS or lower heard; browser video at the same mixer setting: near silent in S24, clear in S16",
+    "ruled_out": [
+      "brown-out prevention on or off made no difference"
+    ],
+    "discarded_test": "one beep test was silent, probably because a debugfs cache_bypass register dump left the amplifiers on another register page; cleared by a restart"
+  },
+  "open_faults": [
+    "USB network link to the Mac stalled twice; replugging the cable restores it. The tablet logged no fault or carrier loss before the replug"
   ]
 }

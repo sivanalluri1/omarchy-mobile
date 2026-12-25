@@ -23,6 +23,7 @@ and docs/T3-CODE-WORKFLOW.md for setup, prompts and task boundaries.
 - [x] Gate 4 Wi-Fi/speaker bring-up on BOOT `da4116e8…` (kernel #6, RAM-only): `wlan0` up, 60 networks scanned with own board file; both TAS2562 amps probe cleanly and the owner heard both sides. Wi-Fi association, DHCP, verified HTTPS and own MAC pass; the modem stalled on its first start in one of three boots and recovered by itself.
 - [x] Omamobile shell from RAM on BOOT `da4116e8…`: owner confirms home screen, touch, apps, gestures, keyboard and sound; Wi-Fi joined by NetworkManager. 82 UFS nodes stayed read-only
 - [x] Persistent install: Omamobile starts from `userdata` on BOOT `3db7fe82…` (kernel #8), other storage read-only. A qrtr patch stops the modem stall that delayed Wi-Fi to about 71 s; it now appears at about 26 s. See docs/build-records/input-graphics/gate4-persistent-root-first-boot.json.
+- [x] Installed desktop confirmed by owner: screen, touch, Wi-Fi, PIN, cold start without the cable, and clear sound after forcing 16-bit samples (device package 0.2.2).
 - [ ] Gate 4 continuation: integrate current Omamobile shell/device package for `gta4xlveu` (kernel rebuild and BOOT candidate, read Samsung `bdwlan.bin` from tablet, RAM speaker/Wi-Fi trial, Omamobile UI) and qualify Gate 5 daily-use items.
 - [ ] Qualify input, GPU firmware/DRM/render and then mainline desktop.
 

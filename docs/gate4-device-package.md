@@ -47,6 +47,9 @@ later cannot repair that. The fix is both:
 The patched file compiles without warnings using the recorded build command, and
 `olddefconfig` changes only that one option. The full kernel was not rebuilt.
 
+The desktop must send 16-bit samples: with `S24_LE`, PipeWire's own choice, sound
+was almost inaudible (`vendor/wireplumber/50-gta4xlveu-speaker.conf`).
+
 The UCM profile covers speakers only, set to -12 dB (the loudest level tested) with amplifier gain
 untouched. Control names come from driver source and are unconfirmed on hardware.
 Separate open fault: the ADSP rejected AFE clock votes (`-22`, then `-110`) for
