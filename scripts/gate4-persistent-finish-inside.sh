@@ -16,6 +16,6 @@ printf '# The root must stay on userdata; no other internal partition is mounted
 chroot $P userdel -r tablet 2>/dev/null || true
 rm -rf $P/home/tablet $P/var/lib/omamobile/firstboot $P/var/log/omamobile $P/var/log/omarchy-install.log $P/root/.ssh $P/etc/NetworkManager/system-connections/*
 install -Dm600 /firstboot.conf $P/etc/omamobile/firstboot.conf
-systemctl --root=$P enable tqftpserv rmtfs omamobile-gta4xlveu-usb omamobile-gta4xlveu-storage-guard omamobile-gta4xlveu-boot-ok >/dev/null 2>&1
+systemctl --root=$P enable tqftpserv rmtfs omamobile-gta4xlveu-usb omamobile-gta4xlveu-usb-keepalive omamobile-gta4xlveu-storage-guard omamobile-gta4xlveu-boot-ok >/dev/null 2>&1
 grep -E '^(tablet|alarm):' $P/etc/passwd || echo 'no user yet'
 pacman -r $P --config /etc/pacman.conf -Q | wc -l

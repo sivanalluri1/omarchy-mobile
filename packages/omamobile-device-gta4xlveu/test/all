@@ -95,4 +95,12 @@ out=$(b 02:00:00:aa:bb:cc) || die "Bluetooth address: $out"
 [[ $(stat -c %a "$t/etc/omamobile/bt-address") == 600 ]] || die "address file is readable by others"
 rm "$t/dev/disk/by-partlabel/efs" "$tmp/set"
 b "" >/dev/null || die "kept address not used"
+# USB keepalive: sends only while a computer is connected
+ka=$r/usr/lib/omamobile/gta4xlveu-usb-keepalive
+printf '#!/bin/sh\necho x >>%s/pings\n' "$tmp" >"$tmp/bb/ping"; chmod +x "$tmp/bb/ping"
+mkdir -p "$tmp/ka/sys/class/net/usb0"; : >"$tmp/pings"
+PATH="$tmp/bb:$PATH" "$ka" "$tmp/ka" 2; echo 0 >"$tmp/ka/sys/class/net/usb0/carrier"
+PATH="$tmp/bb:$PATH" "$ka" "$tmp/ka" 2; [[ ! -s $tmp/pings ]] || die "keepalive without a computer"
+echo 1 >"$tmp/ka/sys/class/net/usb0/carrier"
+PATH="$tmp/bb:$PATH" "$ka" "$tmp/ka" 3; [[ $(wc -l <"$tmp/pings") == 3 ]] || die "keepalive count"
 echo "ok - omamobile-device-gta4xlveu"

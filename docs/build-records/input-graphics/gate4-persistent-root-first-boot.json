@@ -65,7 +65,10 @@
     ],
     "discarded_test": "one beep test was silent, probably because a debugfs cache_bypass register dump left the amplifiers on another register page; cleared by a restart"
   },
-  "open_faults": [
-    "USB network link to the Mac stalled twice; replugging the cable restores it. The tablet logged no fault or carrier loss before the replug"
-  ]
+  "usb_link_stall": {
+    "cause": "the Mac suspends the idle link after about 9 s; the tablet's controller stays in Suspend and later traffic never gets through. Why it does not resume was not established",
+    "workaround": "device package 0.2.6 sends one small broadcast every 4 to 5 s while a computer is connected",
+    "evidence": "without it: dead within 15 s idle, link_state Suspend. With it: alive after 40 s idle, and about 80 s after a restart without use",
+    "limit": "if the Mac itself sleeps, the cable probably still needs replugging; not tested"
+  }
 }

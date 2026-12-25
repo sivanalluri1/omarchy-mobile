@@ -11,7 +11,7 @@ put() { # MODE SOURCE TARGET
 }
 
 put 755 bin/omamobile-gta4xlveu-radio-check usr/lib/omamobile/gta4xlveu-radio-check
-for t in usb storage-guard boot-ok bt-address; do
+for t in usb usb-keepalive storage-guard boot-ok bt-address; do
   put 755 bin/omamobile-gta4xlveu-$t usr/lib/omamobile/gta4xlveu-$t
   put 644 vendor/systemd/system/omamobile-gta4xlveu-$t.service usr/lib/systemd/system/omamobile-gta4xlveu-$t.service
 done

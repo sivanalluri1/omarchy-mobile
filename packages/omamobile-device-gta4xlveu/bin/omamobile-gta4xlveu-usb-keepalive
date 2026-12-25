@@ -1,0 +1,13 @@
+#!/bin/bash
+# SPDX-License-Identifier: MIT
+# A Mac puts the idle USB network link to sleep after about 9 seconds and it
+# does not wake up again until the cable is replugged. One small packet every
+# few seconds, only while a computer is connected, keeps it awake.
+# Arguments for tests: a root prefix and a number of rounds.
+r=${1:-} n=${2:--1}
+while ((n-- != 0)); do
+  if [[ $(cat "$r/sys/class/net/usb0/carrier" 2>/dev/null) == 1 ]]; then
+    ping -b -q -c1 -W1 -I usb0 192.168.77.255 >/dev/null 2>&1
+  fi
+  sleep 4
+done
