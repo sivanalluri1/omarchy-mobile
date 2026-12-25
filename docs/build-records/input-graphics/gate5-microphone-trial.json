@@ -1,5 +1,5 @@
 {
-  "result": "BUILT_IN_MICROPHONES_PASS_VOICE_PENDING",
+  "result": "BUILT_IN_MICROPHONE_PASS",
   "date": "2026-12-24",
   "performed_by": "Claude Opus 5.6; no separate review was run",
   "kernel": "7.3.3-gta4xlve #8, unchanged",
@@ -8,10 +8,14 @@
   "second_microphone": "ADC3 (INP4): tone detected directly, about three times stronger at equal gain; not exposed to the desktop",
   "note": "about 1 s of settling noise at the start of each recording",
   "privacy": "recordings were kept in RAM, only levels were computed, then deleted",
-  "package": "0.2.7",
+  "package": "0.2.8",
   "not_tested": [
-    "voice quality by ear",
-    "headset jack microphone",
-    "Bluetooth microphone"
-  ]
+    "headset jack (no wired earphones available)",
+    "Bluetooth microphone",
+    "very loud speech"
+  ],
+  "voice": {
+    "at_first": "ADC1 12, TX_DEC0 96: owner heard it clear but quiet, peak 1727 of 32767",
+    "now": "ADC1 16, TX_DEC0 102 (+12 dB): clear and loud enough, peak 5755"
+  }
 }

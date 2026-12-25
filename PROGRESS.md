@@ -26,7 +26,7 @@ and docs/T3-CODE-WORKFLOW.md for setup, prompts and task boundaries.
 - [x] Installed desktop confirmed by owner: screen, touch, Wi-Fi, PIN, cold start without the cable, and clear sound after forcing 16-bit samples (device package 0.2.2).
 - [x] Bluetooth controller starts with its firmware and own address after a restart; scan finds 45 devices. The owner's SD05 headset pairs, plays sound and reconnects after a restart (device package 0.2.4).
 - [x] USB network link no longer stalls when idle (keepalive in device package 0.2.6; the resume fault itself remains).
-- [x] Built-in microphones pick up a test tone; the main one is available to the desktop (device package 0.2.7). Voice not yet judged by ear.
+- [x] Built-in microphones pick up a test tone; the main one is available to the desktop (device package 0.2.8). The owner judged a voice recording clear and loud enough.
 - [ ] Gate 4 continuation: integrate current Omamobile shell/device package for `gta4xlveu` (kernel rebuild and BOOT candidate, read Samsung `bdwlan.bin` from tablet, RAM speaker/Wi-Fi trial, Omamobile UI) and qualify Gate 5 daily-use items.
 - [ ] Qualify input, GPU firmware/DRM/render and then mainline desktop.
 
