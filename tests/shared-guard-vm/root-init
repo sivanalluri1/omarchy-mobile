@@ -1,0 +1,12 @@
+#!/bin/busybox sh
+b=/bin/busybox
+exec >/dev/ttyAMA0 2>&1
+echo; echo "ROOT_STARTED pid=$$"
+for s in /sys/block/sd* /sys/block/sd*/sd*; do n=${s##*/}
+ p=$($b sed -n s/^PARTNAME=//p $s/uevent); echo "RO $n ${p:-disk} $($b cat $s/ro)"
+ if [ ! -b /dev/$n ]; then echo "WRITE $n ${p:-disk} nonode"; continue; fi
+ [ "$p" = userdata ] && continue
+ if $b dd if=/dev/zero of=/dev/$n bs=4096 count=1 conv=notrunc,fsync 2>/dev/null; then echo "WRITE $n ${p:-disk} ACCEPTED"; else echo "WRITE $n ${p:-disk} refused"; fi
+done
+echo hello >/probe && $b sync && echo "USERDATA_WRITE ok"
+echo PROBE_DONE; $b poweroff -f

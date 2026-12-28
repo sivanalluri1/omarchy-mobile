@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-27",
+  "omamobile_revision": "abd86b7",
+  "init": "initramfs/init, unmodified",
+  "kernel": "7.3.3-gta4xlve #8 (the installed image's kernel)",
+  "disks": "six SCSI disks over emulated USB storage, 4096-byte blocks, real SM-P613 partition table, 76 partitions, no tablet data",
+  "tablet_writes": 0,
+  "cases": {
+    "userdata only": "root starts; userdata writable; 80 of 80 other writes refused; /dev/sda node gone",
+    "userdata only, disks appear about 6 s after boot": "same result, through the watcher",
+    "boot_b dtbo_b userdata, no slot suffix": "same as userdata only; boot and dtbo read-only",
+    "boot dtbo userdata": "list refused; everything read-only; stays in the initramfs",
+    "no list": "everything read-only; stays in the initramfs",
+    "root label is not omamobile-root": "root not started",
+    "persistent-development after one unfinished start": "root not started; holds in RAM",
+    "control without a guard": "81 of 81 writes accepted, so the write probe works"
+  },
+  "markers_and_partition_tables_unchanged_in_all_guarded_cases": true,
+  "upstream_tests_storage_guard": "passes",
+  "gap": "bin/omamobile cannot pack this setup: ram-only refuses to build an initramfs, qcom-abl requires boot_b in UFS_RW, and a plain boot is refused",
+  "not_tested": [
+    "real UFS and its start-up timing",
+    "USB gadget, SSH and rescue on the tablet",
+    "udev and systemd in the installed system",
+    "restarts of the disk controller while running"
+  ]
+}

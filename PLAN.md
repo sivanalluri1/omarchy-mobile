@@ -94,7 +94,8 @@ Exit criterion: repeatable cold boots/recovery, correct storage boundaries and s
 - [x] Choose a persistent root: ext4 on `userdata`, everything else read-only ([design](docs/gate4-device-package.md), [record](docs/build-records/input-graphics/gate4-persistent-root-first-boot.json)).
 - [x] Copy the four partitions the name-based backup missed (`sdc1`, `sdc2`, `sdd3`, `sde36`) and make `scripts/capture-p613-recovery.py` read by device node ([record](docs/build-records/partition-capture-20261227.json)).
 - [ ] Get the CONTRIBUTING.md §3.1 entry agreed in Omamobile. Until then: no `boot` or `dtbo` writes, no `fastboot flash`.
-- [ ] Move from the tablet's own storage guard to Omamobile's shared one; report where it doesn't fit.
+- [x] Test Omamobile's shared storage guard on the tablet's partition table in VMs: it holds with `userdata` alone writable ([record](docs/build-records/shared-guard-vm-test.json), [test](tests/shared-guard-vm/README.md)).
+- [ ] Agree with Omamobile how its tools should describe a single-slot tablet (they can't pack this setup yet), then try the shared guard on the tablet. That needs a `boot` write, so the §3.1 entry comes first.
 - [ ] Test `fastboot boot` with the installed kernel: a way to try kernels without flashing.
 - [x] Download and verify the stock firmware again (2026-12-27, same SHA-256 as [the inventory](docs/build-records/factory-firmware-inventory.json)).
 - [ ] Write down and rehearse the way back to stock.

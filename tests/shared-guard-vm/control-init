@@ -1,0 +1,8 @@
+#!/bin/busybox sh
+# Control without any guard: proves the write probe can detect a writable partition.
+b=/bin/busybox
+$b mount -t proc proc /proc; $b mount -t sysfs sysfs /sys; $b mount -t devtmpfs devtmpfs /dev; $b mount -t tmpfs tmpfs /run
+while [ $($b ls -d /sys/block/sd*/sd* | $b wc -l) -lt 76 ]; do $b sleep 0.1; done
+$b mkdir -p /newroot; $b mount -t ext4 -o rw /dev/sda31 /newroot
+for m in dev proc sys run; do $b mount --move /$m /newroot/$m; done
+exec $b switch_root /newroot /usr/lib/systemd/systemd
