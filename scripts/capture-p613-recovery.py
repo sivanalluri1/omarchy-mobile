@@ -8,6 +8,24 @@ import re
 import subprocess
 
 
+def add_same_named(layout,parts):
+    """Add partitions that by-name cannot reach because another one has the same name.
+
+    parts: (kernel name, partition label, partition number, bytes) from sysfs.
+    They are keyed '<label>-<kernel name>'; every other key stays the by-name one.
+    """
+    linked={v['target'] for v in layout.values()}
+    for base,label,number,size in parts:
+        target='/dev/block/'+base
+        if target in linked:continue
+        if not re.fullmatch('[a-zA-Z0-9_-]+',label) or not re.fullmatch('sd[a-z][0-9]+',base):
+            raise ValueError('Unexpected partition name')
+        key=label+'-'+base
+        if key in layout:raise ValueError('Ambiguous partition key '+key)
+        layout[key]={'target':target,'partition_number':number,'bytes':size}
+    return layout
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--serial',required=True)
@@ -43,18 +61,28 @@ def main():
         part=shell('if [ -f /sys/class/block/'+base+'/partition ]; then cat /sys/class/block/'+base+'/partition; fi')
         size=int(shell('blockdev --getsize64 /dev/block/by-name/'+name))
         record['block_layout'][name]={'target':target,'partition_number':part or None,'bytes':size}
+    listing=shell('for d in /sys/class/block/sd*; do [ -f $d/partition ] || continue; '
+                  'echo "${d##*/} $(cat $d/partition) $(cat $d/size) $(sed -n s/^PARTNAME=//p $d/uevent)"; done')
+    parts=[]
+    for line in listing.splitlines():
+        base,number,sectors,label=line.split()
+        parts.append((base,label,number,int(sectors)*512))
+    add_same_named(record['block_layout'],parts)
+    missing={'/dev/block/'+x[0] for x in parts}-{v['target'] for v in record['block_layout'].values()}
+    if missing or not parts:raise ValueError('Partitions not covered: '+str(sorted(missing)))
     (out/'inventory.json').write_text(json.dumps(record,indent=2)+'\n')
     selected=['boot','dtbo','recovery','vbmeta','vbmeta_system']
     if args.all_nondata:
         selected=sorted(n for n,v in record['block_layout'].items()
-                        if v['partition_number'] is not None and n not in ['userdata','super'])
+                        if v['partition_number'] is not None and n not in ['userdata','super']
+                        and not n.startswith(('userdata-','super-')))
         if sum(record['block_layout'][n]['bytes'] for n in selected)>8*1024**3:
             raise ValueError('Nondata backup exceeds reviewed 8 GiB budget')
     record['selected_partitions']=selected
     for name in selected:
         size=record['block_layout'][name]['bytes']
         if size<=0 or size>(1024**3 if args.all_nondata else 128*1024*1024):raise ValueError('Unexpected critical partition size')
-        device='/dev/block/by-name/'+name
+        device=record['block_layout'][name]['target']
         before=shell('sha256sum '+device).split()[0]
         if not re.fullmatch('[a-f0-9]{64}',before):raise ValueError('Invalid device digest')
         path=out/(name+'.img');hasher=hashlib.sha256();count=0

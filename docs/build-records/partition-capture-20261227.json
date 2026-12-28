@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-27",
+  "tool": "scripts/capture-p613-recovery.py --all-nondata",
+  "state": "Lineage Recovery, root ADB",
+  "writes": 0,
+  "partitions_read": 74,
+  "check": "device SHA-256 before, host SHA-256, device SHA-256 after: equal for all 74",
+  "excluded": [
+    "userdata",
+    "super"
+  ],
+  "previously_missing": {
+    "sdc1": "xbl",
+    "sdc2": "xbl_config",
+    "sdd3": "pad",
+    "sde36": "pad"
+  },
+  "independent_second_copy_of_the_four_matches": true,
+  "second_xbl_and_xbl_config_differ_from_first": true,
+  "differs_from_2026-12-21_capture": [
+    "boot",
+    "btd",
+    "cache",
+    "debug",
+    "dtbo",
+    "limits",
+    "param"
+  ],
+  "difference_note": "boot and dtbo were flashed by this project. What wrote the other five was not established.",
+  "location": "private storage only; no images or hashes are published"
+}

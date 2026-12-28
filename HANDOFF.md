@@ -87,7 +87,9 @@ notification because the inherited panel reset GPIO fought the enable line. See 
 | Static test tools | build/input-probes-mainline on SSD |
 | Private input evidence | private/input-graphics-audit; native-touch-*.log/txt and native-touch-runtime.dtb |
 | Rollback images | private/gate4-persistent/candidate (kernel #7), private/gate4-boot/candidate (kernel #6) |
-| Earlier backups | private/tablet-current/nondata-readbacks; private device material, never Git. 70 of the 74 partitions other than userdata/super: the script copies by name, so `sdc1`, `sdc2` (second xbl, xbl_config), `sdd3` and `sde36` (pad) are missing |
+| Earlier backups | private/tablet-current; private device material, never Git. `nondata-readbacks` (2026-12-21, before the first mainline flash) holds 70 of the 74 partitions other than userdata/super. `nondata-readbacks-20261227` holds all 74, with the second xbl, xbl_config and pad as `<name>-<device>.img`; its boot and dtbo are the installed mainline ones. [Record](docs/build-records/partition-capture-20261227.json) |
+| Stock firmware | /Volumes/Siva/Development/OmarchyGate2/stock-P613XXS8CYE1 (region XAC, 6.4 GB; keep it). Tool: tools/samloader-2.2.0 beside it |
+| Flashing hold | Omamobile's maintainer asked on 2026-12-25 ([review](https://github.com/omamobile/omamobile/pull/1625#pullrequestreview-6510018250)): no writes to `boot` or `dtbo` until the tablet has a CONTRIBUTING.md §3.1 entry, and no `fastboot flash` test. Applies to every thread and provider |
 | Pinned USB SSH | private/recovery-keys/ssh_config; `known_hosts` pins the recovery system, `known_hosts_shell` the installed one. Never disclose the keys |
 
 GPU stage: private/input-graphics-audit/gpu-firmware-stage. Six files comprise
